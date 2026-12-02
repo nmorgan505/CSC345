@@ -1,0 +1,69 @@
+---
+title: "Fault Tolerance"
+---
+
+## What is fault tolerance?
+
+**Fault tolerance** is the ability of a system or component to continue normal operation despite the presence of hardware or software faults.
+
+- It typically involves some degree of **redundancy**: extra components, extra time, or extra information that can take over when something fails.
+- It is intended to increase the **reliability** of a system.
+- It usually comes with a **cost**, either financial (extra hardware) or in performance (extra work). Because of that cost, it is sometimes neglected by developers.
+
+The extent to which fault tolerance measures are adopted should depend on how critical the resource is. A hospital's patient-monitoring system deserves far more redundancy than a personal music player.
+
+## Basic measures
+
+The quality of a fault-tolerant system is described with a few standard measures:
+
+- **Reliability, $R(t)$.** The probability that a system operates correctly up to time $t$, given that it was operating correctly at time $t = 0$.
+- **Mean time to failure (MTTF).** The average length of time a component is expected to run before it fails. This is sometimes described as the expected lifetime of the component.
+- **Mean time to repair (MTTR).** The average time it takes to repair or replace a faulty element.
+- **Availability, $A$.** The fraction of time that a system is available to service users' requests.
+
+Availability can be computed from MTTF and MTTR:
+
+$$A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}}$$
+
+For example, a server that runs for an average of 1,000 hours between failures and takes 2 hours to repair has availability
+
+$$A = \frac{1000}{1000 + 2} \approx 0.998$$
+
+so it is available about 99.8% of the time.
+
+::: {.callout-note title="Did you know" .column-margin}
+Availability is often quoted in "nines." "Five nines" (99.999%) availability allows only about 5 minutes of downtime per year.
+:::
+
+## Faults
+
+The IEEE Standards Dictionary defines a **fault** as an erroneous hardware or software state resulting from:
+
+- Component failure
+- Operator error
+- Physical interference from the environment
+- Design error
+- Program error
+- Data structure error
+
+The standard also notes that a fault shows up as either:
+
+- A defect in a hardware device or component (for example, a short circuit or a broken wire), or
+- An incorrect step, process, or data definition in a computer program.
+
+### Categories of faults
+
+Faults can be grouped by how long they last:
+
+- **Permanent faults.** Once a permanent fault occurs, it is always present. It persists until the faulty component is replaced or repaired. Examples include a disk head crash or a software bug.
+- **Temporary faults.** These are not present all the time, under all operating conditions. They come in two kinds:
+  - **Transient** faults occur only once. For example, a bit flipped in memory by a burst of radiation.
+  - **Intermittent** faults occur at multiple, unpredictable times. For example, a loose connection.
+
+## Methods of redundancy
+
+All fault tolerance techniques rely on some form of redundancy:
+
+- **Spatial (physical) redundancy** uses multiple components. They either perform the same function at the same time, or one is configured as a backup in case the primary component fails. Examples include multiple parallel circuits or a backup server.
+- **Temporal redundancy** repeats a function or operation when an error is detected. This works well for temporary faults, but not for permanent ones, since repeating the operation on a permanently broken component will fail every time. An example is retransmitting a block of data over a network.
+- **Information redundancy** replicates or encodes data so that bit errors can be detected and corrected. Examples include error-correcting codes in memory, data backups, and RAID disk systems.

@@ -1,0 +1,20 @@
+---
+title: "07 Deadlocks"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover deadlock and starvation: the conditions that cause a deadlock, how to model resource allocation, and the strategies for preventing, avoiding, and detecting deadlocks.
+
+## Planned Contents
+
+- The Dining Philosophers Problem
+- Deadlock and Its Four Conditions
+- The System Model
+- Resource Allocation Graphs
+- Reusable and Consumable Resources
+- Deadlock Prevention, Avoidance, and Detection

@@ -1,0 +1,54 @@
+---
+title: "Process States"
+---
+
+## Process traces and the dispatcher
+
+To understand process states, it helps to look at how processes actually share the processor.
+
+The **trace** of a process is the sequence of instructions that execute for that process. The behavior of the processor as a whole can be described by showing how the traces of the various processes are **interleaved**: the processor runs a few instructions from process A, then some from process B, then some from process C, then back to A, and so on.
+
+Switching the processor from one process to another is the job of a small program called the **dispatcher**. Each time the dispatcher runs, it chooses a process and gives it the processor.
+
+## The five-state model
+
+As a process runs, it moves between states. The most common model uses five:
+
+- **New.** The process is being created. The OS has built its PCB but has not yet committed to running it, usually because it has not yet loaded the process into main memory.
+- **Ready.** The process is prepared to run and is waiting to be assigned to the processor.
+- **Running.** The process's instructions are currently being executed.
+- **Blocked** (also called **Waiting**). The process cannot continue until some event occurs, such as the completion of an I/O operation.
+- **Exit** (also called **Terminated**). The process has finished execution, or has been stopped, and is being cleaned up by the OS.
+
+```{mermaid}
+stateDiagram-v2
+    direction LR
+    [*] --> New
+    New --> Ready : Admit
+    Ready --> Running : Dispatch
+    Running --> Ready : Timeout
+    Running --> Blocked : Event wait
+    Blocked --> Ready : Event occurs
+    Running --> Exit : Release
+    Exit --> [*]
+```
+
+## State transitions
+
+Each arrow in the diagram corresponds to a specific event:
+
+- **Null → New.** A new process is created (we will see the reasons on a later page).
+- **New → Ready (Admit).** The OS is prepared to take on another process. Systems limit how many processes can exist at once, so this step may not happen immediately.
+- **Ready → Running (Dispatch).** The scheduler selects this process to run next, and the dispatcher gives it the processor.
+- **Running → Ready (Timeout).** The process has used up its allowed time slice, or a higher-priority process has become ready. This is called **preemption**: the OS forcibly takes the processor away from a process before it is finished.
+- **Running → Blocked (Event wait).** The process requests something it has to wait for, such as reading from a file or waiting for a message from another process.
+- **Blocked → Ready (Event occurs).** The event the process was waiting for happens (for example, the disk read completes).
+- **Running → Exit (Release).** The process finishes normally or is aborted.
+
+::: {.callout-note title="Did you know" .column-margin}
+There is no arrow from **Blocked** straight to **Running**. When the event a process is waiting for occurs, the process becomes *ready*; it still has to wait its turn to be dispatched.
+:::
+
+## Queues
+
+The OS implements these states with **queues**. Processes that are ready to run wait in a **ready queue**. When the dispatcher needs a new process, it takes one from the ready queue. Blocked processes wait in a **blocked queue**; many systems keep a separate blocked queue for each event, so that when an event occurs, the OS can move every process waiting on that specific event to the ready queue at once.

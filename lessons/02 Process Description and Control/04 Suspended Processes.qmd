@@ -1,0 +1,78 @@
+---
+title: "Suspended Processes"
+---
+
+## Why we need another state
+
+The processor is much faster than I/O. Even on a multiprogramming system, it is common for *every* process in main memory to be blocked waiting for I/O at the same time. The processor then sits idle, even though there may be other processes that could run if only there were room for them in memory.
+
+One solution is to buy more memory. Another is **swapping**.
+
+## Swapping
+
+**Swapping** involves moving part or all of a process from main memory to disk.
+
+- When none of the processes in main memory is in the Ready state, the OS swaps one of the blocked processes out to disk and places it in a **suspend queue**: a queue of existing processes that have been temporarily removed from main memory.
+- The OS then brings in another process from the suspend queue, or it honors a request to create a new process. Either way, the processor now has something useful to do.
+
+Swapping is itself an I/O operation, so it seems like it could make the problem worse. In practice, disk I/O is usually the fastest I/O on the system (much faster than, for example, waiting on a user or a network), so swapping generally **improves** performance. The trade-off is I/O overhead in exchange for better use of memory and a higher level of multiprogramming.
+
+## Characteristics of a suspended process
+
+A **suspended process** has the following characteristics:
+
+- It is **not immediately available** for execution.
+- It may or may not be waiting on an event. If it is, that blocked condition is independent of the suspension: the event can occur without the process being brought back into memory.
+- It was placed in the suspended state by an **agent**: the process itself, a parent process, or the OS.
+- It **cannot leave** the suspended state until that agent explicitly orders its removal.
+
+## Reasons for suspension
+
+| Reason | Explanation |
+|:--|:--|
+| Swapping | The OS needs to free main memory to bring in a process that is ready to run. |
+| Other OS reason | The OS may suspend a background or utility process, or a process it suspects of causing a problem. |
+| Interactive user request | A user may suspend a program for debugging, or in connection with the use of a resource. |
+| Timing | A process that runs periodically (for example, an accounting or monitoring process) may be suspended while it waits for its next time interval. |
+| Parent process request | A parent may suspend a child to examine or modify it, or to coordinate the activity of several children. |
+
+## The seven-state model
+
+Adding suspension splits the Blocked and Ready states into versions in main memory and versions on disk:
+
+- **Ready:** in main memory and available for execution.
+- **Blocked:** in main memory and waiting for an event.
+- **Blocked/Suspend:** on disk (secondary memory) and waiting for an event.
+- **Ready/Suspend:** on disk, but available for execution as soon as it is loaded into main memory.
+
+```{mermaid}
+stateDiagram-v2
+    state "Ready/Suspend" as ReadySuspend
+    state "Blocked/Suspend" as BlockedSuspend
+    [*] --> New
+    New --> Ready : Admit
+    New --> ReadySuspend : Admit
+    ReadySuspend --> Ready : Activate
+    Ready --> ReadySuspend : Suspend
+    Ready --> Running : Dispatch
+    Running --> Ready : Timeout
+    Running --> ReadySuspend : Suspend
+    Running --> Blocked : Event wait
+    Blocked --> Ready : Event occurs
+    Blocked --> BlockedSuspend : Suspend
+    BlockedSuspend --> Blocked : Activate
+    BlockedSuspend --> ReadySuspend : Event occurs
+    Running --> Exit : Release
+    Exit --> [*]
+```
+
+The important new transitions are:
+
+- **Blocked → Blocked/Suspend.** If there are no ready processes, a blocked process is swapped out to make room.
+- **Blocked/Suspend → Ready/Suspend.** The event the process was waiting for occurs while it is still on disk. It is now ready, but still needs to be brought back into memory.
+- **Ready/Suspend → Ready (Activate).** When there are no ready processes in main memory, the OS brings one in from disk.
+- **Ready → Ready/Suspend.** Normally the OS prefers to suspend a blocked process, but it may suspend a ready one if that is the only way to free a large enough block of memory.
+
+::: {.callout-note title="Did you know" .column-margin}
+"Blocked" and "suspended" are two independent ideas. **Blocked** describes whether the process is waiting on an event. **Suspended** describes whether the process has been swapped out of main memory. A process can be either, both, or neither.
+:::

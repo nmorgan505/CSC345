@@ -1,0 +1,58 @@
+---
+title: "Process Creation and Termination"
+---
+
+## Reasons for process creation
+
+Processes are created for four main reasons:
+
+| Event | Description |
+|:--|:--|
+| **System initialization** | When the system boots, the OS creates a number of processes, many of which run in the background (services or daemons). |
+| **New batch job** | The OS is given a stream of batch jobs, usually scheduled by the system. When it is ready to take on new work, it reads the next job and creates a process for it. |
+| **Interactive logon** | A user at a terminal logs on to the system. |
+| **Process spawning** | A running process executes a system call to create a new process. The original is called the **parent**, and the new process is the **child**. |
+
+A user request to start a program, such as double-clicking an icon or typing a command, is really a case of process spawning: the shell or desktop process creates a child process to run the program. An OS may also create a process to provide a service on behalf of a user program (for example, a process to control printing), so that the user program does not have to wait.
+
+## Steps in creating a process
+
+Once the OS decides to create a new process, it does the following:
+
+1. **Assign a unique process identifier** (PID) to the new process. A new entry is added to the process table.
+2. **Allocate space** for the process, covering all elements of the process image (program, data, stack, and PCB).
+3. **Initialize the process control block.** Most fields start at default values: the program counter is set to the program's entry point, the state is usually set to Ready or Ready/Suspend, and the priority is set to a default unless one was requested.
+4. **Set the appropriate linkages.** For example, the new process is placed on the ready (or ready/suspend) queue.
+5. **Create or expand other data structures,** such as an accounting file for the process.
+
+## Process termination
+
+Every process eventually ends. Termination can be **voluntary** or **involuntary**:
+
+| Voluntary | Involuntary |
+|:--|:--|
+| Normal exit (the work is done) | Fatal error (caused by the process) |
+| Error exit (the process detects a problem and exits) | Killed by another process |
+
+### Reasons for termination
+
+| Reason | Description |
+|:--|:--|
+| Normal completion | The process calls an OS service to indicate that it has finished running. |
+| Time limit exceeded | The process has run longer than its specified total time limit. |
+| Time overrun | The process has waited longer than a specified maximum for some event to occur. |
+| Memory unavailable | The process requires more memory than the system can provide. |
+| Bounds violation | The process tries to access a memory location it is not allowed to access. |
+| Protection error | The process tries to use a resource (such as a file) it is not allowed to use, or uses it improperly (for example, writing to a read-only file). |
+| Arithmetic error | The process tries a prohibited computation, such as division by zero, or tries to store a number larger than the hardware allows. |
+| Invalid instruction | The process tries to execute a nonexistent instruction, often because it branched into a data area. |
+| Privileged instruction | The process tries to use an instruction reserved for the OS. |
+| Data misuse | A piece of data is of the wrong type or is not initialized. |
+| I/O failure | An error occurs during input or output, such as being unable to find a file or failing to read or write after a set number of retries. |
+| Operator or OS intervention | The operator or the OS terminates the process, for example if a deadlock exists. |
+| Parent termination | When a parent process terminates, the OS may automatically terminate all of its children. |
+| Parent request | A parent process usually has the authority to terminate any of its children. |
+
+::: {.callout-note title="Did you know" .column-margin}
+On Linux, you can see a process's parent with `ps -o pid,ppid,cmd`. Every process can be traced back through its parents to the first process started at boot, which has PID 1.
+:::

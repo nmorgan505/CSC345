@@ -1,0 +1,21 @@
+---
+title: "06 Concurrency"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover the problems that arise when processes and threads share data, including race conditions and the critical-section problem, and the software, hardware, and OS mechanisms used to solve them.
+
+## Planned Contents
+
+- Background and Race Conditions
+- Key Terms
+- The Critical Section Problem
+- Software Solutions and Peterson's Algorithm
+- Memory Barriers
+- Hardware Instructions: Test-and-Set and Compare-and-Swap
+- Semaphores, Mutex Locks, and Monitors

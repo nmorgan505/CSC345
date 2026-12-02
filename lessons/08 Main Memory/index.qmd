@@ -1,0 +1,21 @@
+---
+title: "08 Main Memory"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover how the operating system manages main memory: the requirements of memory management, fragmentation, and the major allocation techniques from fixed partitioning to virtual memory.
+
+## Planned Contents
+
+- Background
+- Requirements of Memory Management
+- Fragmentation
+- Fixed and Dynamic Partitioning
+- The Buddy System
+- Paging and Segmentation
+- Practice Problems

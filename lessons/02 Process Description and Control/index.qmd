@@ -1,0 +1,27 @@
+---
+title: "02 Process Description and Control"
+---
+
+## Overview
+
+In this lesson, we take a detailed look at the process: what it is made of, how the operating system keeps track of it, the states it moves through during its life, and how processes are created, suspended, switched, and terminated. We finish by looking at how Unix and Linux create processes with the `fork()` system call.
+
+## Contents
+
+- [The Process Model](./01 The Process Model.qmd)
+
+- [The Process Control Block](./02 The Process Control Block.qmd)
+
+- [Process States](./03 Process States.qmd)
+
+- [Suspended Processes](./04 Suspended Processes.qmd)
+
+- [The Process Image and OS Tables](./05 The Process Image and OS Tables.qmd)
+
+- [Process Creation and Termination](./06 Process Creation and Termination.qmd)
+
+- [Interrupts, the Kernel, and Context Switches](./07 Interrupts the Kernel and Context Switches.qmd)
+
+- [Process Creation in Unix](./08 Process Creation in Unix.qmd)
+
+- [Review Questions](./09 Review Questions.qmd)

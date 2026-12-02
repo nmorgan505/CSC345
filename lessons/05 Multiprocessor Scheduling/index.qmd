@@ -1,0 +1,20 @@
+---
+title: "05 Multiprocessor Scheduling"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover scheduling on systems with more than one processor or core: how multiprocessor systems are classified, how synchronization granularity affects scheduling, and how processes and threads are assigned to processors.
+
+## Planned Contents
+
+- Classifications of Multiprocessor Systems
+- Synchronization Granularity
+- Design Issues
+- Assigning Processes to Processors
+- Primary/Secondary and Peer Architectures
+- Process and Thread Scheduling

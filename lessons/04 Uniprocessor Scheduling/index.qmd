@@ -1,0 +1,21 @@
+---
+title: "04 Uniprocessor Scheduling"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover how an operating system decides which process runs next on a single processor, the criteria used to judge a scheduling policy, and the classic scheduling algorithms.
+
+## Planned Contents
+
+- Types of Scheduling (long-, medium-, and short-term)
+- Scheduling Criteria
+- Process Behavior and CPU Bursts
+- Preemptive vs. Nonpreemptive Scheduling
+- FCFS, SJF/SRTF, and Round Robin
+- Priority and Multilevel Feedback Queues
+- Gantt Charts and Performance Calculations

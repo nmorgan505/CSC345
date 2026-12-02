@@ -1,0 +1,26 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 01. They are similar in style to quiz and exam questions.
+
+1. Name the four main parts of a computer system and describe the role of each.
+2. What are the three main objectives of operating system design?
+3. Describe the three roles an OS plays (referee, magician, and glue) and give an example of each.
+4. List four services an operating system provides to programs and users.
+5. Give three reasons an operating system evolves over time.
+6. What problems did simple batch systems solve, and what overhead did the monitor introduce?
+7. A program reads a record (15 µs), executes 100 instructions (1 µs), and writes a record (15 µs). What is its CPU utilization on a uniprogrammed system? How does multiprogramming improve this?
+8. Explain the difference between **multiprogramming** and **multiprocessing**.
+9. How do the goals of batch multiprogramming and time sharing differ?
+10. What is the difference between a program and a process?
+11. What are the three components of a process? What is included in the execution context?
+12. As you move down the memory hierarchy, what happens to cost per bit, capacity, access time, and frequency of access?
+13. What is the principle of locality, and why does it make the memory hierarchy (and cache memory) effective?
+14. What is the purpose of a cache replacement algorithm? Describe LRU.
+15. What is virtual memory, and what two problems does it help solve?
+16. Define the three parts of the CIA triad.
+17. What three factors must a resource allocation policy consider?
+18. A system has an MTTF of 500 hours and an MTTR of 5 hours. What is its availability?
+19. Distinguish between permanent, transient, and intermittent faults.
+20. Describe spatial, temporal, and information redundancy. Which one does **not** work well for permanent faults, and why?

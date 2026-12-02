@@ -1,0 +1,39 @@
+---
+title: "The Process"
+---
+
+## What is a process?
+
+The **process** is fundamental to the structure of every modern operating system. We will spend all of [Lesson 02](../02 Process Description and Control/index.qmd) on processes, so this page is just a first introduction.
+
+A process has been defined in several ways, all of which describe the same idea:
+
+- A program in execution.
+- An instance of a program running on a computer.
+- The entity that can be assigned to, and executed on, a processor.
+- A unit of activity characterized by a single sequential thread of execution, a current state, and an associated set of system resources.
+
+The key distinction is between a **program** and a **process**. A program is a passive file sitting on disk: a list of instructions. A process is active: it is that program loaded into memory and actually running, with its own data and its own place in the execution.
+
+::: {.callout-note title="Did you know" .column-margin}
+You can run the same program many times at once. Opening three terminal windows starts three separate processes of the same shell program, each with its own data and state.
+:::
+
+## Components of a process
+
+A process can be thought of as consisting of three components:
+
+1. **An executable program** (the instructions).
+2. **The associated data** needed by the program: variables, work space, and buffers.
+3. **The execution context** of the program.
+
+The **execution context**, sometimes called the **process state**, is the internal data the OS uses to supervise and control the process. It includes:
+
+- The contents of the processor registers, such as the program counter and data registers, at the moment the process last ran.
+- Information the OS uses to manage the process, such as its priority and whether it is waiting for an I/O event to complete.
+
+## Why the context matters
+
+The entire state of a process at any instant is contained in its context. This is what makes multiprogramming possible: when the OS switches the processor away from one process, it saves that process's context. Later, it restores the context, and the process continues exactly where it left off, as if it had never been interrupted.
+
+Defining a process this way also makes the OS easier to extend. When designers want to add a new feature, such as a new piece of accounting or scheduling information, they can usually do it by expanding the context to include whatever new information the feature needs.

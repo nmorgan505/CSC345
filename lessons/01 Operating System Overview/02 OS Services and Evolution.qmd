@@ -1,0 +1,29 @@
+---
+title: "OS Services and Evolution"
+---
+
+## Services provided by the OS
+
+The "glue" role from the previous page shows up as a set of services that the operating system offers to programs and users. The most common are:
+
+- **Program development.** The OS provides (or supports) tools such as editors, compilers, and debuggers that help programmers create programs.
+- **Program execution.** Running a program takes many steps: loading instructions and data into memory, initializing I/O devices and files, and preparing other resources. The OS handles these steps for the user.
+- **Access to I/O devices.** Every device has its own set of instructions and control signals. The OS hides these details behind a uniform interface, so a program can use simple read and write operations.
+- **Controlled access to files.** The OS understands the structure of the storage device and the file format, and it enforces protection so that users can only access the files they are allowed to.
+- **Error detection and response.** Hardware errors (such as a memory or device failure) and software errors (such as division by zero or an attempt to access a forbidden memory location) can occur while the system runs. The OS must detect them and respond in a way that has the least impact on running applications, whether that is ending the offending program, retrying an operation, or simply reporting the error.
+- **Accounting.** The OS collects usage statistics for resources and monitors performance. This information can be used to tune the system, anticipate future needs, or bill users in shared environments.
+
+## Why operating systems evolve
+
+An operating system is never really "finished." A major OS will change over time for several reasons:
+
+- **New types of hardware.** For example, early systems were not designed for touchscreens, solid-state drives, or multicore processors. When new hardware appears, the OS must learn to use it.
+- **Hardware upgrades.** Faster processors, larger memories, and new device versions often require changes to how the OS manages them.
+- **New features.** Users and applications expect new services over time, such as better security tools or new networking capabilities.
+- **Fixes.** Every OS contains faults. Some are discovered long after release and must be fixed, and the fixes sometimes introduce new faults of their own.
+
+::: {.callout-note title="Did you know" .column-margin}
+The need to evolve is a big reason operating systems are built in a **modular** way, with clearly defined interfaces between components. A modular design lets one part (for example, a device driver) be replaced without rewriting the rest of the system.
+:::
+
+Because change is guaranteed, the ability to evolve is treated as a design objective in its own right, alongside convenience and efficiency.

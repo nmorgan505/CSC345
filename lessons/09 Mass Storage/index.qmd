@@ -1,0 +1,20 @@
+---
+title: "09 Mass Storage"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover secondary storage: how hard disk drives and other nonvolatile memory work, how to calculate disk performance, and how the operating system schedules disk requests.
+
+## Planned Contents
+
+- Hard Disk Drives
+- Disk Performance Parameters
+- Nonvolatile Memory Devices
+- Disk Performance Equations
+- Disk Scheduling
+- FCFS, SCAN, and C-SCAN

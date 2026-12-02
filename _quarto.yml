@@ -1,0 +1,82 @@
+project:
+  type: website
+  output-dir: docs
+
+
+website:
+  page-navigation: true
+  title: "CSC 3453"
+  sidebar:
+    collapsible: true
+    search: true
+    contents:
+      - text: Home
+        href: "index.qmd"
+
+      - section: "Lessons"
+        contents:
+          - section: "01 Operating System Overview"
+            href: "lessons/01 Operating System Overview/index.qmd"
+            contents:
+              - text: Introduction
+                href: "lessons/01 Operating System Overview/01 Introduction.qmd"
+              - text: OS Services and Evolution
+                href: "lessons/01 Operating System Overview/02 OS Services and Evolution.qmd"
+              - text: History of Operating Systems
+                href: "lessons/01 Operating System Overview/03 History of Operating Systems.qmd"
+              - text: The Process
+                href: "lessons/01 Operating System Overview/04 The Process.qmd"
+              - text: The Memory Hierarchy
+                href: "lessons/01 Operating System Overview/05 The Memory Hierarchy.qmd"
+              - text: OS Responsibilities
+                href: "lessons/01 Operating System Overview/06 OS Responsibilities.qmd"
+              - text: Fault Tolerance
+                href: "lessons/01 Operating System Overview/07 Fault Tolerance.qmd"
+              - text: Review Questions
+                href: "lessons/01 Operating System Overview/08 Review Questions.qmd"
+
+          - section: "02 Process Description and Control"
+            href: "lessons/02 Process Description and Control/index.qmd"
+            contents:
+              - text: The Process Model
+                href: "lessons/02 Process Description and Control/01 The Process Model.qmd"
+              - text: The Process Control Block
+                href: "lessons/02 Process Description and Control/02 The Process Control Block.qmd"
+              - text: Process States
+                href: "lessons/02 Process Description and Control/03 Process States.qmd"
+              - text: Suspended Processes
+                href: "lessons/02 Process Description and Control/04 Suspended Processes.qmd"
+              - text: The Process Image and OS Tables
+                href: "lessons/02 Process Description and Control/05 The Process Image and OS Tables.qmd"
+              - text: Process Creation and Termination
+                href: "lessons/02 Process Description and Control/06 Process Creation and Termination.qmd"
+              - text: Interrupts, the Kernel, and Context Switches
+                href: "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.qmd"
+              - text: Process Creation in Unix
+                href: "lessons/02 Process Description and Control/08 Process Creation in Unix.qmd"
+              - text: Review Questions
+                href: "lessons/02 Process Description and Control/09 Review Questions.qmd"
+
+          - section: "03 Threads"
+            href: "lessons/03 Threads/index.qmd"
+          - section: "04 Uniprocessor Scheduling"
+            href: "lessons/04 Uniprocessor Scheduling/index.qmd"
+          - section: "05 Multiprocessor Scheduling"
+            href: "lessons/05 Multiprocessor Scheduling/index.qmd"
+          - section: "06 Concurrency"
+            href: "lessons/06 Concurrency/index.qmd"
+          - section: "07 Deadlocks"
+            href: "lessons/07 Deadlocks/index.qmd"
+          - section: "08 Main Memory"
+            href: "lessons/08 Main Memory/index.qmd"
+          - section: "09 Mass Storage"
+            href: "lessons/09 Mass Storage/index.qmd"
+
+
+format:
+  html:
+    theme:
+      dark: darkly
+      light: cosmo
+    css: styles.css
+    toc: true

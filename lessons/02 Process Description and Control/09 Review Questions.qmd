@@ -1,0 +1,29 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 02. They are similar in style to quiz and exam questions.
+
+1. Name the four memory sections of a process (text, data, heap, stack) and what each one holds.
+2. List the elements that characterize a process while it is executing.
+3. What is a process control block, and why is it considered the most important data structure in the OS?
+4. What are the three general categories of information in a PCB? Give two examples of each.
+5. Why is the PCB a single point of failure?
+6. What is the difference between the PCB and the process image?
+7. Draw the five-state process model and label every transition with the event that causes it.
+8. What is preemption? Give two situations in which it occurs.
+9. Why is there no transition directly from Blocked to Running?
+10. What is swapping, and why does it usually improve performance even though it is an I/O operation?
+11. List four characteristics of a suspended process.
+12. Explain the difference between **Blocked/Suspend** and **Ready/Suspend**. How does a process move from one to the other?
+13. Give four reasons a process might be suspended.
+14. Name the four types of OS control tables and what each keeps track of.
+15. List the four events that cause a process to be created.
+16. List the five steps the OS takes to create a new process.
+17. Give five reasons a process might be terminated, and classify each as voluntary or involuntary.
+18. Distinguish between an interrupt, a trap, and a supervisor call.
+19. What is the difference between a mode switch and a process (context) switch? Which is more expensive, and why?
+20. List the steps of a context switch in order.
+21. What does `fork()` return to the parent? To the child? On failure?
+22. After a call to `fork()`, which process runs first? Explain.
+23. What is a zombie process, and how does `wait()` prevent one?

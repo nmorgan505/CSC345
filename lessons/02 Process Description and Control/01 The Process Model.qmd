@@ -1,0 +1,62 @@
+---
+title: "The Process Model"
+---
+
+## Programs and processes
+
+Recall from Lesson 01 that a **process** is a program in execution. The difference is worth repeating:
+
+- A **program** is *passive*. It is a file of instructions stored on disk.
+- A **process** is *active*. It is a program that has been loaded into memory and is running, with its own data, its own registers, and its own position in the code.
+
+## The process model
+
+In a modern operating system, all runnable software on the computer (sometimes including parts of the OS itself) is organized into a number of processes.
+
+Conceptually, each process has its own virtual CPU. In reality, a physical CPU switches back and forth between processes very quickly. Because each process gets the processor in short, frequent bursts, they all appear to be running at the same time. This rapid switching is what the OS uses to create the illusion of many programs running at once on one processor.
+
+::: {.callout-note title="Did you know" .column-margin}
+On a system with several cores, a few processes really do run at the same instant, one per core. But there are almost always many more processes than cores, so the switching still happens.
+:::
+
+## Process elements
+
+A process is made up of program code and the data associated with that code. When a program is loaded into memory as a process, its memory is usually divided into four sections:
+
+| Section | Contents |
+|:--|:--|
+| **Text** | The executable code (machine instructions) of the program. |
+| **Data** | Global and static variables, which exist for the whole life of the process. |
+| **Heap** | Memory that is allocated dynamically while the program runs, for example with `malloc()` in C. |
+| **Stack** | Temporary data for function calls: function parameters, return addresses, and local variables. The stack grows and shrinks as functions are called and return. |
+
+```{mermaid}
+flowchart TB
+    S["Stack (grows down)"]
+    F["(free space)"]
+    H["Heap (grows up)"]
+    D["Data"]
+    T["Text"]
+    S --- F --- H --- D --- T
+```
+
+The stack is a last-in, first-out (LIFO) structure: each function call pushes a new *frame* holding its parameters, local variables, and return address, and returning from the function pops that frame off. The heap and the stack grow toward each other into the free space between them.
+
+::: {.callout-warning title="Heap memory vs. the heap data structure"}
+The **heap section** of a process has nothing to do with the *heap* data structure (the priority-queue tree you may have seen in a data structures course). In this context, "heap" just means the pool of memory used for dynamic allocation.
+:::
+
+## Characterizing a running process
+
+While a process is executing, it can be uniquely characterized by a set of elements:
+
+- **Identifier.** A unique number for the process, its process ID (PID).
+- **State.** Whether the process is currently running, ready, waiting, and so on.
+- **Priority.** Its priority relative to other processes.
+- **Program counter.** The address of the next instruction to be executed.
+- **Memory pointers.** Pointers to the program code, data, and any shared memory blocks.
+- **Context data.** The data held in the processor's registers while the process is executing.
+- **I/O status information.** Outstanding I/O requests, I/O devices assigned to the process, open files, and so on.
+- **Accounting information.** The amount of processor time used, time limits, account numbers, and so on.
+
+All of this information is stored in a data structure called the **process control block**, which is the subject of the next page.

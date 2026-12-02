@@ -1,0 +1,87 @@
+---
+title: "Process Creation in Unix"
+---
+
+## The fork() system call
+
+In Unix and Linux, a new process is created with the `fork()` system call. When a process calls `fork()`, the OS:
+
+1. **Allocates a slot** in the process table for the new process.
+2. **Assigns a unique PID** to the child process.
+3. **Makes a copy of the parent's process image,** except for any shared memory.
+4. **Increments counters for any files owned by the parent,** to reflect that another process now also owns those files.
+5. **Places the child process in the Ready state.**
+6. **Returns** the child's PID to the parent process, and returns **0** to the child process.
+
+That last step is the clever part. After `fork()`, there are two nearly identical processes running the same code from the same point: the instruction right after the call. The only way each one can tell which it is, is the return value:
+
+| Return value of `fork()` | Meaning |
+|:--|:--|
+| `> 0` | You are the **parent**. The value is the child's PID. |
+| `0` | You are the **child**. |
+| `< 0` | The fork **failed**, and no child was created. |
+
+## After the fork
+
+Once the child is created, the kernel, as part of the dispatcher routine, does one of three things:
+
+- **Stays in the parent process.** Control returns to user mode in the parent, right after its call to `fork()`.
+- **Transfers control to the child process.** The child begins executing at the same point in the code as the parent: the return from the `fork()` call.
+- **Transfers control to another process entirely.** Both the parent and the child are left in the Ready state.
+
+Because of this, you cannot assume whether the parent or the child will run first. If the order matters, the program has to enforce it.
+
+## A first example
+
+The program below creates a single child process. Each process prints its own PID and its parent's PID. The parent then waits for the child to finish before it exits.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>     // fork(), getpid(), getppid()
+#include <sys/wait.h>   // wait()
+
+int main(void) {
+    pid_t pid = fork();
+
+    if (pid < 0) {
+        // fork failed: no child was created
+        perror("fork");
+        exit(1);
+    } else if (pid == 0) {
+        // this branch runs in the CHILD
+        printf("Child:  my PID is %d, my parent's PID is %d\n",
+               getpid(), getppid());
+    } else {
+        // this branch runs in the PARENT; pid holds the child's PID
+        printf("Parent: my PID is %d, I created child %d\n",
+               getpid(), pid);
+        wait(NULL);   // block until the child terminates
+        printf("Parent: my child has finished\n");
+    }
+    return 0;
+}
+```
+
+Compile and run it on Linux:
+
+```bash
+gcc fork_example.c -o fork_example
+./fork_example
+```
+
+One possible output (your PIDs will be different, and the first two lines may appear in either order):
+
+```
+Parent: my PID is 4120, I created child 4121
+Child:  my PID is 4121, my parent's PID is 4120
+Parent: my child has finished
+```
+
+::: {.callout-note title="Did you know" .column-margin}
+The call to `wait()` moves the parent into the **Blocked** state until the child exits. If a parent never waits for a child that has finished, the child's PCB stays in the process table as a **zombie** process until the parent collects its exit status.
+:::
+
+## fork() and exec()
+
+On its own, `fork()` only creates a copy of the running program. To run a *different* program, the child usually calls one of the `exec()` family of functions (such as `execvp()`) right after the fork. `exec()` replaces the child's process image with a new program, while keeping the same PID. This fork-then-exec pattern is exactly how a shell runs the commands you type: the shell forks a child, the child execs the command, and the shell waits for the child to finish.

@@ -1,0 +1,82 @@
+---
+title: "History of Operating Systems"
+---
+
+## Four major phases
+
+Operating systems did not appear fully formed. They developed in response to specific problems, and each phase in their history solved a problem left by the one before it. Historically, operating systems have gone through four major phases:
+
+1. Serial processing
+2. Simple batch systems
+3. Multiprogrammed batch systems
+4. Time-sharing systems
+
+## Serial processing (roughly 1945–1955)
+
+The earliest computers had **no operating system** at all. Programmers interacted directly with the hardware, loading programs through switches, punched cards, or paper tape, and reading results from lights or a printer. Users took turns with the machine one after another, in *series*, which is where the name comes from.
+
+This approach had two main problems:
+
+- **Scheduling.** Most installations used a hard-copy sign-up sheet to reserve computer time. If a user's job finished early, the remaining time was wasted. If it ran long, the user was forced to stop before finishing.
+- **Setup time.** A considerable amount of time was spent just preparing a program to run: loading the compiler, loading the source program, saving the compiled program, and loading and linking it. If an error occurred, the user often had to start the setup over.
+
+## Simple batch systems (roughly 1955–1965)
+
+Early computers were extremely expensive, so it was important to keep the processor as busy as possible. The central idea behind **simple batch systems** was a piece of software called the **monitor**.
+
+With a monitor:
+
+- The user no longer interacts directly with the processor.
+- Users submit jobs (on cards or tape) to a computer operator, who groups, or *batches*, them together and places them on an input device.
+- The monitor reads in one job at a time and transfers control to it. When the job finishes, it branches back to the monitor, which immediately loads the next job.
+
+The monitor is an early ancestor of the operating system. It removed much of the wasted setup and scheduling time, but it came with **overhead**:
+
+- A portion of main memory is now permanently given to the monitor.
+- Some processor time is spent running the monitor instead of user programs.
+
+Even so, the improvement in processor utilization was well worth the cost.
+
+## Multiprogrammed batch systems (roughly 1965–1980)
+
+Even with automatic job sequencing, the processor was still often idle. The problem is that **I/O devices are slow compared to the processor**. Consider a program that processes a file of records:
+
+| Step | Time |
+|:--|--:|
+| Read one record from the file | 15 µs |
+| Execute 100 instructions | 1 µs |
+| Write one record to the file | 15 µs |
+| **Total** | **31 µs** |
+
+The processor is only doing useful work for 1 µs out of every 31 µs:
+
+$$\text{CPU utilization} = \frac{1}{31} \approx 0.032 = 3.2\%$$
+
+For more than 96% of the time, the processor sits idle waiting on I/O.
+
+In a **uniprogramming** system, the processor runs a single program until it reaches an I/O instruction, then waits until that I/O finishes before it can continue.
+
+**Multiprogramming** fixes this. If there is enough memory to hold the OS and *more than one* user program, then when one job has to wait for I/O, the processor can switch to another job that is likely not waiting for I/O. Memory can be expanded to hold three, four, or more programs, and the processor switches among them. This is the beginning of **multitasking**, and its goal is simple: **maximize processor utilization**.
+
+::: {.callout-note title="Did you know" .column-margin}
+Multiprogramming is not the same as **multiprocessing**. Multiprogramming *interleaves* several programs on a single CPU to keep it busy. Multiprocessing runs programs *truly in parallel* on multiple CPUs or cores. A modern system does both.
+:::
+
+Multiprogramming made the operating system much more complicated. The OS now had to manage memory for several programs at once, decide which ready program should run next, and protect programs from one another. These problems (memory management, scheduling, and protection) are major topics later in this course.
+
+## Time-sharing systems (up to the present)
+
+Batch systems are good for long jobs that need no interaction, but they are frustrating for anyone who wants to work interactively. **Time-sharing systems** extend multiprogramming to handle many interactive jobs at once:
+
+- Processor time is shared among multiple users.
+- Many users can access the system at the same time through terminals.
+- The OS interleaves the execution of each user's program in short bursts, or *quanta*, of computation. Because the bursts are short and frequent, each user feels as if they have the whole machine.
+
+The goal shifts from keeping the processor busy to **minimizing user response time**.
+
+| | Batch multiprogramming | Time sharing |
+|:--|:--|:--|
+| Principal objective | Maximize processor use | Minimize response time |
+| Source of directives to the OS | Job control language commands provided with the job | Commands entered at the terminal |
+
+Every modern desktop, laptop, and phone OS is a descendant of time-sharing systems.

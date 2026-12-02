@@ -1,0 +1,72 @@
+---
+title: "The Memory Hierarchy"
+---
+
+## Three constraints on memory
+
+Memory design is a balancing act between three constraints:
+
+- **Quantity.** How much memory is there? If capacity is available, applications will be written to use it, so there is always pressure for more.
+- **Speed.** Memory must be able to keep up with the processor. A fast processor that constantly waits on slow memory is wasted.
+- **Cost.** The cost of memory must be reasonable relative to the other components of the system.
+
+No single memory technology is large, fast, *and* cheap. The trade-offs are:
+
+- **Faster access time** means a higher cost per bit and, generally, a smaller capacity.
+- **Greater capacity** means a lower cost per bit and, generally, slower access.
+
+## The hierarchy
+
+The solution is not to rely on one kind of memory, but to use a **hierarchy** of them. Small amounts of fast, expensive memory sit close to the processor, backed by larger amounts of slower, cheaper memory.
+
+```{mermaid}
+flowchart TB
+    R["Registers"] --> C["Cache"]
+    C --> M["Main memory (RAM)"]
+    M --> D["Outboard storage: SSDs, hard disks, CD/DVD"]
+    D --> T["Off-line storage: magnetic tape"]
+```
+
+The levels fall into three groups:
+
+| Group | Examples |
+|:--|:--|
+| Inboard memory | Registers, cache, main memory |
+| Outboard storage | Solid-state drives, hard disk drives, CD/DVD |
+| Off-line storage | Magnetic tape |
+
+As you go **down** the hierarchy:
+
+- Cost per bit **decreases**.
+- Capacity **increases**.
+- Access time **increases** (memory gets slower).
+- The frequency with which the processor accesses that level **decreases**.
+
+That last point is what makes the hierarchy work. If the processor mostly uses the fast levels and only occasionally reaches down to the slow ones, the system as a whole behaves almost as fast as the top level while costing almost as little per bit as the bottom.
+
+## The principle of locality
+
+Why would the processor mostly use the fast levels? Because of the **principle of locality**: memory references made by the processor tend to cluster. During a short period of time, a program tends to work with a small set of instructions (for example, the body of a loop) and a small set of data (for example, the array that loop is processing).
+
+Because references cluster, data can be organized so that the percentage of accesses to each lower level is substantially less than to the level above it. The currently active cluster is kept in fast memory, and the rest waits further down. This idea applies across all levels of the hierarchy, not just two.
+
+::: {.callout-note title="Did you know" .column-margin}
+Locality comes in two flavors. **Temporal locality**: something used recently is likely to be used again soon (a loop counter). **Spatial locality**: something near a recently used location is likely to be used soon (the next element of an array).
+:::
+
+## Cache memory
+
+**Cache memory** sits between the processor registers and main memory. It is invisible to the operating system; cache is managed entirely by hardware.
+
+The processor must access memory at least once for every instruction it executes (to fetch the instruction) and often more (to load or store data). This means execution speed is limited by how fast memory can respond. Cache memory exploits the principle of locality by keeping a small, fast copy of the most recently used portions of main memory close to the processor, where they can be read much more quickly than from RAM.
+
+### Cache design
+
+Several design decisions determine how well a cache performs:
+
+- **Cache size.** Even a fairly small cache has a large positive impact on performance, because it keeps the most important instructions and data close to the CPU.
+- **Block size.** The size of the unit of data exchanged between main memory and the cache.
+- **Mapping function.** Determines which location in the cache a block from main memory will occupy.
+- **Replacement algorithm.** When a new block is loaded and the cache is full, this chooses which existing block to replace. An effective strategy is **Least Recently Used (LRU)**: replace the block that has gone the longest without being referenced. Any replacement algorithm must be implemented in hardware, which is why more advanced algorithms can be difficult or impractical to build.
+- **Write policy.** Determines when a modified block in the cache is written back to main memory: immediately, or only when the block is replaced.
+- **Number of cache levels.** Modern processors use several levels of cache (L1, L2, L3). Each additional level is larger and slower than the one above it but still much faster than main memory, so a miss in a small, fast cache can often be served by the next level instead of going all the way to RAM.

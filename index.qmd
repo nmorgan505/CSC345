@@ -1,0 +1,29 @@
+---
+title: "CSC 3453: Operating Systems"
+---
+
+Welcome to the course notes for **CSC 3453 — Operating Systems** at Louisiana Tech University.
+
+These notes follow the order of the course calendar. Each lesson is broken into short pages that you can read before class, review after class, and come back to while studying for quizzes and exams. Use the sidebar to move between lessons, or the search box to find a specific term.
+
+## Lessons
+
+| Lesson | Topic |
+|:--|:--|
+| [01](lessons/01 Operating System Overview/index.qmd) | Operating System Overview |
+| [02](lessons/02 Process Description and Control/index.qmd) | Process Description and Control |
+| [03](lessons/03 Threads/index.qmd) | Threads |
+| [04](lessons/04 Uniprocessor Scheduling/index.qmd) | Uniprocessor Scheduling |
+| [05](lessons/05 Multiprocessor Scheduling/index.qmd) | Multiprocessor Scheduling |
+| [06](lessons/06 Concurrency/index.qmd) | Concurrency: Mutual Exclusion and Synchronization |
+| [07](lessons/07 Deadlocks/index.qmd) | Deadlocks and Starvation |
+| [08](lessons/08 Main Memory/index.qmd) | Main Memory |
+| [09](lessons/09 Mass Storage/index.qmd) | Mass Storage |
+
+## Recommended Textbook
+
+*Operating System Concepts*, 10th Edition (Silberschatz, Galvin, and Gagne). The textbook is recommended, not required; these notes cover everything you are responsible for in class.
+
+::: {.callout-tip title="Code examples"}
+Many lessons include short C programs. They are written for Linux and compiled with `gcc`. Programs that use threads must be linked with the pthread library, for example: `gcc example.c -o example -pthread`.
+:::

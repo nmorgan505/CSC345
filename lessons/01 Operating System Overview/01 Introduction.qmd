@@ -1,0 +1,67 @@
+---
+title: "Introduction"
+---
+
+## The computer system
+
+Before we can talk about what an operating system *is*, it helps to look at where it sits. A computer system can be divided into four main parts:
+
+- **Hardware** provides the basic computing resources: the processor (CPU), memory, storage, and input/output (I/O) devices. Hardware does the actual calculation, but only when asked.
+- **The operating system** controls and coordinates the use of that hardware among the various applications and users that want it.
+- **Application programs** define how the system's resources are used to solve the user's problems. Word processors, compilers, web browsers, and database systems are all application programs.
+- **Users** are whoever (or whatever) is asking the computer to do work. A user is usually a person, but it can also be a machine or another computer.
+
+These parts are usually drawn as layers, where each layer only talks to the layers next to it:
+
+```{mermaid}
+flowchart TB
+    U[Users]
+    A[Application Programs]
+    OS[Operating System]
+    SU[System Utilities]
+    HA[Hardware Abstraction]
+    H[Hardware]
+    U <--> A
+    U <--> OS
+    U <--> SU
+    A <--> OS
+    A <--> SU
+    OS <--> SU
+    OS <--> HA
+    SU <--> HA
+    HA <--> H
+```
+
+Notice that applications never reach the hardware directly. Every request to read a file, draw to the screen, or send data over the network passes through the operating system first.
+
+## What is a system?
+
+The word *system* shows up constantly in this course, so it is worth defining. A **system** is a complex unit formed of many, often diverse, parts that are subject to a common plan or serve a common purpose. A computer system fits that definition well: the CPU, memory, disks, and devices are very different from one another, but they all work toward running the user's programs.
+
+## What is an operating system?
+
+An **operating system (OS)** is a complex program that acts as an intermediary, or interface, between users and the hardware. Raw hardware interfaces are difficult to use: they are full of device-specific details, timing requirements, and registers that must be set in exactly the right order. The OS turns these awkward interfaces into clean, clear **abstractions** (files, processes, windows, network connections) that programs and users can work with.
+
+### Goals of an operating system
+
+An operating system has three main goals:
+
+1. **Execute user programs** and make solving the user's problems easier.
+2. **Make the computer convenient to use.**
+3. **Use the hardware efficiently.**
+
+These goals sometimes pull against each other. An interface that is very convenient for the user may waste processor time, and a system that squeezes every cycle out of the hardware may be awkward to use. Much of operating system design is about balancing the two.
+
+::: {.callout-note title="Did you know" .column-margin}
+A third design objective is often added to convenience and efficiency: the **ability to evolve**. An OS should be built so that new hardware, new services, and fixes can be added without breaking what already works. We will return to this on the next page.
+:::
+
+## The roles an OS plays
+
+A helpful way to think about an operating system is through three roles it plays at the same time:
+
+- **Referee.** The OS manages shared resources (memory, the CPU, disks, and networks) and makes sure they are used appropriately. When two programs want the same resource, the OS decides who gets it and when.
+- **Magician.** The OS creates useful illusions. Each running program behaves as if it had a very large amount of memory and exclusive access to the CPU, even though in reality it shares both with many other programs.
+- **Glue.** The OS offers a set of common services (such as opening a file or allocating memory) that work the same way regardless of the specific hardware underneath. A program written against these services does not need to change when the disk or graphics card does.
+
+Keep these three roles in mind. Nearly every topic in this course (scheduling, memory management, concurrency, security) is an example of the OS acting as a referee, a magician, or glue.

@@ -1,0 +1,49 @@
+---
+title: "OS Responsibilities"
+---
+
+Beyond running programs, an operating system takes on several major areas of responsibility. Each of these gets more detailed treatment later in the course; this page gives an overview.
+
+## Memory management
+
+The OS is responsible for managing main memory so that many processes can share it safely and efficiently. From the user's and programmer's point of view, the OS must provide:
+
+- **Process isolation.** Each process must be prevented from interfering with the memory of other processes, and with the OS itself.
+- **Automatic allocation and management.** Programs should be given memory dynamically, as they need it, without the programmer having to know where in physical memory it lives.
+- **Support for modular programming.** Programmers should be able to define program modules, and create, destroy, or resize them dynamically.
+- **Protection and access control.** When memory is shared, the OS must control which processes can access which parts, and in what ways.
+- **Long-term storage.** Many programs need to keep information after the computer is powered off. This is provided by the file system.
+
+## Virtual memory
+
+**Virtual memory** is a facility that allows programs to address memory from a *logical* point of view, without regard to how much physical main memory is actually available or where their data physically lives.
+
+Virtual memory was conceived to meet the requirement of having multiple user jobs reside in main memory at the same time. It also protects the system from runaway programs: each process is given its own address space and believes it has exclusive access to memory, so it cannot reach into another process's memory by accident. This is the OS acting as the "magician" from the introduction.
+
+::: {.callout-note title="Did you know" .column-margin}
+With virtual memory, the total memory used by all running programs can be larger than the physical RAM in the machine. Parts of processes that are not currently needed are kept on disk and brought in when they are used. We will see how this works in the memory management lessons.
+:::
+
+## Information protection and security
+
+As computers became shared, networked, and connected to the internet, protecting information became a central OS concern. The main issues are often summarized as the **CIA triad**:
+
+- **Confidentiality.** Only authorized users can read information.
+- **Integrity.** Only authorized users can modify information, and only in authorized ways.
+- **Availability.** Authorized users can access information and services reliably when they need them.
+
+The nature of the threats an organization faces depends on its circumstances; the risks to a bank are different from the risks to a university. In most cases, however, the core problem is the same: **controlling access** to computer systems and the information stored on them.
+
+## Scheduling and resource management
+
+Resource management is arguably the most important responsibility of the OS. The OS must allocate the processor, memory, and I/O devices among many competing processes. Any resource allocation and scheduling policy has to consider three factors:
+
+- **Fairness.** Processes competing for a resource should generally be given roughly equal and fair access to it, especially processes of the same class.
+- **Differential responsiveness.** The OS may need to treat different kinds of jobs differently. For example, a process waiting on user input may deserve faster service than a long-running background calculation.
+- **Efficiency.** The OS should try to maximize throughput, minimize response time, and, in time-sharing systems, serve as many users as possible.
+
+These goals often conflict, which is why we will spend two full lessons on scheduling.
+
+## Fault tolerance
+
+Finally, the OS must help the system keep working when something goes wrong. Because this topic has its own vocabulary and measures, it gets [its own page](./07 Fault Tolerance.qmd).

@@ -1,0 +1,22 @@
+---
+title: "03 Threads"
+---
+
+::: {.callout-note title="Coming soon"}
+The pages for this lesson are still being written.
+:::
+
+## Overview
+
+In this lesson, we will cover threads: what they are, how they differ from processes, how operating systems and thread libraries support them, and how to write multithreaded programs in C with POSIX threads (pthreads).
+
+## Planned Contents
+
+- Processes vs. Threads
+- Multithreading Models (single-threaded vs. multithreaded)
+- Multicore Programming
+- Thread States and Synchronization
+- User-Level and Kernel-Level Threads
+- Thread Libraries and Pthreads
+- Fork-Join Parallelism
+- Threading Issues

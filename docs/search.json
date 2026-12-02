@@ -1,0 +1,1217 @@
+[
+  {
+    "objectID": "lessons/09 Mass Storage/index.html",
+    "href": "lessons/09 Mass Storage/index.html",
+    "title": "09 Mass Storage",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "09 Mass Storage"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Mass Storage/index.html#overview",
+    "href": "lessons/09 Mass Storage/index.html#overview",
+    "title": "09 Mass Storage",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover secondary storage: how hard disk drives and other nonvolatile memory work, how to calculate disk performance, and how the operating system schedules disk requests.",
+    "crumbs": [
+      "Lessons",
+      "09 Mass Storage"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Mass Storage/index.html#planned-contents",
+    "href": "lessons/09 Mass Storage/index.html#planned-contents",
+    "title": "09 Mass Storage",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nHard Disk Drives\nDisk Performance Parameters\nNonvolatile Memory Devices\nDisk Performance Equations\nDisk Scheduling\nFCFS, SCAN, and C-SCAN",
+    "crumbs": [
+      "Lessons",
+      "09 Mass Storage"
+    ]
+  },
+  {
+    "objectID": "lessons/07 Deadlocks/index.html",
+    "href": "lessons/07 Deadlocks/index.html",
+    "title": "07 Deadlocks",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "07 Deadlocks"
+    ]
+  },
+  {
+    "objectID": "lessons/07 Deadlocks/index.html#overview",
+    "href": "lessons/07 Deadlocks/index.html#overview",
+    "title": "07 Deadlocks",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover deadlock and starvation: the conditions that cause a deadlock, how to model resource allocation, and the strategies for preventing, avoiding, and detecting deadlocks.",
+    "crumbs": [
+      "Lessons",
+      "07 Deadlocks"
+    ]
+  },
+  {
+    "objectID": "lessons/07 Deadlocks/index.html#planned-contents",
+    "href": "lessons/07 Deadlocks/index.html#planned-contents",
+    "title": "07 Deadlocks",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nThe Dining Philosophers Problem\nDeadlock and Its Four Conditions\nThe System Model\nResource Allocation Graphs\nReusable and Consumable Resources\nDeadlock Prevention, Avoidance, and Detection",
+    "crumbs": [
+      "Lessons",
+      "07 Deadlocks"
+    ]
+  },
+  {
+    "objectID": "lessons/05 Multiprocessor Scheduling/index.html",
+    "href": "lessons/05 Multiprocessor Scheduling/index.html",
+    "title": "05 Multiprocessor Scheduling",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "05 Multiprocessor Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/05 Multiprocessor Scheduling/index.html#overview",
+    "href": "lessons/05 Multiprocessor Scheduling/index.html#overview",
+    "title": "05 Multiprocessor Scheduling",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover scheduling on systems with more than one processor or core: how multiprocessor systems are classified, how synchronization granularity affects scheduling, and how processes and threads are assigned to processors.",
+    "crumbs": [
+      "Lessons",
+      "05 Multiprocessor Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/05 Multiprocessor Scheduling/index.html#planned-contents",
+    "href": "lessons/05 Multiprocessor Scheduling/index.html#planned-contents",
+    "title": "05 Multiprocessor Scheduling",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nClassifications of Multiprocessor Systems\nSynchronization Granularity\nDesign Issues\nAssigning Processes to Processors\nPrimary/Secondary and Peer Architectures\nProcess and Thread Scheduling",
+    "crumbs": [
+      "Lessons",
+      "05 Multiprocessor Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/index.html",
+    "href": "lessons/03 Threads/index.html",
+    "title": "03 Threads",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/index.html#overview",
+    "href": "lessons/03 Threads/index.html#overview",
+    "title": "03 Threads",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover threads: what they are, how they differ from processes, how operating systems and thread libraries support them, and how to write multithreaded programs in C with POSIX threads (pthreads).",
+    "crumbs": [
+      "Lessons",
+      "03 Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/index.html#planned-contents",
+    "href": "lessons/03 Threads/index.html#planned-contents",
+    "title": "03 Threads",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nProcesses vs. Threads\nMultithreading Models (single-threaded vs. multithreaded)\nMulticore Programming\nThread States and Synchronization\nUser-Level and Kernel-Level Threads\nThread Libraries and Pthreads\nFork-Join Parallelism\nThreading Issues",
+    "crumbs": [
+      "Lessons",
+      "03 Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/09 Review Questions.html",
+    "href": "lessons/02 Process Description and Control/09 Review Questions.html",
+    "title": "Review Questions",
+    "section": "",
+    "text": "Use these questions to check your understanding of Lesson 02. They are similar in style to quiz and exam questions.\n\nName the four memory sections of a process (text, data, heap, stack) and what each one holds.\nList the elements that characterize a process while it is executing.\nWhat is a process control block, and why is it considered the most important data structure in the OS?\nWhat are the three general categories of information in a PCB? Give two examples of each.\nWhy is the PCB a single point of failure?\nWhat is the difference between the PCB and the process image?\nDraw the five-state process model and label every transition with the event that causes it.\nWhat is preemption? Give two situations in which it occurs.\nWhy is there no transition directly from Blocked to Running?\nWhat is swapping, and why does it usually improve performance even though it is an I/O operation?\nList four characteristics of a suspended process.\nExplain the difference between Blocked/Suspend and Ready/Suspend. How does a process move from one to the other?\nGive four reasons a process might be suspended.\nName the four types of OS control tables and what each keeps track of.\nList the four events that cause a process to be created.\nList the five steps the OS takes to create a new process.\nGive five reasons a process might be terminated, and classify each as voluntary or involuntary.\nDistinguish between an interrupt, a trap, and a supervisor call.\nWhat is the difference between a mode switch and a process (context) switch? Which is more expensive, and why?\nList the steps of a context switch in order.\nWhat does fork() return to the parent? To the child? On failure?\nAfter a call to fork(), which process runs first? Explain.\nWhat is a zombie process, and how does wait() prevent one?",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Review Questions"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html",
+    "href": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html",
+    "title": "Interrupts, the Kernel, and Context Switches",
+    "section": "",
+    "text": "For the OS to switch between processes, it must first regain control of the processor from whichever process is running. That happens through an interruption: a pause in the execution of the running program so that some higher-priority work can be handled.\nThere are three mechanisms that interrupt the execution of a process:\n\n\n\n\n\n\n\n\nMechanism\nCause\nUse\n\n\n\n\nInterrupt\nSomething external to the currently executing instruction.\nReacting to asynchronous external events, such as a timer expiring or an I/O device finishing.\n\n\nTrap\nThe execution of the current instruction.\nHandling an error or exception, such as division by zero or an illegal memory access.\n\n\nSupervisor call\nAn explicit request by the program.\nCalling an operating system function, such as opening a file.\n\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThe clock interrupt is what makes time sharing possible. A hardware timer interrupts the processor at regular intervals. If the running process has used up its time slice, the OS takes the opportunity to switch to another process.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Interrupts, the Kernel, and Context Switches"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#interrupting-a-running-process",
+    "href": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#interrupting-a-running-process",
+    "title": "Interrupts, the Kernel, and Context Switches",
+    "section": "",
+    "text": "For the OS to switch between processes, it must first regain control of the processor from whichever process is running. That happens through an interruption: a pause in the execution of the running program so that some higher-priority work can be handled.\nThere are three mechanisms that interrupt the execution of a process:\n\n\n\n\n\n\n\n\nMechanism\nCause\nUse\n\n\n\n\nInterrupt\nSomething external to the currently executing instruction.\nReacting to asynchronous external events, such as a timer expiring or an I/O device finishing.\n\n\nTrap\nThe execution of the current instruction.\nHandling an error or exception, such as division by zero or an illegal memory access.\n\n\nSupervisor call\nAn explicit request by the program.\nCalling an operating system function, such as opening a file.\n\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThe clock interrupt is what makes time sharing possible. A hardware timer interrupts the processor at regular intervals. If the running process has used up its time slice, the OS takes the opportunity to switch to another process.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Interrupts, the Kernel, and Context Switches"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#the-kernel",
+    "href": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#the-kernel",
+    "title": "Interrupts, the Kernel, and Context Switches",
+    "section": "The kernel",
+    "text": "The kernel\nThe kernel is the core of the operating system, sometimes called the “brain” of the OS. It runs in a privileged kernel mode (also called system mode or control mode), in which it can execute instructions and access memory that ordinary programs cannot. User programs run in the less-privileged user mode.\nThe kernel’s functions fall into four groups:\n\nProcess management\n\nProcess creation and termination\nProcess scheduling and dispatching\nProcess switching\nProcess synchronization and support for interprocess communication\nManagement of process control blocks\n\nMemory management\n\nAllocation of address space to processes\nSwapping\nPage and segment management\n\nI/O management\n\nBuffer management\nAllocation of I/O channels and devices to processes\n\nSupport functions\n\nInterrupt handling\nAccounting\nMonitoring",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Interrupts, the Kernel, and Context Switches"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#mode-switching",
+    "href": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#mode-switching",
+    "title": "Interrupts, the Kernel, and Context Switches",
+    "section": "Mode switching",
+    "text": "Mode switching\nAt the end of each instruction cycle, the processor checks whether an interrupt is pending.\n\nIf no interrupt is pending, the processor moves on to the fetch stage and fetches the next instruction of the current process.\nIf an interrupt is pending, the processor:\n\nSets the program counter to the starting address of the interrupt handler program.\nSwitches from user mode to kernel mode, so the interrupt handling code can use privileged instructions.\n\n\nThis is a mode switch. It does not necessarily mean a different process will run next. After a simple interrupt (for example, an I/O device reporting a minor status change) the OS can handle it and return to the same process. Because only a small amount of state has to be saved and restored, a mode switch is relatively cheap.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Interrupts, the Kernel, and Context Switches"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#process-context-switching",
+    "href": "lessons/02 Process Description and Control/07 Interrupts the Kernel and Context Switches.html#process-context-switching",
+    "title": "Interrupts, the Kernel, and Context Switches",
+    "section": "Process (context) switching",
+    "text": "Process (context) switching\nA process switch, also called a context switch, happens when the OS decides to give the processor to a different process. It can be triggered by a clock interrupt, an I/O interrupt, a memory fault, a trap, or a supervisor call. The steps are:\n\nSave the context of the processor, including the program counter and other registers.\nUpdate the PCB of the process that is currently running. This includes changing its state (to Ready, Blocked, Ready/Suspend, or Exit) and recording why it left the Running state.\nMove that PCB to the appropriate queue (ready, blocked on a specific event, or ready/suspend).\nSelect another process for execution. (Choosing which one is the job of the scheduler, which is covered in a later lesson.)\nUpdate the PCB of the selected process, including changing its state to Running.\nUpdate the memory management data structures, depending on how address translation is managed.\nRestore the context of the processor to what it was when the selected process was last switched out, by loading its saved program counter and registers.\n\nA process switch requires much more work than a mode switch, so it is more expensive. Time spent switching is overhead: during a context switch, no user process is making progress.\n\n\n\n\n\n\nMode switch vs. process switch\n\n\n\nEvery process switch includes a mode switch (into the kernel and back), but not every mode switch causes a process switch.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Interrupts, the Kernel, and Context Switches"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/05 The Process Image and OS Tables.html",
+    "href": "lessons/02 Process Description and Control/05 The Process Image and OS Tables.html",
+    "title": "The Process Image and OS Tables",
+    "section": "",
+    "text": "Each process has a number of attributes that the OS uses to control it. The collection of a process’s program, data, stack, and attributes is called the process image (sometimes also called the context of the process).\nThe process image contains:\n\n\n\nElement\nDescription\n\n\n\n\nUser data\nThe modifiable part of the user space. This includes program data, a user stack area, and any programs that may be modified.\n\n\nUser program\nThe program to be executed.\n\n\nStack\nOne or more LIFO stacks used to store parameters and calling addresses for procedure and system calls.\n\n\nProcess control block\nThe attributes the OS needs to control the process (see The Process Control Block).\n\n\n\n\n\n\n\n\n\nPCB vs. process image\n\n\n\nThese two are easy to confuse, and the difference often appears on exams:\n\nThe PCB is the OS data structure describing the process: its identifiers, state, saved registers, scheduling information, and so on.\nThe process image is everything that makes up the process: the program code, its data, its stack(s), and the PCB.\n\nIn other words, the PCB is one part of the process image.\n\n\nThe location of a process image depends on the memory management scheme in use. With virtual memory, the process image does not need to be entirely in main memory, or even in one contiguous block. Parts of it may be on disk until they are needed.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Image and OS Tables"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/05 The Process Image and OS Tables.html#the-process-image",
+    "href": "lessons/02 Process Description and Control/05 The Process Image and OS Tables.html#the-process-image",
+    "title": "The Process Image and OS Tables",
+    "section": "",
+    "text": "Each process has a number of attributes that the OS uses to control it. The collection of a process’s program, data, stack, and attributes is called the process image (sometimes also called the context of the process).\nThe process image contains:\n\n\n\nElement\nDescription\n\n\n\n\nUser data\nThe modifiable part of the user space. This includes program data, a user stack area, and any programs that may be modified.\n\n\nUser program\nThe program to be executed.\n\n\nStack\nOne or more LIFO stacks used to store parameters and calling addresses for procedure and system calls.\n\n\nProcess control block\nThe attributes the OS needs to control the process (see The Process Control Block).\n\n\n\n\n\n\n\n\n\nPCB vs. process image\n\n\n\nThese two are easy to confuse, and the difference often appears on exams:\n\nThe PCB is the OS data structure describing the process: its identifiers, state, saved registers, scheduling information, and so on.\nThe process image is everything that makes up the process: the program code, its data, its stack(s), and the PCB.\n\nIn other words, the PCB is one part of the process image.\n\n\nThe location of a process image depends on the memory management scheme in use. With virtual memory, the process image does not need to be entirely in main memory, or even in one contiguous block. Parts of it may be on disk until they are needed.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Image and OS Tables"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/05 The Process Image and OS Tables.html#implementing-the-process-model-os-control-tables",
+    "href": "lessons/02 Process Description and Control/05 The Process Image and OS Tables.html#implementing-the-process-model-os-control-tables",
+    "title": "The Process Image and OS Tables",
+    "section": "Implementing the process model: OS control tables",
+    "text": "Implementing the process model: OS control tables\nTo manage processes and the resources they use, the OS needs information about the current status of every process and every resource. It keeps this information in a set of tables. There are four main types.\n\nProcess tables\nThe process table has one entry per process, and each entry points to (or contains) that process’s PCB. Process tables are the key to process management. They must contain some reference, direct or indirect, to the memory, I/O, and files used by each process. The tables themselves are stored in memory that the OS can access, so they are subject to memory management too.\n\n\nMemory tables\nMemory tables keep track of both main (real) memory and secondary (virtual) memory. Some of main memory is reserved for the OS, and the rest is available to processes. Processes are kept on secondary memory using some form of virtual memory or swapping mechanism. Memory tables include:\n\nThe allocation of main memory to processes.\nThe allocation of secondary memory to processes.\nProtection attributes of blocks of main or virtual memory, such as which processes may access certain shared regions.\nAny information needed to manage virtual memory.\n\n\n\nI/O tables\nI/O tables are used by the OS to manage the I/O devices and channels of the computer system. At any given time, an I/O device may be available or assigned to a particular process. If an I/O operation is in progress, the OS needs to know:\n\nThe status of the I/O operation.\nThe location in main memory being used as the source or destination of the transfer.\n\n\n\nFile tables\nFile tables provide information about:\n\nThe existence of files.\nTheir location on secondary storage.\nTheir current status.\nOther attributes.\n\nMuch of this information may be maintained by a separate file management system. In that case the OS itself has little or no direct knowledge of files.\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThese tables are linked together. A process table entry points into the memory tables for that process’s memory, into the I/O tables for its devices, and into the file tables for its open files.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Image and OS Tables"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/03 Process States.html",
+    "href": "lessons/02 Process Description and Control/03 Process States.html",
+    "title": "Process States",
+    "section": "",
+    "text": "To understand process states, it helps to look at how processes actually share the processor.\nThe trace of a process is the sequence of instructions that execute for that process. The behavior of the processor as a whole can be described by showing how the traces of the various processes are interleaved: the processor runs a few instructions from process A, then some from process B, then some from process C, then back to A, and so on.\nSwitching the processor from one process to another is the job of a small program called the dispatcher. Each time the dispatcher runs, it chooses a process and gives it the processor.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process States"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/03 Process States.html#process-traces-and-the-dispatcher",
+    "href": "lessons/02 Process Description and Control/03 Process States.html#process-traces-and-the-dispatcher",
+    "title": "Process States",
+    "section": "",
+    "text": "To understand process states, it helps to look at how processes actually share the processor.\nThe trace of a process is the sequence of instructions that execute for that process. The behavior of the processor as a whole can be described by showing how the traces of the various processes are interleaved: the processor runs a few instructions from process A, then some from process B, then some from process C, then back to A, and so on.\nSwitching the processor from one process to another is the job of a small program called the dispatcher. Each time the dispatcher runs, it chooses a process and gives it the processor.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process States"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/03 Process States.html#the-five-state-model",
+    "href": "lessons/02 Process Description and Control/03 Process States.html#the-five-state-model",
+    "title": "Process States",
+    "section": "The five-state model",
+    "text": "The five-state model\nAs a process runs, it moves between states. The most common model uses five:\n\nNew. The process is being created. The OS has built its PCB but has not yet committed to running it, usually because it has not yet loaded the process into main memory.\nReady. The process is prepared to run and is waiting to be assigned to the processor.\nRunning. The process’s instructions are currently being executed.\nBlocked (also called Waiting). The process cannot continue until some event occurs, such as the completion of an I/O operation.\nExit (also called Terminated). The process has finished execution, or has been stopped, and is being cleaned up by the OS.\n\n\n\n\n\n\nstateDiagram-v2\n    direction LR\n    [*] --&gt; New\n    New --&gt; Ready : Admit\n    Ready --&gt; Running : Dispatch\n    Running --&gt; Ready : Timeout\n    Running --&gt; Blocked : Event wait\n    Blocked --&gt; Ready : Event occurs\n    Running --&gt; Exit : Release\n    Exit --&gt; [*]",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process States"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/03 Process States.html#state-transitions",
+    "href": "lessons/02 Process Description and Control/03 Process States.html#state-transitions",
+    "title": "Process States",
+    "section": "State transitions",
+    "text": "State transitions\nEach arrow in the diagram corresponds to a specific event:\n\nNull → New. A new process is created (we will see the reasons on a later page).\nNew → Ready (Admit). The OS is prepared to take on another process. Systems limit how many processes can exist at once, so this step may not happen immediately.\nReady → Running (Dispatch). The scheduler selects this process to run next, and the dispatcher gives it the processor.\nRunning → Ready (Timeout). The process has used up its allowed time slice, or a higher-priority process has become ready. This is called preemption: the OS forcibly takes the processor away from a process before it is finished.\nRunning → Blocked (Event wait). The process requests something it has to wait for, such as reading from a file or waiting for a message from another process.\nBlocked → Ready (Event occurs). The event the process was waiting for happens (for example, the disk read completes).\nRunning → Exit (Release). The process finishes normally or is aborted.\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThere is no arrow from Blocked straight to Running. When the event a process is waiting for occurs, the process becomes ready; it still has to wait its turn to be dispatched.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process States"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/03 Process States.html#queues",
+    "href": "lessons/02 Process Description and Control/03 Process States.html#queues",
+    "title": "Process States",
+    "section": "Queues",
+    "text": "Queues\nThe OS implements these states with queues. Processes that are ready to run wait in a ready queue. When the dispatcher needs a new process, it takes one from the ready queue. Blocked processes wait in a blocked queue; many systems keep a separate blocked queue for each event, so that when an event occurs, the OS can move every process waiting on that specific event to the ready queue at once.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process States"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/01 The Process Model.html",
+    "href": "lessons/02 Process Description and Control/01 The Process Model.html",
+    "title": "The Process Model",
+    "section": "",
+    "text": "Recall from Lesson 01 that a process is a program in execution. The difference is worth repeating:\n\nA program is passive. It is a file of instructions stored on disk.\nA process is active. It is a program that has been loaded into memory and is running, with its own data, its own registers, and its own position in the code.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Model"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/01 The Process Model.html#programs-and-processes",
+    "href": "lessons/02 Process Description and Control/01 The Process Model.html#programs-and-processes",
+    "title": "The Process Model",
+    "section": "",
+    "text": "Recall from Lesson 01 that a process is a program in execution. The difference is worth repeating:\n\nA program is passive. It is a file of instructions stored on disk.\nA process is active. It is a program that has been loaded into memory and is running, with its own data, its own registers, and its own position in the code.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Model"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/01 The Process Model.html#the-process-model",
+    "href": "lessons/02 Process Description and Control/01 The Process Model.html#the-process-model",
+    "title": "The Process Model",
+    "section": "The process model",
+    "text": "The process model\nIn a modern operating system, all runnable software on the computer (sometimes including parts of the OS itself) is organized into a number of processes.\nConceptually, each process has its own virtual CPU. In reality, a physical CPU switches back and forth between processes very quickly. Because each process gets the processor in short, frequent bursts, they all appear to be running at the same time. This rapid switching is what the OS uses to create the illusion of many programs running at once on one processor.\n\n\n\n\n\n\n\nDid you know\n\n\n\nOn a system with several cores, a few processes really do run at the same instant, one per core. But there are almost always many more processes than cores, so the switching still happens.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Model"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/01 The Process Model.html#process-elements",
+    "href": "lessons/02 Process Description and Control/01 The Process Model.html#process-elements",
+    "title": "The Process Model",
+    "section": "Process elements",
+    "text": "Process elements\nA process is made up of program code and the data associated with that code. When a program is loaded into memory as a process, its memory is usually divided into four sections:\n\n\n\n\n\n\n\nSection\nContents\n\n\n\n\nText\nThe executable code (machine instructions) of the program.\n\n\nData\nGlobal and static variables, which exist for the whole life of the process.\n\n\nHeap\nMemory that is allocated dynamically while the program runs, for example with malloc() in C.\n\n\nStack\nTemporary data for function calls: function parameters, return addresses, and local variables. The stack grows and shrinks as functions are called and return.\n\n\n\n\n\n\n\n\nflowchart TB\n    S[\"Stack (grows down)\"]\n    F[\"(free space)\"]\n    H[\"Heap (grows up)\"]\n    D[\"Data\"]\n    T[\"Text\"]\n    S --- F --- H --- D --- T\n\n\n\n\n\n\nThe stack is a last-in, first-out (LIFO) structure: each function call pushes a new frame holding its parameters, local variables, and return address, and returning from the function pops that frame off. The heap and the stack grow toward each other into the free space between them.\n\n\n\n\n\n\nHeap memory vs. the heap data structure\n\n\n\nThe heap section of a process has nothing to do with the heap data structure (the priority-queue tree you may have seen in a data structures course). In this context, “heap” just means the pool of memory used for dynamic allocation.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Model"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/01 The Process Model.html#characterizing-a-running-process",
+    "href": "lessons/02 Process Description and Control/01 The Process Model.html#characterizing-a-running-process",
+    "title": "The Process Model",
+    "section": "Characterizing a running process",
+    "text": "Characterizing a running process\nWhile a process is executing, it can be uniquely characterized by a set of elements:\n\nIdentifier. A unique number for the process, its process ID (PID).\nState. Whether the process is currently running, ready, waiting, and so on.\nPriority. Its priority relative to other processes.\nProgram counter. The address of the next instruction to be executed.\nMemory pointers. Pointers to the program code, data, and any shared memory blocks.\nContext data. The data held in the processor’s registers while the process is executing.\nI/O status information. Outstanding I/O requests, I/O devices assigned to the process, open files, and so on.\nAccounting information. The amount of processor time used, time limits, account numbers, and so on.\n\nAll of this information is stored in a data structure called the process control block, which is the subject of the next page.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Model"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/08 Review Questions.html",
+    "href": "lessons/01 Operating System Overview/08 Review Questions.html",
+    "title": "Review Questions",
+    "section": "",
+    "text": "Use these questions to check your understanding of Lesson 01. They are similar in style to quiz and exam questions.\n\nName the four main parts of a computer system and describe the role of each.\nWhat are the three main objectives of operating system design?\nDescribe the three roles an OS plays (referee, magician, and glue) and give an example of each.\nList four services an operating system provides to programs and users.\nGive three reasons an operating system evolves over time.\nWhat problems did simple batch systems solve, and what overhead did the monitor introduce?\nA program reads a record (15 µs), executes 100 instructions (1 µs), and writes a record (15 µs). What is its CPU utilization on a uniprogrammed system? How does multiprogramming improve this?\nExplain the difference between multiprogramming and multiprocessing.\nHow do the goals of batch multiprogramming and time sharing differ?\nWhat is the difference between a program and a process?\nWhat are the three components of a process? What is included in the execution context?\nAs you move down the memory hierarchy, what happens to cost per bit, capacity, access time, and frequency of access?\nWhat is the principle of locality, and why does it make the memory hierarchy (and cache memory) effective?\nWhat is the purpose of a cache replacement algorithm? Describe LRU.\nWhat is virtual memory, and what two problems does it help solve?\nDefine the three parts of the CIA triad.\nWhat three factors must a resource allocation policy consider?\nA system has an MTTF of 500 hours and an MTTR of 5 hours. What is its availability?\nDistinguish between permanent, transient, and intermittent faults.\nDescribe spatial, temporal, and information redundancy. Which one does not work well for permanent faults, and why?",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Review Questions"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/06 OS Responsibilities.html",
+    "href": "lessons/01 Operating System Overview/06 OS Responsibilities.html",
+    "title": "OS Responsibilities",
+    "section": "",
+    "text": "Beyond running programs, an operating system takes on several major areas of responsibility. Each of these gets more detailed treatment later in the course; this page gives an overview.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Responsibilities"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/06 OS Responsibilities.html#memory-management",
+    "href": "lessons/01 Operating System Overview/06 OS Responsibilities.html#memory-management",
+    "title": "OS Responsibilities",
+    "section": "Memory management",
+    "text": "Memory management\nThe OS is responsible for managing main memory so that many processes can share it safely and efficiently. From the user’s and programmer’s point of view, the OS must provide:\n\nProcess isolation. Each process must be prevented from interfering with the memory of other processes, and with the OS itself.\nAutomatic allocation and management. Programs should be given memory dynamically, as they need it, without the programmer having to know where in physical memory it lives.\nSupport for modular programming. Programmers should be able to define program modules, and create, destroy, or resize them dynamically.\nProtection and access control. When memory is shared, the OS must control which processes can access which parts, and in what ways.\nLong-term storage. Many programs need to keep information after the computer is powered off. This is provided by the file system.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Responsibilities"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/06 OS Responsibilities.html#virtual-memory",
+    "href": "lessons/01 Operating System Overview/06 OS Responsibilities.html#virtual-memory",
+    "title": "OS Responsibilities",
+    "section": "Virtual memory",
+    "text": "Virtual memory\nVirtual memory is a facility that allows programs to address memory from a logical point of view, without regard to how much physical main memory is actually available or where their data physically lives.\nVirtual memory was conceived to meet the requirement of having multiple user jobs reside in main memory at the same time. It also protects the system from runaway programs: each process is given its own address space and believes it has exclusive access to memory, so it cannot reach into another process’s memory by accident. This is the OS acting as the “magician” from the introduction.\n\n\n\n\n\n\n\nDid you know\n\n\n\nWith virtual memory, the total memory used by all running programs can be larger than the physical RAM in the machine. Parts of processes that are not currently needed are kept on disk and brought in when they are used. We will see how this works in the memory management lessons.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Responsibilities"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/06 OS Responsibilities.html#information-protection-and-security",
+    "href": "lessons/01 Operating System Overview/06 OS Responsibilities.html#information-protection-and-security",
+    "title": "OS Responsibilities",
+    "section": "Information protection and security",
+    "text": "Information protection and security\nAs computers became shared, networked, and connected to the internet, protecting information became a central OS concern. The main issues are often summarized as the CIA triad:\n\nConfidentiality. Only authorized users can read information.\nIntegrity. Only authorized users can modify information, and only in authorized ways.\nAvailability. Authorized users can access information and services reliably when they need them.\n\nThe nature of the threats an organization faces depends on its circumstances; the risks to a bank are different from the risks to a university. In most cases, however, the core problem is the same: controlling access to computer systems and the information stored on them.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Responsibilities"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/06 OS Responsibilities.html#scheduling-and-resource-management",
+    "href": "lessons/01 Operating System Overview/06 OS Responsibilities.html#scheduling-and-resource-management",
+    "title": "OS Responsibilities",
+    "section": "Scheduling and resource management",
+    "text": "Scheduling and resource management\nResource management is arguably the most important responsibility of the OS. The OS must allocate the processor, memory, and I/O devices among many competing processes. Any resource allocation and scheduling policy has to consider three factors:\n\nFairness. Processes competing for a resource should generally be given roughly equal and fair access to it, especially processes of the same class.\nDifferential responsiveness. The OS may need to treat different kinds of jobs differently. For example, a process waiting on user input may deserve faster service than a long-running background calculation.\nEfficiency. The OS should try to maximize throughput, minimize response time, and, in time-sharing systems, serve as many users as possible.\n\nThese goals often conflict, which is why we will spend two full lessons on scheduling.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Responsibilities"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/06 OS Responsibilities.html#fault-tolerance",
+    "href": "lessons/01 Operating System Overview/06 OS Responsibilities.html#fault-tolerance",
+    "title": "OS Responsibilities",
+    "section": "Fault tolerance",
+    "text": "Fault tolerance\nFinally, the OS must help the system keep working when something goes wrong. Because this topic has its own vocabulary and measures, it gets its own page.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Responsibilities"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/04 The Process.html",
+    "href": "lessons/01 Operating System Overview/04 The Process.html",
+    "title": "The Process",
+    "section": "",
+    "text": "The process is fundamental to the structure of every modern operating system. We will spend all of Lesson 02 on processes, so this page is just a first introduction.\nA process has been defined in several ways, all of which describe the same idea:\n\nA program in execution.\nAn instance of a program running on a computer.\nThe entity that can be assigned to, and executed on, a processor.\nA unit of activity characterized by a single sequential thread of execution, a current state, and an associated set of system resources.\n\nThe key distinction is between a program and a process. A program is a passive file sitting on disk: a list of instructions. A process is active: it is that program loaded into memory and actually running, with its own data and its own place in the execution.\n\n\n\n\n\n\n\nDid you know\n\n\n\nYou can run the same program many times at once. Opening three terminal windows starts three separate processes of the same shell program, each with its own data and state.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Process"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/04 The Process.html#what-is-a-process",
+    "href": "lessons/01 Operating System Overview/04 The Process.html#what-is-a-process",
+    "title": "The Process",
+    "section": "",
+    "text": "The process is fundamental to the structure of every modern operating system. We will spend all of Lesson 02 on processes, so this page is just a first introduction.\nA process has been defined in several ways, all of which describe the same idea:\n\nA program in execution.\nAn instance of a program running on a computer.\nThe entity that can be assigned to, and executed on, a processor.\nA unit of activity characterized by a single sequential thread of execution, a current state, and an associated set of system resources.\n\nThe key distinction is between a program and a process. A program is a passive file sitting on disk: a list of instructions. A process is active: it is that program loaded into memory and actually running, with its own data and its own place in the execution.\n\n\n\n\n\n\n\nDid you know\n\n\n\nYou can run the same program many times at once. Opening three terminal windows starts three separate processes of the same shell program, each with its own data and state.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Process"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/04 The Process.html#components-of-a-process",
+    "href": "lessons/01 Operating System Overview/04 The Process.html#components-of-a-process",
+    "title": "The Process",
+    "section": "Components of a process",
+    "text": "Components of a process\nA process can be thought of as consisting of three components:\n\nAn executable program (the instructions).\nThe associated data needed by the program: variables, work space, and buffers.\nThe execution context of the program.\n\nThe execution context, sometimes called the process state, is the internal data the OS uses to supervise and control the process. It includes:\n\nThe contents of the processor registers, such as the program counter and data registers, at the moment the process last ran.\nInformation the OS uses to manage the process, such as its priority and whether it is waiting for an I/O event to complete.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Process"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/04 The Process.html#why-the-context-matters",
+    "href": "lessons/01 Operating System Overview/04 The Process.html#why-the-context-matters",
+    "title": "The Process",
+    "section": "Why the context matters",
+    "text": "Why the context matters\nThe entire state of a process at any instant is contained in its context. This is what makes multiprogramming possible: when the OS switches the processor away from one process, it saves that process’s context. Later, it restores the context, and the process continues exactly where it left off, as if it had never been interrupted.\nDefining a process this way also makes the OS easier to extend. When designers want to add a new feature, such as a new piece of accounting or scheduling information, they can usually do it by expanding the context to include whatever new information the feature needs.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Process"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/02 OS Services and Evolution.html",
+    "href": "lessons/01 Operating System Overview/02 OS Services and Evolution.html",
+    "title": "OS Services and Evolution",
+    "section": "",
+    "text": "The “glue” role from the previous page shows up as a set of services that the operating system offers to programs and users. The most common are:\n\nProgram development. The OS provides (or supports) tools such as editors, compilers, and debuggers that help programmers create programs.\nProgram execution. Running a program takes many steps: loading instructions and data into memory, initializing I/O devices and files, and preparing other resources. The OS handles these steps for the user.\nAccess to I/O devices. Every device has its own set of instructions and control signals. The OS hides these details behind a uniform interface, so a program can use simple read and write operations.\nControlled access to files. The OS understands the structure of the storage device and the file format, and it enforces protection so that users can only access the files they are allowed to.\nError detection and response. Hardware errors (such as a memory or device failure) and software errors (such as division by zero or an attempt to access a forbidden memory location) can occur while the system runs. The OS must detect them and respond in a way that has the least impact on running applications, whether that is ending the offending program, retrying an operation, or simply reporting the error.\nAccounting. The OS collects usage statistics for resources and monitors performance. This information can be used to tune the system, anticipate future needs, or bill users in shared environments.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Services and Evolution"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/02 OS Services and Evolution.html#services-provided-by-the-os",
+    "href": "lessons/01 Operating System Overview/02 OS Services and Evolution.html#services-provided-by-the-os",
+    "title": "OS Services and Evolution",
+    "section": "",
+    "text": "The “glue” role from the previous page shows up as a set of services that the operating system offers to programs and users. The most common are:\n\nProgram development. The OS provides (or supports) tools such as editors, compilers, and debuggers that help programmers create programs.\nProgram execution. Running a program takes many steps: loading instructions and data into memory, initializing I/O devices and files, and preparing other resources. The OS handles these steps for the user.\nAccess to I/O devices. Every device has its own set of instructions and control signals. The OS hides these details behind a uniform interface, so a program can use simple read and write operations.\nControlled access to files. The OS understands the structure of the storage device and the file format, and it enforces protection so that users can only access the files they are allowed to.\nError detection and response. Hardware errors (such as a memory or device failure) and software errors (such as division by zero or an attempt to access a forbidden memory location) can occur while the system runs. The OS must detect them and respond in a way that has the least impact on running applications, whether that is ending the offending program, retrying an operation, or simply reporting the error.\nAccounting. The OS collects usage statistics for resources and monitors performance. This information can be used to tune the system, anticipate future needs, or bill users in shared environments.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Services and Evolution"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/02 OS Services and Evolution.html#why-operating-systems-evolve",
+    "href": "lessons/01 Operating System Overview/02 OS Services and Evolution.html#why-operating-systems-evolve",
+    "title": "OS Services and Evolution",
+    "section": "Why operating systems evolve",
+    "text": "Why operating systems evolve\nAn operating system is never really “finished.” A major OS will change over time for several reasons:\n\nNew types of hardware. For example, early systems were not designed for touchscreens, solid-state drives, or multicore processors. When new hardware appears, the OS must learn to use it.\nHardware upgrades. Faster processors, larger memories, and new device versions often require changes to how the OS manages them.\nNew features. Users and applications expect new services over time, such as better security tools or new networking capabilities.\nFixes. Every OS contains faults. Some are discovered long after release and must be fixed, and the fixes sometimes introduce new faults of their own.\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThe need to evolve is a big reason operating systems are built in a modular way, with clearly defined interfaces between components. A modular design lets one part (for example, a device driver) be replaced without rewriting the rest of the system.\n\nBecause change is guaranteed, the ability to evolve is treated as a design objective in its own right, alongside convenience and efficiency.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "OS Services and Evolution"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "CSC 3453: Operating Systems",
+    "section": "",
+    "text": "Welcome to the course notes for CSC 3453 — Operating Systems at Louisiana Tech University.\nThese notes follow the order of the course calendar. Each lesson is broken into short pages that you can read before class, review after class, and come back to while studying for quizzes and exams. Use the sidebar to move between lessons, or the search box to find a specific term.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#lessons",
+    "href": "index.html#lessons",
+    "title": "CSC 3453: Operating Systems",
+    "section": "Lessons",
+    "text": "Lessons\n\n\n\nLesson\nTopic\n\n\n\n\n01\nOperating System Overview\n\n\n02\nProcess Description and Control\n\n\n03\nThreads\n\n\n04\nUniprocessor Scheduling\n\n\n05\nMultiprocessor Scheduling\n\n\n06\nConcurrency: Mutual Exclusion and Synchronization\n\n\n07\nDeadlocks and Starvation\n\n\n08\nMain Memory\n\n\n09\nMass Storage",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#recommended-textbook",
+    "href": "index.html#recommended-textbook",
+    "title": "CSC 3453: Operating Systems",
+    "section": "Recommended Textbook",
+    "text": "Recommended Textbook\nOperating System Concepts, 10th Edition (Silberschatz, Galvin, and Gagne). The textbook is recommended, not required; these notes cover everything you are responsible for in class.\n\n\n\n\n\n\nCode examples\n\n\n\nMany lessons include short C programs. They are written for Linux and compiled with gcc. Programs that use threads must be linked with the pthread library, for example: gcc example.c -o example -pthread.",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/01 Introduction.html",
+    "href": "lessons/01 Operating System Overview/01 Introduction.html",
+    "title": "Introduction",
+    "section": "",
+    "text": "Before we can talk about what an operating system is, it helps to look at where it sits. A computer system can be divided into four main parts:\n\nHardware provides the basic computing resources: the processor (CPU), memory, storage, and input/output (I/O) devices. Hardware does the actual calculation, but only when asked.\nThe operating system controls and coordinates the use of that hardware among the various applications and users that want it.\nApplication programs define how the system’s resources are used to solve the user’s problems. Word processors, compilers, web browsers, and database systems are all application programs.\nUsers are whoever (or whatever) is asking the computer to do work. A user is usually a person, but it can also be a machine or another computer.\n\nThese parts are usually drawn as layers, where each layer only talks to the layers next to it:\n\n\n\n\n\nflowchart TB\n    U[Users]\n    A[Application Programs]\n    OS[Operating System]\n    SU[System Utilities]\n    HA[Hardware Abstraction]\n    H[Hardware]\n    U &lt;--&gt; A\n    U &lt;--&gt; OS\n    U &lt;--&gt; SU\n    A &lt;--&gt; OS\n    A &lt;--&gt; SU\n    OS &lt;--&gt; SU\n    OS &lt;--&gt; HA\n    SU &lt;--&gt; HA\n    HA &lt;--&gt; H\n\n\n\n\n\n\nNotice that applications never reach the hardware directly. Every request to read a file, draw to the screen, or send data over the network passes through the operating system first.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/01 Introduction.html#the-computer-system",
+    "href": "lessons/01 Operating System Overview/01 Introduction.html#the-computer-system",
+    "title": "Introduction",
+    "section": "",
+    "text": "Before we can talk about what an operating system is, it helps to look at where it sits. A computer system can be divided into four main parts:\n\nHardware provides the basic computing resources: the processor (CPU), memory, storage, and input/output (I/O) devices. Hardware does the actual calculation, but only when asked.\nThe operating system controls and coordinates the use of that hardware among the various applications and users that want it.\nApplication programs define how the system’s resources are used to solve the user’s problems. Word processors, compilers, web browsers, and database systems are all application programs.\nUsers are whoever (or whatever) is asking the computer to do work. A user is usually a person, but it can also be a machine or another computer.\n\nThese parts are usually drawn as layers, where each layer only talks to the layers next to it:\n\n\n\n\n\nflowchart TB\n    U[Users]\n    A[Application Programs]\n    OS[Operating System]\n    SU[System Utilities]\n    HA[Hardware Abstraction]\n    H[Hardware]\n    U &lt;--&gt; A\n    U &lt;--&gt; OS\n    U &lt;--&gt; SU\n    A &lt;--&gt; OS\n    A &lt;--&gt; SU\n    OS &lt;--&gt; SU\n    OS &lt;--&gt; HA\n    SU &lt;--&gt; HA\n    HA &lt;--&gt; H\n\n\n\n\n\n\nNotice that applications never reach the hardware directly. Every request to read a file, draw to the screen, or send data over the network passes through the operating system first.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/01 Introduction.html#what-is-a-system",
+    "href": "lessons/01 Operating System Overview/01 Introduction.html#what-is-a-system",
+    "title": "Introduction",
+    "section": "What is a system?",
+    "text": "What is a system?\nThe word system shows up constantly in this course, so it is worth defining. A system is a complex unit formed of many, often diverse, parts that are subject to a common plan or serve a common purpose. A computer system fits that definition well: the CPU, memory, disks, and devices are very different from one another, but they all work toward running the user’s programs.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/01 Introduction.html#what-is-an-operating-system",
+    "href": "lessons/01 Operating System Overview/01 Introduction.html#what-is-an-operating-system",
+    "title": "Introduction",
+    "section": "What is an operating system?",
+    "text": "What is an operating system?\nAn operating system (OS) is a complex program that acts as an intermediary, or interface, between users and the hardware. Raw hardware interfaces are difficult to use: they are full of device-specific details, timing requirements, and registers that must be set in exactly the right order. The OS turns these awkward interfaces into clean, clear abstractions (files, processes, windows, network connections) that programs and users can work with.\n\nGoals of an operating system\nAn operating system has three main goals:\n\nExecute user programs and make solving the user’s problems easier.\nMake the computer convenient to use.\nUse the hardware efficiently.\n\nThese goals sometimes pull against each other. An interface that is very convenient for the user may waste processor time, and a system that squeezes every cycle out of the hardware may be awkward to use. Much of operating system design is about balancing the two.\n\n\n\n\n\n\n\nDid you know\n\n\n\nA third design objective is often added to convenience and efficiency: the ability to evolve. An OS should be built so that new hardware, new services, and fixes can be added without breaking what already works. We will return to this on the next page.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/01 Introduction.html#the-roles-an-os-plays",
+    "href": "lessons/01 Operating System Overview/01 Introduction.html#the-roles-an-os-plays",
+    "title": "Introduction",
+    "section": "The roles an OS plays",
+    "text": "The roles an OS plays\nA helpful way to think about an operating system is through three roles it plays at the same time:\n\nReferee. The OS manages shared resources (memory, the CPU, disks, and networks) and makes sure they are used appropriately. When two programs want the same resource, the OS decides who gets it and when.\nMagician. The OS creates useful illusions. Each running program behaves as if it had a very large amount of memory and exclusive access to the CPU, even though in reality it shares both with many other programs.\nGlue. The OS offers a set of common services (such as opening a file or allocating memory) that work the same way regardless of the specific hardware underneath. A program written against these services does not need to change when the disk or graphics card does.\n\nKeep these three roles in mind. Nearly every topic in this course (scheduling, memory management, concurrency, security) is an example of the OS acting as a referee, a magician, or glue.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/03 History of Operating Systems.html",
+    "href": "lessons/01 Operating System Overview/03 History of Operating Systems.html",
+    "title": "History of Operating Systems",
+    "section": "",
+    "text": "Operating systems did not appear fully formed. They developed in response to specific problems, and each phase in their history solved a problem left by the one before it. Historically, operating systems have gone through four major phases:\n\nSerial processing\nSimple batch systems\nMultiprogrammed batch systems\nTime-sharing systems",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "History of Operating Systems"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/03 History of Operating Systems.html#four-major-phases",
+    "href": "lessons/01 Operating System Overview/03 History of Operating Systems.html#four-major-phases",
+    "title": "History of Operating Systems",
+    "section": "",
+    "text": "Operating systems did not appear fully formed. They developed in response to specific problems, and each phase in their history solved a problem left by the one before it. Historically, operating systems have gone through four major phases:\n\nSerial processing\nSimple batch systems\nMultiprogrammed batch systems\nTime-sharing systems",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "History of Operating Systems"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/03 History of Operating Systems.html#serial-processing-roughly-19451955",
+    "href": "lessons/01 Operating System Overview/03 History of Operating Systems.html#serial-processing-roughly-19451955",
+    "title": "History of Operating Systems",
+    "section": "Serial processing (roughly 1945–1955)",
+    "text": "Serial processing (roughly 1945–1955)\nThe earliest computers had no operating system at all. Programmers interacted directly with the hardware, loading programs through switches, punched cards, or paper tape, and reading results from lights or a printer. Users took turns with the machine one after another, in series, which is where the name comes from.\nThis approach had two main problems:\n\nScheduling. Most installations used a hard-copy sign-up sheet to reserve computer time. If a user’s job finished early, the remaining time was wasted. If it ran long, the user was forced to stop before finishing.\nSetup time. A considerable amount of time was spent just preparing a program to run: loading the compiler, loading the source program, saving the compiled program, and loading and linking it. If an error occurred, the user often had to start the setup over.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "History of Operating Systems"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/03 History of Operating Systems.html#simple-batch-systems-roughly-19551965",
+    "href": "lessons/01 Operating System Overview/03 History of Operating Systems.html#simple-batch-systems-roughly-19551965",
+    "title": "History of Operating Systems",
+    "section": "Simple batch systems (roughly 1955–1965)",
+    "text": "Simple batch systems (roughly 1955–1965)\nEarly computers were extremely expensive, so it was important to keep the processor as busy as possible. The central idea behind simple batch systems was a piece of software called the monitor.\nWith a monitor:\n\nThe user no longer interacts directly with the processor.\nUsers submit jobs (on cards or tape) to a computer operator, who groups, or batches, them together and places them on an input device.\nThe monitor reads in one job at a time and transfers control to it. When the job finishes, it branches back to the monitor, which immediately loads the next job.\n\nThe monitor is an early ancestor of the operating system. It removed much of the wasted setup and scheduling time, but it came with overhead:\n\nA portion of main memory is now permanently given to the monitor.\nSome processor time is spent running the monitor instead of user programs.\n\nEven so, the improvement in processor utilization was well worth the cost.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "History of Operating Systems"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/03 History of Operating Systems.html#multiprogrammed-batch-systems-roughly-19651980",
+    "href": "lessons/01 Operating System Overview/03 History of Operating Systems.html#multiprogrammed-batch-systems-roughly-19651980",
+    "title": "History of Operating Systems",
+    "section": "Multiprogrammed batch systems (roughly 1965–1980)",
+    "text": "Multiprogrammed batch systems (roughly 1965–1980)\nEven with automatic job sequencing, the processor was still often idle. The problem is that I/O devices are slow compared to the processor. Consider a program that processes a file of records:\n\n\n\nStep\nTime\n\n\n\n\nRead one record from the file\n15 µs\n\n\nExecute 100 instructions\n1 µs\n\n\nWrite one record to the file\n15 µs\n\n\nTotal\n31 µs\n\n\n\nThe processor is only doing useful work for 1 µs out of every 31 µs:\n\\[\\text{CPU utilization} = \\frac{1}{31} \\approx 0.032 = 3.2\\%\\]\nFor more than 96% of the time, the processor sits idle waiting on I/O.\nIn a uniprogramming system, the processor runs a single program until it reaches an I/O instruction, then waits until that I/O finishes before it can continue.\nMultiprogramming fixes this. If there is enough memory to hold the OS and more than one user program, then when one job has to wait for I/O, the processor can switch to another job that is likely not waiting for I/O. Memory can be expanded to hold three, four, or more programs, and the processor switches among them. This is the beginning of multitasking, and its goal is simple: maximize processor utilization.\n\n\n\n\n\n\n\nDid you know\n\n\n\nMultiprogramming is not the same as multiprocessing. Multiprogramming interleaves several programs on a single CPU to keep it busy. Multiprocessing runs programs truly in parallel on multiple CPUs or cores. A modern system does both.\n\nMultiprogramming made the operating system much more complicated. The OS now had to manage memory for several programs at once, decide which ready program should run next, and protect programs from one another. These problems (memory management, scheduling, and protection) are major topics later in this course.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "History of Operating Systems"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/03 History of Operating Systems.html#time-sharing-systems-up-to-the-present",
+    "href": "lessons/01 Operating System Overview/03 History of Operating Systems.html#time-sharing-systems-up-to-the-present",
+    "title": "History of Operating Systems",
+    "section": "Time-sharing systems (up to the present)",
+    "text": "Time-sharing systems (up to the present)\nBatch systems are good for long jobs that need no interaction, but they are frustrating for anyone who wants to work interactively. Time-sharing systems extend multiprogramming to handle many interactive jobs at once:\n\nProcessor time is shared among multiple users.\nMany users can access the system at the same time through terminals.\nThe OS interleaves the execution of each user’s program in short bursts, or quanta, of computation. Because the bursts are short and frequent, each user feels as if they have the whole machine.\n\nThe goal shifts from keeping the processor busy to minimizing user response time.\n\n\n\n\n\n\n\n\n\nBatch multiprogramming\nTime sharing\n\n\n\n\nPrincipal objective\nMaximize processor use\nMinimize response time\n\n\nSource of directives to the OS\nJob control language commands provided with the job\nCommands entered at the terminal\n\n\n\nEvery modern desktop, laptop, and phone OS is a descendant of time-sharing systems.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "History of Operating Systems"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html",
+    "href": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html",
+    "title": "The Memory Hierarchy",
+    "section": "",
+    "text": "Memory design is a balancing act between three constraints:\n\nQuantity. How much memory is there? If capacity is available, applications will be written to use it, so there is always pressure for more.\nSpeed. Memory must be able to keep up with the processor. A fast processor that constantly waits on slow memory is wasted.\nCost. The cost of memory must be reasonable relative to the other components of the system.\n\nNo single memory technology is large, fast, and cheap. The trade-offs are:\n\nFaster access time means a higher cost per bit and, generally, a smaller capacity.\nGreater capacity means a lower cost per bit and, generally, slower access.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Memory Hierarchy"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#three-constraints-on-memory",
+    "href": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#three-constraints-on-memory",
+    "title": "The Memory Hierarchy",
+    "section": "",
+    "text": "Memory design is a balancing act between three constraints:\n\nQuantity. How much memory is there? If capacity is available, applications will be written to use it, so there is always pressure for more.\nSpeed. Memory must be able to keep up with the processor. A fast processor that constantly waits on slow memory is wasted.\nCost. The cost of memory must be reasonable relative to the other components of the system.\n\nNo single memory technology is large, fast, and cheap. The trade-offs are:\n\nFaster access time means a higher cost per bit and, generally, a smaller capacity.\nGreater capacity means a lower cost per bit and, generally, slower access.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Memory Hierarchy"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#the-hierarchy",
+    "href": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#the-hierarchy",
+    "title": "The Memory Hierarchy",
+    "section": "The hierarchy",
+    "text": "The hierarchy\nThe solution is not to rely on one kind of memory, but to use a hierarchy of them. Small amounts of fast, expensive memory sit close to the processor, backed by larger amounts of slower, cheaper memory.\n\n\n\n\n\nflowchart TB\n    R[\"Registers\"] --&gt; C[\"Cache\"]\n    C --&gt; M[\"Main memory (RAM)\"]\n    M --&gt; D[\"Outboard storage: SSDs, hard disks, CD/DVD\"]\n    D --&gt; T[\"Off-line storage: magnetic tape\"]\n\n\n\n\n\n\nThe levels fall into three groups:\n\n\n\nGroup\nExamples\n\n\n\n\nInboard memory\nRegisters, cache, main memory\n\n\nOutboard storage\nSolid-state drives, hard disk drives, CD/DVD\n\n\nOff-line storage\nMagnetic tape\n\n\n\nAs you go down the hierarchy:\n\nCost per bit decreases.\nCapacity increases.\nAccess time increases (memory gets slower).\nThe frequency with which the processor accesses that level decreases.\n\nThat last point is what makes the hierarchy work. If the processor mostly uses the fast levels and only occasionally reaches down to the slow ones, the system as a whole behaves almost as fast as the top level while costing almost as little per bit as the bottom.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Memory Hierarchy"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#the-principle-of-locality",
+    "href": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#the-principle-of-locality",
+    "title": "The Memory Hierarchy",
+    "section": "The principle of locality",
+    "text": "The principle of locality\nWhy would the processor mostly use the fast levels? Because of the principle of locality: memory references made by the processor tend to cluster. During a short period of time, a program tends to work with a small set of instructions (for example, the body of a loop) and a small set of data (for example, the array that loop is processing).\nBecause references cluster, data can be organized so that the percentage of accesses to each lower level is substantially less than to the level above it. The currently active cluster is kept in fast memory, and the rest waits further down. This idea applies across all levels of the hierarchy, not just two.\n\n\n\n\n\n\n\nDid you know\n\n\n\nLocality comes in two flavors. Temporal locality: something used recently is likely to be used again soon (a loop counter). Spatial locality: something near a recently used location is likely to be used soon (the next element of an array).",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Memory Hierarchy"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#cache-memory",
+    "href": "lessons/01 Operating System Overview/05 The Memory Hierarchy.html#cache-memory",
+    "title": "The Memory Hierarchy",
+    "section": "Cache memory",
+    "text": "Cache memory\nCache memory sits between the processor registers and main memory. It is invisible to the operating system; cache is managed entirely by hardware.\nThe processor must access memory at least once for every instruction it executes (to fetch the instruction) and often more (to load or store data). This means execution speed is limited by how fast memory can respond. Cache memory exploits the principle of locality by keeping a small, fast copy of the most recently used portions of main memory close to the processor, where they can be read much more quickly than from RAM.\n\nCache design\nSeveral design decisions determine how well a cache performs:\n\nCache size. Even a fairly small cache has a large positive impact on performance, because it keeps the most important instructions and data close to the CPU.\nBlock size. The size of the unit of data exchanged between main memory and the cache.\nMapping function. Determines which location in the cache a block from main memory will occupy.\nReplacement algorithm. When a new block is loaded and the cache is full, this chooses which existing block to replace. An effective strategy is Least Recently Used (LRU): replace the block that has gone the longest without being referenced. Any replacement algorithm must be implemented in hardware, which is why more advanced algorithms can be difficult or impractical to build.\nWrite policy. Determines when a modified block in the cache is written back to main memory: immediately, or only when the block is replaced.\nNumber of cache levels. Modern processors use several levels of cache (L1, L2, L3). Each additional level is larger and slower than the one above it but still much faster than main memory, so a miss in a small, fast cache can often be served by the next level instead of going all the way to RAM.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "The Memory Hierarchy"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/07 Fault Tolerance.html",
+    "href": "lessons/01 Operating System Overview/07 Fault Tolerance.html",
+    "title": "Fault Tolerance",
+    "section": "",
+    "text": "Fault tolerance is the ability of a system or component to continue normal operation despite the presence of hardware or software faults.\n\nIt typically involves some degree of redundancy: extra components, extra time, or extra information that can take over when something fails.\nIt is intended to increase the reliability of a system.\nIt usually comes with a cost, either financial (extra hardware) or in performance (extra work). Because of that cost, it is sometimes neglected by developers.\n\nThe extent to which fault tolerance measures are adopted should depend on how critical the resource is. A hospital’s patient-monitoring system deserves far more redundancy than a personal music player.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Fault Tolerance"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/07 Fault Tolerance.html#what-is-fault-tolerance",
+    "href": "lessons/01 Operating System Overview/07 Fault Tolerance.html#what-is-fault-tolerance",
+    "title": "Fault Tolerance",
+    "section": "",
+    "text": "Fault tolerance is the ability of a system or component to continue normal operation despite the presence of hardware or software faults.\n\nIt typically involves some degree of redundancy: extra components, extra time, or extra information that can take over when something fails.\nIt is intended to increase the reliability of a system.\nIt usually comes with a cost, either financial (extra hardware) or in performance (extra work). Because of that cost, it is sometimes neglected by developers.\n\nThe extent to which fault tolerance measures are adopted should depend on how critical the resource is. A hospital’s patient-monitoring system deserves far more redundancy than a personal music player.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Fault Tolerance"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/07 Fault Tolerance.html#basic-measures",
+    "href": "lessons/01 Operating System Overview/07 Fault Tolerance.html#basic-measures",
+    "title": "Fault Tolerance",
+    "section": "Basic measures",
+    "text": "Basic measures\nThe quality of a fault-tolerant system is described with a few standard measures:\n\nReliability, \\(R(t)\\). The probability that a system operates correctly up to time \\(t\\), given that it was operating correctly at time \\(t = 0\\).\nMean time to failure (MTTF). The average length of time a component is expected to run before it fails. This is sometimes described as the expected lifetime of the component.\nMean time to repair (MTTR). The average time it takes to repair or replace a faulty element.\nAvailability, \\(A\\). The fraction of time that a system is available to service users’ requests.\n\nAvailability can be computed from MTTF and MTTR:\n\\[A = \\frac{\\text{MTTF}}{\\text{MTTF} + \\text{MTTR}}\\]\nFor example, a server that runs for an average of 1,000 hours between failures and takes 2 hours to repair has availability\n\\[A = \\frac{1000}{1000 + 2} \\approx 0.998\\]\nso it is available about 99.8% of the time.\n\n\n\n\n\n\n\nDid you know\n\n\n\nAvailability is often quoted in “nines.” “Five nines” (99.999%) availability allows only about 5 minutes of downtime per year.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Fault Tolerance"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/07 Fault Tolerance.html#faults",
+    "href": "lessons/01 Operating System Overview/07 Fault Tolerance.html#faults",
+    "title": "Fault Tolerance",
+    "section": "Faults",
+    "text": "Faults\nThe IEEE Standards Dictionary defines a fault as an erroneous hardware or software state resulting from:\n\nComponent failure\nOperator error\nPhysical interference from the environment\nDesign error\nProgram error\nData structure error\n\nThe standard also notes that a fault shows up as either:\n\nA defect in a hardware device or component (for example, a short circuit or a broken wire), or\nAn incorrect step, process, or data definition in a computer program.\n\n\nCategories of faults\nFaults can be grouped by how long they last:\n\nPermanent faults. Once a permanent fault occurs, it is always present. It persists until the faulty component is replaced or repaired. Examples include a disk head crash or a software bug.\nTemporary faults. These are not present all the time, under all operating conditions. They come in two kinds:\n\nTransient faults occur only once. For example, a bit flipped in memory by a burst of radiation.\nIntermittent faults occur at multiple, unpredictable times. For example, a loose connection.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Fault Tolerance"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/07 Fault Tolerance.html#methods-of-redundancy",
+    "href": "lessons/01 Operating System Overview/07 Fault Tolerance.html#methods-of-redundancy",
+    "title": "Fault Tolerance",
+    "section": "Methods of redundancy",
+    "text": "Methods of redundancy\nAll fault tolerance techniques rely on some form of redundancy:\n\nSpatial (physical) redundancy uses multiple components. They either perform the same function at the same time, or one is configured as a backup in case the primary component fails. Examples include multiple parallel circuits or a backup server.\nTemporal redundancy repeats a function or operation when an error is detected. This works well for temporary faults, but not for permanent ones, since repeating the operation on a permanently broken component will fail every time. An example is retransmitting a block of data over a network.\nInformation redundancy replicates or encodes data so that bit errors can be detected and corrected. Examples include error-correcting codes in memory, data backups, and RAID disk systems.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview",
+      "Fault Tolerance"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/index.html",
+    "href": "lessons/01 Operating System Overview/index.html",
+    "title": "01 Operating System Overview",
+    "section": "",
+    "text": "In this lesson, we will look at what an operating system is, what it is responsible for, and how operating systems came to look the way they do today. We will also introduce several ideas that the rest of the course builds on: the process, the memory hierarchy, and the major responsibilities an operating system takes on, from memory management to security and fault tolerance.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/index.html#overview",
+    "href": "lessons/01 Operating System Overview/index.html#overview",
+    "title": "01 Operating System Overview",
+    "section": "",
+    "text": "In this lesson, we will look at what an operating system is, what it is responsible for, and how operating systems came to look the way they do today. We will also introduce several ideas that the rest of the course builds on: the process, the memory hierarchy, and the major responsibilities an operating system takes on, from memory management to security and fault tolerance.",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview"
+    ]
+  },
+  {
+    "objectID": "lessons/01 Operating System Overview/index.html#contents",
+    "href": "lessons/01 Operating System Overview/index.html#contents",
+    "title": "01 Operating System Overview",
+    "section": "Contents",
+    "text": "Contents\n\nIntroduction\nOS Services and Evolution\nHistory of Operating Systems\nThe Process\nThe Memory Hierarchy\nOS Responsibilities\nFault Tolerance\nReview Questions",
+    "crumbs": [
+      "Lessons",
+      "01 Operating System Overview"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/02 The Process Control Block.html",
+    "href": "lessons/02 Process Description and Control/02 The Process Control Block.html",
+    "title": "The Process Control Block",
+    "section": "",
+    "text": "To control and manage a process, the operating system needs to know two things:\n\nWhere the process is located in memory.\nThe attributes of the process that are needed to manage it.\n\nThe attributes are collected into a data structure called the process control block (PCB).",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Control Block"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/02 The Process Control Block.html#what-the-os-needs-to-know",
+    "href": "lessons/02 Process Description and Control/02 The Process Control Block.html#what-the-os-needs-to-know",
+    "title": "The Process Control Block",
+    "section": "",
+    "text": "To control and manage a process, the operating system needs to know two things:\n\nWhere the process is located in memory.\nThe attributes of the process that are needed to manage it.\n\nThe attributes are collected into a data structure called the process control block (PCB).",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Control Block"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/02 The Process Control Block.html#the-process-control-block",
+    "href": "lessons/02 Process Description and Control/02 The Process Control Block.html#the-process-control-block",
+    "title": "The Process Control Block",
+    "section": "The process control block",
+    "text": "The process control block\nThe PCB contains all of the process elements described on the previous page. It is created and managed by the OS, and there is one PCB for every process in the system.\nThe most important thing the PCB does is allow a process to be interrupted and later resumed as if the interruption never happened. When a process is switched out, its current program counter, registers, and other state are saved into its PCB. When it is switched back in, that state is loaded back into the processor. This is the key tool that lets an OS support multiple processes, and it is why the PCB is often called the most important data structure in an operating system.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Control Block"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/02 The Process Control Block.html#what-is-in-a-pcb",
+    "href": "lessons/02 Process Description and Control/02 The Process Control Block.html#what-is-in-a-pcb",
+    "title": "The Process Control Block",
+    "section": "What is in a PCB?",
+    "text": "What is in a PCB?\nThe information in a PCB can be grouped into three general categories.\n\n1. Process identification\nIdentifiers are generally numeric:\n\nPID: the process identification number of this process.\nPPID: the PID of the parent process that created it.\nUser identifier: the user responsible for the process.\n\n\n\n2. Processor state information\nThis is the contents of the processor registers, saved when the process is not running:\n\nUser-visible registers. Registers that machine-language instructions can reference while the processor is in user mode. Typical systems have between 8 and 32 of these, though some have over 100.\nControl and status registers, including:\n\nThe program counter (PC), which holds the address of the next instruction to execute.\nCondition codes, the results of the most recent arithmetic or logical operation (status flags such as sign, carry, zero, and overflow).\nStatus information, such as whether interrupts are enabled and the current execution mode (user or kernel).\n\nStack pointer. Each process has one or more LIFO stacks, used to store parameters and calling addresses for procedure calls and system calls. The stack pointer points to the top of the stack.\n\n\n\n3. Process control information\nThis is the additional information the OS needs to control and coordinate the process:\n\nScheduling and state information:\n\nProcess state, such as running, ready, or blocked (we cover these on the next page).\nPriority: one or more fields describing how important the process is. Some systems keep several values, such as a default, a current, and a highest-allowable priority.\nScheduling-related information, which depends on the scheduling algorithm. Examples include how long the process has been waiting and how long it ran the last time it executed.\nEvent: the identity of the event the process is waiting for before it can continue.\n\nData structuring: a process may be linked to other processes in a queue, a ring, or a parent–child relationship. The PCB holds the pointers that place this process in those structures.\nInterprocess communication: flags, signals, and messages associated with communication between independent processes.\nProcess privileges: what memory the process may access, what types of instructions it may execute, and which system utilities and services it may use.\nMemory management: pointers to the segment or page tables that describe the virtual memory assigned to the process.\nResource ownership and utilization: resources the process controls (such as open files) and a history of its processor and resource use.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Control Block"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/02 The Process Control Block.html#why-the-pcb-matters-and-its-weakness",
+    "href": "lessons/02 Process Description and Control/02 The Process Control Block.html#why-the-pcb-matters-and-its-weakness",
+    "title": "The Process Control Block",
+    "section": "Why the PCB matters, and its weakness",
+    "text": "Why the PCB matters, and its weakness\nThe PCB is considered the most important data structure in the OS because:\n\nIt defines the state of the OS: the collection of all PCBs describes every process in the system.\nIt contains all the information about a process that the OS may need, kept in one place where it is easy to access.\n\nThat same centralization is also its weakness. Many routines in the OS read and modify PCBs. A bug in a single routine (for example, the scheduler) could damage many PCBs at once, destroying the system’s ability to manage the affected processes. The PCB is a single point of failure, which is why operating systems usually restrict which routines are allowed to modify it directly.\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nIn Linux, the PCB is a C structure called task_struct, defined in the kernel source file include/linux/sched.h. It has well over a hundred fields.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "The Process Control Block"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/04 Suspended Processes.html",
+    "href": "lessons/02 Process Description and Control/04 Suspended Processes.html",
+    "title": "Suspended Processes",
+    "section": "",
+    "text": "The processor is much faster than I/O. Even on a multiprogramming system, it is common for every process in main memory to be blocked waiting for I/O at the same time. The processor then sits idle, even though there may be other processes that could run if only there were room for them in memory.\nOne solution is to buy more memory. Another is swapping.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Suspended Processes"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/04 Suspended Processes.html#why-we-need-another-state",
+    "href": "lessons/02 Process Description and Control/04 Suspended Processes.html#why-we-need-another-state",
+    "title": "Suspended Processes",
+    "section": "",
+    "text": "The processor is much faster than I/O. Even on a multiprogramming system, it is common for every process in main memory to be blocked waiting for I/O at the same time. The processor then sits idle, even though there may be other processes that could run if only there were room for them in memory.\nOne solution is to buy more memory. Another is swapping.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Suspended Processes"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/04 Suspended Processes.html#swapping",
+    "href": "lessons/02 Process Description and Control/04 Suspended Processes.html#swapping",
+    "title": "Suspended Processes",
+    "section": "Swapping",
+    "text": "Swapping\nSwapping involves moving part or all of a process from main memory to disk.\n\nWhen none of the processes in main memory is in the Ready state, the OS swaps one of the blocked processes out to disk and places it in a suspend queue: a queue of existing processes that have been temporarily removed from main memory.\nThe OS then brings in another process from the suspend queue, or it honors a request to create a new process. Either way, the processor now has something useful to do.\n\nSwapping is itself an I/O operation, so it seems like it could make the problem worse. In practice, disk I/O is usually the fastest I/O on the system (much faster than, for example, waiting on a user or a network), so swapping generally improves performance. The trade-off is I/O overhead in exchange for better use of memory and a higher level of multiprogramming.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Suspended Processes"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/04 Suspended Processes.html#characteristics-of-a-suspended-process",
+    "href": "lessons/02 Process Description and Control/04 Suspended Processes.html#characteristics-of-a-suspended-process",
+    "title": "Suspended Processes",
+    "section": "Characteristics of a suspended process",
+    "text": "Characteristics of a suspended process\nA suspended process has the following characteristics:\n\nIt is not immediately available for execution.\nIt may or may not be waiting on an event. If it is, that blocked condition is independent of the suspension: the event can occur without the process being brought back into memory.\nIt was placed in the suspended state by an agent: the process itself, a parent process, or the OS.\nIt cannot leave the suspended state until that agent explicitly orders its removal.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Suspended Processes"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/04 Suspended Processes.html#reasons-for-suspension",
+    "href": "lessons/02 Process Description and Control/04 Suspended Processes.html#reasons-for-suspension",
+    "title": "Suspended Processes",
+    "section": "Reasons for suspension",
+    "text": "Reasons for suspension\n\n\n\n\n\n\n\nReason\nExplanation\n\n\n\n\nSwapping\nThe OS needs to free main memory to bring in a process that is ready to run.\n\n\nOther OS reason\nThe OS may suspend a background or utility process, or a process it suspects of causing a problem.\n\n\nInteractive user request\nA user may suspend a program for debugging, or in connection with the use of a resource.\n\n\nTiming\nA process that runs periodically (for example, an accounting or monitoring process) may be suspended while it waits for its next time interval.\n\n\nParent process request\nA parent may suspend a child to examine or modify it, or to coordinate the activity of several children.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Suspended Processes"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/04 Suspended Processes.html#the-seven-state-model",
+    "href": "lessons/02 Process Description and Control/04 Suspended Processes.html#the-seven-state-model",
+    "title": "Suspended Processes",
+    "section": "The seven-state model",
+    "text": "The seven-state model\nAdding suspension splits the Blocked and Ready states into versions in main memory and versions on disk:\n\nReady: in main memory and available for execution.\nBlocked: in main memory and waiting for an event.\nBlocked/Suspend: on disk (secondary memory) and waiting for an event.\nReady/Suspend: on disk, but available for execution as soon as it is loaded into main memory.\n\n\n\n\n\n\nstateDiagram-v2\n    state \"Ready/Suspend\" as ReadySuspend\n    state \"Blocked/Suspend\" as BlockedSuspend\n    [*] --&gt; New\n    New --&gt; Ready : Admit\n    New --&gt; ReadySuspend : Admit\n    ReadySuspend --&gt; Ready : Activate\n    Ready --&gt; ReadySuspend : Suspend\n    Ready --&gt; Running : Dispatch\n    Running --&gt; Ready : Timeout\n    Running --&gt; ReadySuspend : Suspend\n    Running --&gt; Blocked : Event wait\n    Blocked --&gt; Ready : Event occurs\n    Blocked --&gt; BlockedSuspend : Suspend\n    BlockedSuspend --&gt; Blocked : Activate\n    BlockedSuspend --&gt; ReadySuspend : Event occurs\n    Running --&gt; Exit : Release\n    Exit --&gt; [*]\n\n\n\n\n\n\nThe important new transitions are:\n\nBlocked → Blocked/Suspend. If there are no ready processes, a blocked process is swapped out to make room.\nBlocked/Suspend → Ready/Suspend. The event the process was waiting for occurs while it is still on disk. It is now ready, but still needs to be brought back into memory.\nReady/Suspend → Ready (Activate). When there are no ready processes in main memory, the OS brings one in from disk.\nReady → Ready/Suspend. Normally the OS prefers to suspend a blocked process, but it may suspend a ready one if that is the only way to free a large enough block of memory.\n\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\n“Blocked” and “suspended” are two independent ideas. Blocked describes whether the process is waiting on an event. Suspended describes whether the process has been swapped out of main memory. A process can be either, both, or neither.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Suspended Processes"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/06 Process Creation and Termination.html",
+    "href": "lessons/02 Process Description and Control/06 Process Creation and Termination.html",
+    "title": "Process Creation and Termination",
+    "section": "",
+    "text": "Processes are created for four main reasons:\n\n\n\n\n\n\n\nEvent\nDescription\n\n\n\n\nSystem initialization\nWhen the system boots, the OS creates a number of processes, many of which run in the background (services or daemons).\n\n\nNew batch job\nThe OS is given a stream of batch jobs, usually scheduled by the system. When it is ready to take on new work, it reads the next job and creates a process for it.\n\n\nInteractive logon\nA user at a terminal logs on to the system.\n\n\nProcess spawning\nA running process executes a system call to create a new process. The original is called the parent, and the new process is the child.\n\n\n\nA user request to start a program, such as double-clicking an icon or typing a command, is really a case of process spawning: the shell or desktop process creates a child process to run the program. An OS may also create a process to provide a service on behalf of a user program (for example, a process to control printing), so that the user program does not have to wait.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation and Termination"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/06 Process Creation and Termination.html#reasons-for-process-creation",
+    "href": "lessons/02 Process Description and Control/06 Process Creation and Termination.html#reasons-for-process-creation",
+    "title": "Process Creation and Termination",
+    "section": "",
+    "text": "Processes are created for four main reasons:\n\n\n\n\n\n\n\nEvent\nDescription\n\n\n\n\nSystem initialization\nWhen the system boots, the OS creates a number of processes, many of which run in the background (services or daemons).\n\n\nNew batch job\nThe OS is given a stream of batch jobs, usually scheduled by the system. When it is ready to take on new work, it reads the next job and creates a process for it.\n\n\nInteractive logon\nA user at a terminal logs on to the system.\n\n\nProcess spawning\nA running process executes a system call to create a new process. The original is called the parent, and the new process is the child.\n\n\n\nA user request to start a program, such as double-clicking an icon or typing a command, is really a case of process spawning: the shell or desktop process creates a child process to run the program. An OS may also create a process to provide a service on behalf of a user program (for example, a process to control printing), so that the user program does not have to wait.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation and Termination"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/06 Process Creation and Termination.html#steps-in-creating-a-process",
+    "href": "lessons/02 Process Description and Control/06 Process Creation and Termination.html#steps-in-creating-a-process",
+    "title": "Process Creation and Termination",
+    "section": "Steps in creating a process",
+    "text": "Steps in creating a process\nOnce the OS decides to create a new process, it does the following:\n\nAssign a unique process identifier (PID) to the new process. A new entry is added to the process table.\nAllocate space for the process, covering all elements of the process image (program, data, stack, and PCB).\nInitialize the process control block. Most fields start at default values: the program counter is set to the program’s entry point, the state is usually set to Ready or Ready/Suspend, and the priority is set to a default unless one was requested.\nSet the appropriate linkages. For example, the new process is placed on the ready (or ready/suspend) queue.\nCreate or expand other data structures, such as an accounting file for the process.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation and Termination"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/06 Process Creation and Termination.html#process-termination",
+    "href": "lessons/02 Process Description and Control/06 Process Creation and Termination.html#process-termination",
+    "title": "Process Creation and Termination",
+    "section": "Process termination",
+    "text": "Process termination\nEvery process eventually ends. Termination can be voluntary or involuntary:\n\n\n\n\n\n\n\nVoluntary\nInvoluntary\n\n\n\n\nNormal exit (the work is done)\nFatal error (caused by the process)\n\n\nError exit (the process detects a problem and exits)\nKilled by another process\n\n\n\n\nReasons for termination\n\n\n\n\n\n\n\nReason\nDescription\n\n\n\n\nNormal completion\nThe process calls an OS service to indicate that it has finished running.\n\n\nTime limit exceeded\nThe process has run longer than its specified total time limit.\n\n\nTime overrun\nThe process has waited longer than a specified maximum for some event to occur.\n\n\nMemory unavailable\nThe process requires more memory than the system can provide.\n\n\nBounds violation\nThe process tries to access a memory location it is not allowed to access.\n\n\nProtection error\nThe process tries to use a resource (such as a file) it is not allowed to use, or uses it improperly (for example, writing to a read-only file).\n\n\nArithmetic error\nThe process tries a prohibited computation, such as division by zero, or tries to store a number larger than the hardware allows.\n\n\nInvalid instruction\nThe process tries to execute a nonexistent instruction, often because it branched into a data area.\n\n\nPrivileged instruction\nThe process tries to use an instruction reserved for the OS.\n\n\nData misuse\nA piece of data is of the wrong type or is not initialized.\n\n\nI/O failure\nAn error occurs during input or output, such as being unable to find a file or failing to read or write after a set number of retries.\n\n\nOperator or OS intervention\nThe operator or the OS terminates the process, for example if a deadlock exists.\n\n\nParent termination\nWhen a parent process terminates, the OS may automatically terminate all of its children.\n\n\nParent request\nA parent process usually has the authority to terminate any of its children.\n\n\n\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nOn Linux, you can see a process’s parent with ps -o pid,ppid,cmd. Every process can be traced back through its parents to the first process started at boot, which has PID 1.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation and Termination"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/08 Process Creation in Unix.html",
+    "href": "lessons/02 Process Description and Control/08 Process Creation in Unix.html",
+    "title": "Process Creation in Unix",
+    "section": "",
+    "text": "In Unix and Linux, a new process is created with the fork() system call. When a process calls fork(), the OS:\n\nAllocates a slot in the process table for the new process.\nAssigns a unique PID to the child process.\nMakes a copy of the parent’s process image, except for any shared memory.\nIncrements counters for any files owned by the parent, to reflect that another process now also owns those files.\nPlaces the child process in the Ready state.\nReturns the child’s PID to the parent process, and returns 0 to the child process.\n\nThat last step is the clever part. After fork(), there are two nearly identical processes running the same code from the same point: the instruction right after the call. The only way each one can tell which it is, is the return value:\n\n\n\nReturn value of fork()\nMeaning\n\n\n\n\n&gt; 0\nYou are the parent. The value is the child’s PID.\n\n\n0\nYou are the child.\n\n\n&lt; 0\nThe fork failed, and no child was created.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation in Unix"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#the-fork-system-call",
+    "href": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#the-fork-system-call",
+    "title": "Process Creation in Unix",
+    "section": "",
+    "text": "In Unix and Linux, a new process is created with the fork() system call. When a process calls fork(), the OS:\n\nAllocates a slot in the process table for the new process.\nAssigns a unique PID to the child process.\nMakes a copy of the parent’s process image, except for any shared memory.\nIncrements counters for any files owned by the parent, to reflect that another process now also owns those files.\nPlaces the child process in the Ready state.\nReturns the child’s PID to the parent process, and returns 0 to the child process.\n\nThat last step is the clever part. After fork(), there are two nearly identical processes running the same code from the same point: the instruction right after the call. The only way each one can tell which it is, is the return value:\n\n\n\nReturn value of fork()\nMeaning\n\n\n\n\n&gt; 0\nYou are the parent. The value is the child’s PID.\n\n\n0\nYou are the child.\n\n\n&lt; 0\nThe fork failed, and no child was created.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation in Unix"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#after-the-fork",
+    "href": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#after-the-fork",
+    "title": "Process Creation in Unix",
+    "section": "After the fork",
+    "text": "After the fork\nOnce the child is created, the kernel, as part of the dispatcher routine, does one of three things:\n\nStays in the parent process. Control returns to user mode in the parent, right after its call to fork().\nTransfers control to the child process. The child begins executing at the same point in the code as the parent: the return from the fork() call.\nTransfers control to another process entirely. Both the parent and the child are left in the Ready state.\n\nBecause of this, you cannot assume whether the parent or the child will run first. If the order matters, the program has to enforce it.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation in Unix"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#a-first-example",
+    "href": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#a-first-example",
+    "title": "Process Creation in Unix",
+    "section": "A first example",
+    "text": "A first example\nThe program below creates a single child process. Each process prints its own PID and its parent’s PID. The parent then waits for the child to finish before it exits.\n#include &lt;stdio.h&gt;\n#include &lt;stdlib.h&gt;\n#include &lt;unistd.h&gt;     // fork(), getpid(), getppid()\n#include &lt;sys/wait.h&gt;   // wait()\n\nint main(void) {\n    pid_t pid = fork();\n\n    if (pid &lt; 0) {\n        // fork failed: no child was created\n        perror(\"fork\");\n        exit(1);\n    } else if (pid == 0) {\n        // this branch runs in the CHILD\n        printf(\"Child:  my PID is %d, my parent's PID is %d\\n\",\n               getpid(), getppid());\n    } else {\n        // this branch runs in the PARENT; pid holds the child's PID\n        printf(\"Parent: my PID is %d, I created child %d\\n\",\n               getpid(), pid);\n        wait(NULL);   // block until the child terminates\n        printf(\"Parent: my child has finished\\n\");\n    }\n    return 0;\n}\nCompile and run it on Linux:\ngcc fork_example.c -o fork_example\n./fork_example\nOne possible output (your PIDs will be different, and the first two lines may appear in either order):\nParent: my PID is 4120, I created child 4121\nChild:  my PID is 4121, my parent's PID is 4120\nParent: my child has finished\n\n\n\n\n\n\n\nDid you know\n\n\n\nThe call to wait() moves the parent into the Blocked state until the child exits. If a parent never waits for a child that has finished, the child’s PCB stays in the process table as a zombie process until the parent collects its exit status.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation in Unix"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#fork-and-exec",
+    "href": "lessons/02 Process Description and Control/08 Process Creation in Unix.html#fork-and-exec",
+    "title": "Process Creation in Unix",
+    "section": "fork() and exec()",
+    "text": "fork() and exec()\nOn its own, fork() only creates a copy of the running program. To run a different program, the child usually calls one of the exec() family of functions (such as execvp()) right after the fork. exec() replaces the child’s process image with a new program, while keeping the same PID. This fork-then-exec pattern is exactly how a shell runs the commands you type: the shell forks a child, the child execs the command, and the shell waits for the child to finish.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control",
+      "Process Creation in Unix"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/index.html",
+    "href": "lessons/02 Process Description and Control/index.html",
+    "title": "02 Process Description and Control",
+    "section": "",
+    "text": "In this lesson, we take a detailed look at the process: what it is made of, how the operating system keeps track of it, the states it moves through during its life, and how processes are created, suspended, switched, and terminated. We finish by looking at how Unix and Linux create processes with the fork() system call.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/index.html#overview",
+    "href": "lessons/02 Process Description and Control/index.html#overview",
+    "title": "02 Process Description and Control",
+    "section": "",
+    "text": "In this lesson, we take a detailed look at the process: what it is made of, how the operating system keeps track of it, the states it moves through during its life, and how processes are created, suspended, switched, and terminated. We finish by looking at how Unix and Linux create processes with the fork() system call.",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control"
+    ]
+  },
+  {
+    "objectID": "lessons/02 Process Description and Control/index.html#contents",
+    "href": "lessons/02 Process Description and Control/index.html#contents",
+    "title": "02 Process Description and Control",
+    "section": "Contents",
+    "text": "Contents\n\nThe Process Model\nThe Process Control Block\nProcess States\nSuspended Processes\nThe Process Image and OS Tables\nProcess Creation and Termination\nInterrupts, the Kernel, and Context Switches\nProcess Creation in Unix\nReview Questions",
+    "crumbs": [
+      "Lessons",
+      "02 Process Description and Control"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/index.html",
+    "href": "lessons/04 Uniprocessor Scheduling/index.html",
+    "title": "04 Uniprocessor Scheduling",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/index.html#overview",
+    "href": "lessons/04 Uniprocessor Scheduling/index.html#overview",
+    "title": "04 Uniprocessor Scheduling",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover how an operating system decides which process runs next on a single processor, the criteria used to judge a scheduling policy, and the classic scheduling algorithms.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/index.html#planned-contents",
+    "href": "lessons/04 Uniprocessor Scheduling/index.html#planned-contents",
+    "title": "04 Uniprocessor Scheduling",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nTypes of Scheduling (long-, medium-, and short-term)\nScheduling Criteria\nProcess Behavior and CPU Bursts\nPreemptive vs. Nonpreemptive Scheduling\nFCFS, SJF/SRTF, and Round Robin\nPriority and Multilevel Feedback Queues\nGantt Charts and Performance Calculations",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/06 Concurrency/index.html",
+    "href": "lessons/06 Concurrency/index.html",
+    "title": "06 Concurrency",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "06 Concurrency"
+    ]
+  },
+  {
+    "objectID": "lessons/06 Concurrency/index.html#overview",
+    "href": "lessons/06 Concurrency/index.html#overview",
+    "title": "06 Concurrency",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover the problems that arise when processes and threads share data, including race conditions and the critical-section problem, and the software, hardware, and OS mechanisms used to solve them.",
+    "crumbs": [
+      "Lessons",
+      "06 Concurrency"
+    ]
+  },
+  {
+    "objectID": "lessons/06 Concurrency/index.html#planned-contents",
+    "href": "lessons/06 Concurrency/index.html#planned-contents",
+    "title": "06 Concurrency",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nBackground and Race Conditions\nKey Terms\nThe Critical Section Problem\nSoftware Solutions and Peterson’s Algorithm\nMemory Barriers\nHardware Instructions: Test-and-Set and Compare-and-Swap\nSemaphores, Mutex Locks, and Monitors",
+    "crumbs": [
+      "Lessons",
+      "06 Concurrency"
+    ]
+  },
+  {
+    "objectID": "lessons/08 Main Memory/index.html",
+    "href": "lessons/08 Main Memory/index.html",
+    "title": "08 Main Memory",
+    "section": "",
+    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "crumbs": [
+      "Lessons",
+      "08 Main Memory"
+    ]
+  },
+  {
+    "objectID": "lessons/08 Main Memory/index.html#overview",
+    "href": "lessons/08 Main Memory/index.html#overview",
+    "title": "08 Main Memory",
+    "section": "Overview",
+    "text": "Overview\nIn this lesson, we will cover how the operating system manages main memory: the requirements of memory management, fragmentation, and the major allocation techniques from fixed partitioning to virtual memory.",
+    "crumbs": [
+      "Lessons",
+      "08 Main Memory"
+    ]
+  },
+  {
+    "objectID": "lessons/08 Main Memory/index.html#planned-contents",
+    "href": "lessons/08 Main Memory/index.html#planned-contents",
+    "title": "08 Main Memory",
+    "section": "Planned Contents",
+    "text": "Planned Contents\n\nBackground\nRequirements of Memory Management\nFragmentation\nFixed and Dynamic Partitioning\nThe Buddy System\nPaging and Segmentation\nPractice Problems",
+    "crumbs": [
+      "Lessons",
+      "08 Main Memory"
+    ]
+  }
+]

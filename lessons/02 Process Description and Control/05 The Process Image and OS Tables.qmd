@@ -1,0 +1,66 @@
+---
+title: "The Process Image and OS Tables"
+---
+
+## The process image
+
+Each process has a number of attributes that the OS uses to control it. The collection of a process's program, data, stack, and attributes is called the **process image** (sometimes also called the *context* of the process).
+
+The process image contains:
+
+| Element | Description |
+|:--|:--|
+| **User data** | The modifiable part of the user space. This includes program data, a user stack area, and any programs that may be modified. |
+| **User program** | The program to be executed. |
+| **Stack** | One or more LIFO stacks used to store parameters and calling addresses for procedure and system calls. |
+| **Process control block** | The attributes the OS needs to control the process (see [The Process Control Block](./02 The Process Control Block.qmd)). |
+
+::: {.callout-important title="PCB vs. process image"}
+These two are easy to confuse, and the difference often appears on exams:
+
+- The **PCB** is the OS data structure *describing* the process: its identifiers, state, saved registers, scheduling information, and so on.
+- The **process image** is *everything* that makes up the process: the program code, its data, its stack(s), **and** the PCB.
+
+In other words, the PCB is one part of the process image.
+:::
+
+The location of a process image depends on the memory management scheme in use. With virtual memory, the process image does not need to be entirely in main memory, or even in one contiguous block. Parts of it may be on disk until they are needed.
+
+## Implementing the process model: OS control tables
+
+To manage processes and the resources they use, the OS needs information about the current status of every process and every resource. It keeps this information in a set of tables. There are four main types.
+
+### Process tables
+
+The **process table** has one entry per process, and each entry points to (or contains) that process's PCB. Process tables are the key to process management. They must contain some reference, direct or indirect, to the memory, I/O, and files used by each process. The tables themselves are stored in memory that the OS can access, so they are subject to memory management too.
+
+### Memory tables
+
+**Memory tables** keep track of both main (real) memory and secondary (virtual) memory. Some of main memory is reserved for the OS, and the rest is available to processes. Processes are kept on secondary memory using some form of virtual memory or swapping mechanism. Memory tables include:
+
+- The allocation of main memory to processes.
+- The allocation of secondary memory to processes.
+- Protection attributes of blocks of main or virtual memory, such as which processes may access certain shared regions.
+- Any information needed to manage virtual memory.
+
+### I/O tables
+
+**I/O tables** are used by the OS to manage the I/O devices and channels of the computer system. At any given time, an I/O device may be available or assigned to a particular process. If an I/O operation is in progress, the OS needs to know:
+
+- The status of the I/O operation.
+- The location in main memory being used as the source or destination of the transfer.
+
+### File tables
+
+**File tables** provide information about:
+
+- The existence of files.
+- Their location on secondary storage.
+- Their current status.
+- Other attributes.
+
+Much of this information may be maintained by a separate file management system. In that case the OS itself has little or no direct knowledge of files.
+
+::: {.callout-note title="Did you know" .column-margin}
+These tables are linked together. A process table entry points into the memory tables for that process's memory, into the I/O tables for its devices, and into the file tables for its open files.
+:::

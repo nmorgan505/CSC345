@@ -1,0 +1,72 @@
+---
+title: "Interrupts, the Kernel, and Context Switches"
+---
+
+## Interrupting a running process
+
+For the OS to switch between processes, it must first regain control of the processor from whichever process is running. That happens through an **interruption**: a pause in the execution of the running program so that some higher-priority work can be handled.
+
+There are three mechanisms that interrupt the execution of a process:
+
+| Mechanism | Cause | Use |
+|:--|:--|:--|
+| **Interrupt** | Something external to the currently executing instruction. | Reacting to asynchronous external events, such as a timer expiring or an I/O device finishing. |
+| **Trap** | The execution of the current instruction. | Handling an error or exception, such as division by zero or an illegal memory access. |
+| **Supervisor call** | An explicit request by the program. | Calling an operating system function, such as opening a file. |
+
+::: {.callout-note title="Did you know" .column-margin}
+The **clock interrupt** is what makes time sharing possible. A hardware timer interrupts the processor at regular intervals. If the running process has used up its time slice, the OS takes the opportunity to switch to another process.
+:::
+
+## The kernel
+
+The **kernel** is the core of the operating system, sometimes called the "brain" of the OS. It runs in a privileged **kernel mode** (also called system mode or control mode), in which it can execute instructions and access memory that ordinary programs cannot. User programs run in the less-privileged **user mode**.
+
+The kernel's functions fall into four groups:
+
+- **Process management**
+  - Process creation and termination
+  - Process scheduling and dispatching
+  - Process switching
+  - Process synchronization and support for interprocess communication
+  - Management of process control blocks
+- **Memory management**
+  - Allocation of address space to processes
+  - Swapping
+  - Page and segment management
+- **I/O management**
+  - Buffer management
+  - Allocation of I/O channels and devices to processes
+- **Support functions**
+  - Interrupt handling
+  - Accounting
+  - Monitoring
+
+## Mode switching
+
+At the end of each instruction cycle, the processor checks whether an interrupt is pending.
+
+- **If no interrupt is pending,** the processor moves on to the fetch stage and fetches the next instruction of the current process.
+- **If an interrupt is pending,** the processor:
+  1. Sets the program counter to the starting address of the interrupt handler program.
+  2. Switches from user mode to kernel mode, so the interrupt handling code can use privileged instructions.
+
+This is a **mode switch**. It does not necessarily mean a different process will run next. After a simple interrupt (for example, an I/O device reporting a minor status change) the OS can handle it and return to the same process. Because only a small amount of state has to be saved and restored, a mode switch is relatively cheap.
+
+## Process (context) switching
+
+A **process switch**, also called a **context switch**, happens when the OS decides to give the processor to a *different* process. It can be triggered by a clock interrupt, an I/O interrupt, a memory fault, a trap, or a supervisor call. The steps are:
+
+1. **Save the context** of the processor, including the program counter and other registers.
+2. **Update the PCB** of the process that is currently running. This includes changing its state (to Ready, Blocked, Ready/Suspend, or Exit) and recording why it left the Running state.
+3. **Move that PCB to the appropriate queue** (ready, blocked on a specific event, or ready/suspend).
+4. **Select another process** for execution. (Choosing which one is the job of the scheduler, which is covered in a later lesson.)
+5. **Update the PCB of the selected process,** including changing its state to Running.
+6. **Update the memory management data structures,** depending on how address translation is managed.
+7. **Restore the context of the processor** to what it was when the selected process was last switched out, by loading its saved program counter and registers.
+
+A process switch requires much more work than a mode switch, so it is more expensive. Time spent switching is overhead: during a context switch, no user process is making progress.
+
+::: {.callout-important title="Mode switch vs. process switch"}
+Every process switch includes a mode switch (into the kernel and back), but not every mode switch causes a process switch.
+:::

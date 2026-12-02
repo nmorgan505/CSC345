@@ -1,0 +1,69 @@
+---
+title: "The Process Control Block"
+---
+
+## What the OS needs to know
+
+To control and manage a process, the operating system needs to know two things:
+
+1. **Where the process is located** in memory.
+2. **The attributes of the process** that are needed to manage it.
+
+The attributes are collected into a data structure called the **process control block (PCB)**.
+
+## The process control block
+
+The PCB contains all of the process elements described on the previous page. It is created and managed by the OS, and there is one PCB for every process in the system.
+
+The most important thing the PCB does is allow a process to be **interrupted and later resumed** as if the interruption never happened. When a process is switched out, its current program counter, registers, and other state are saved into its PCB. When it is switched back in, that state is loaded back into the processor. This is the key tool that lets an OS support multiple processes, and it is why the PCB is often called the most important data structure in an operating system.
+
+## What is in a PCB?
+
+The information in a PCB can be grouped into three general categories.
+
+### 1. Process identification
+
+Identifiers are generally numeric:
+
+- **PID:** the process identification number of this process.
+- **PPID:** the PID of the parent process that created it.
+- **User identifier:** the user responsible for the process.
+
+### 2. Processor state information
+
+This is the contents of the processor registers, saved when the process is not running:
+
+- **User-visible registers.** Registers that machine-language instructions can reference while the processor is in user mode. Typical systems have between 8 and 32 of these, though some have over 100.
+- **Control and status registers**, including:
+  - The **program counter (PC)**, which holds the address of the next instruction to execute.
+  - **Condition codes**, the results of the most recent arithmetic or logical operation (status flags such as sign, carry, zero, and overflow).
+  - **Status information**, such as whether interrupts are enabled and the current execution mode (user or kernel).
+- **Stack pointer.** Each process has one or more LIFO stacks, used to store parameters and calling addresses for procedure calls and system calls. The stack pointer points to the top of the stack.
+
+### 3. Process control information
+
+This is the additional information the OS needs to control and coordinate the process:
+
+- **Scheduling and state information:**
+  - **Process state**, such as running, ready, or blocked (we cover these on the next page).
+  - **Priority:** one or more fields describing how important the process is. Some systems keep several values, such as a default, a current, and a highest-allowable priority.
+  - **Scheduling-related information**, which depends on the scheduling algorithm. Examples include how long the process has been waiting and how long it ran the last time it executed.
+  - **Event:** the identity of the event the process is waiting for before it can continue.
+- **Data structuring:** a process may be linked to other processes in a queue, a ring, or a parent–child relationship. The PCB holds the pointers that place this process in those structures.
+- **Interprocess communication:** flags, signals, and messages associated with communication between independent processes.
+- **Process privileges:** what memory the process may access, what types of instructions it may execute, and which system utilities and services it may use.
+- **Memory management:** pointers to the segment or page tables that describe the virtual memory assigned to the process.
+- **Resource ownership and utilization:** resources the process controls (such as open files) and a history of its processor and resource use.
+
+## Why the PCB matters, and its weakness
+
+The PCB is considered the most important data structure in the OS because:
+
+- It **defines the state of the OS**: the collection of all PCBs describes every process in the system.
+- It contains **all the information about a process** that the OS may need, kept in one place where it is easy to access.
+
+That same centralization is also its weakness. Many routines in the OS read and modify PCBs. A bug in a single routine (for example, the scheduler) could damage many PCBs at once, destroying the system's ability to manage the affected processes. The PCB is a **single point of failure**, which is why operating systems usually restrict which routines are allowed to modify it directly.
+
+::: {.callout-note title="Did you know" .column-margin}
+In Linux, the PCB is a C structure called `task_struct`, defined in the kernel source file `include/linux/sched.h`. It has well over a hundred fields.
+:::
