@@ -1,0 +1,60 @@
+---
+title: "User-Level and Kernel-Level Threads"
+---
+
+There are two broad categories of thread implementation: **user-level threads (ULTs)** and **kernel-level threads (KLTs)**. Kernel-level threads are also called *kernel-supported threads* or *lightweight processes*.
+
+## User-level threads
+
+In a pure ULT approach, **all of the work of thread management is done by the application**, usually through a thread library. **The kernel is not aware that the threads exist.** As far as the kernel is concerned, it is scheduling a single-threaded process.
+
+### Advantages of ULTs
+
+- **Thread switching does not require kernel-mode privileges.** All of the thread management data structures are in the process's own address space, so switching threads does not require a mode switch into the kernel and back. This saves overhead.
+- **Scheduling can be application-specific.** One application might benefit from a simple round-robin scheduling of its threads, while another might want priority-based scheduling. Each application can choose, without disturbing the OS scheduler.
+- **ULTs can run on any OS.** No changes to the underlying kernel are needed to support them. The thread library is just a set of application-level functions.
+
+### Disadvantages of ULTs
+
+- **A blocking system call blocks the whole process.** In a typical OS, many system calls are *blocking*: the caller has to wait for an event. When a ULT makes a blocking system call, the kernel blocks the entire process, so not only that thread but **all of the threads in the process** are blocked.
+- **No true parallelism.** In a pure ULT strategy, a multithreaded application cannot take advantage of multiprocessing. The kernel assigns one process to only one processor at a time, so only a single thread within the process can execute at any given moment.
+
+### Overcoming the disadvantages
+
+- **Jacketing** converts a blocking system call into a non-blocking one. Instead of calling the blocking routine directly, the thread calls an application-level "jacket" routine that first checks whether the I/O device is busy. If it is, the thread is switched out within the process and another thread runs, instead of the whole process blocking.
+- **Writing the application as multiple processes** rather than multiple threads allows it to use multiple processors. However, this eliminates the main advantage of threads: every switch becomes a process switch rather than a cheap thread switch.
+
+## Kernel-level threads
+
+In a pure KLT approach, **all of the work of thread management is done by the kernel**. There is no thread management code at the application level, only an application programming interface (API) to the kernel's thread facility. Windows is an example of an operating system that uses this approach, and Linux threads are also managed by the kernel.
+
+### Advantages of KLTs
+
+- **The kernel can schedule multiple threads from the same process on multiple processors** at the same time, giving true parallelism.
+- **If one thread in a process is blocked, the kernel can schedule another thread** from the same process.
+- **Kernel routines themselves can be multithreaded.**
+
+### Disadvantage of KLTs
+
+- **Switching between threads requires a mode switch.** Transferring control from one thread to another within the same process requires a switch into the kernel. When this happens very frequently, the overhead can make the system noticeably less efficient.
+
+## Comparison
+
+| | User-level threads | Kernel-level threads |
+|:--|:--|:--|
+| Who manages threads | The application (thread library) | The kernel |
+| Kernel aware of threads? | No | Yes |
+| Thread switch cost | Low (no mode switch) | Higher (mode switch required) |
+| Blocking system call | Blocks the whole process | Blocks only the calling thread |
+| Use of multiple cores | No | Yes |
+| Portable to any OS | Yes | Depends on OS support |
+
+## The combined approach
+
+Some operating systems use a **combined approach**. Thread creation is done completely in user space, as is the bulk of scheduling and synchronization of threads within an application. The user-level threads are then mapped onto some (smaller or equal) number of kernel-level threads, and the kernel handles assigning those to processors and cores.
+
+When designed well, the combined approach gets the advantages of both: cheap thread operations in user space, plus the ability to run in parallel on multiple cores and to keep running when one thread blocks.
+
+::: {.callout-note title="Did you know" .column-margin}
+These arrangements are often described by how user threads map to kernel threads: **many-to-one** (pure ULT), **one-to-one** (pure KLT, used by Linux and Windows), and **many-to-many** (the combined approach).
+:::

@@ -99,36 +99,591 @@
     ]
   },
   {
-    "objectID": "lessons/03 Threads/index.html",
-    "href": "lessons/03 Threads/index.html",
-    "title": "03 Threads",
+    "objectID": "lessons/04 Uniprocessor Scheduling/09 Review Questions.html",
+    "href": "lessons/04 Uniprocessor Scheduling/09 Review Questions.html",
+    "title": "Review Questions",
     "section": "",
-    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "text": "Use these questions to check your understanding of Lesson 04. They are similar in style to quiz and exam questions.\n\nName the four types of scheduling and the decision each one makes.\nDraw the process state diagram and label where long-, medium-, and short-term scheduling decisions occur.\nHow does the long-term scheduler control the degree of multiprogramming?\nWhen is the short-term scheduler invoked? Give four examples of events that invoke it.\nDefine turnaround time and response time. Which is more appropriate for batch jobs, and which for interactive users?\nList the user-oriented and system-oriented scheduling criteria. Give an example of two criteria that conflict.\nWhat is the difference between a CPU-bound and an I/O-bound process?\nList the four situations in which a CPU scheduling decision can take place. Which of them occur in nonpreemptive scheduling?\nHow can preemptive scheduling lead to a race condition?\nWhat are \\(w\\), \\(e\\), and \\(s\\) in the selection function?\nWhat is dispatch latency?\nWrite the formulas for turnaround time and waiting time.\nWhat is the convoy effect? Which algorithm suffers from it?\nWhy is SJF optimal for average waiting time, and why is it difficult to implement?\nWrite the exponential averaging formula and explain what \\(\\alpha\\) controls.\nHow does SRTF differ from SJF?\nIn Round Robin with \\(n\\) processes and quantum \\(q\\), what is the maximum time a process waits for its next turn?\nWhat happens to Round Robin when \\(q\\) is very large? When \\(q\\) is very small?\nWhat is starvation, which algorithms can cause it, and how does aging prevent it?\nWhat is the difference between a multilevel queue and a multilevel feedback queue?\nFor each algorithm (FCFS, SJF, SRTF, RR, Priority), state whether it is preemptive and whether it can cause starvation.",
     "crumbs": [
       "Lessons",
-      "03 Threads"
+      "04 Uniprocessor Scheduling",
+      "Review Questions"
     ]
   },
   {
-    "objectID": "lessons/03 Threads/index.html#overview",
-    "href": "lessons/03 Threads/index.html#overview",
-    "title": "03 Threads",
-    "section": "Overview",
-    "text": "Overview\nIn this lesson, we will cover threads: what they are, how they differ from processes, how operating systems and thread libraries support them, and how to write multithreaded programs in C with POSIX threads (pthreads).",
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "",
+    "text": "In priority scheduling, a priority number (an integer) is associated with each process, and the CPU is allocated to the process with the highest priority.\n\n\n\n\n\n\nCourse conventions\n\n\n\n\nA smaller number means a higher priority. Priority 1 runs before priority 2.\nTies between processes of equal priority are broken by SJF for nonpreemptive priority scheduling, and by SRTF for preemptive priority scheduling. If they are still tied, the process that arrived first goes first.\n\n\n\nPriority scheduling can be either:\n\nNonpreemptive: a newly arrived high-priority process waits until the running process finishes its burst, then goes to the front of the ready queue.\nPreemptive: if a newly arrived process has a higher priority than the running process, the running process is preempted immediately.\n\nSJF is really a special case of priority scheduling, where the priority is the (predicted) length of the next CPU burst.",
     "crumbs": [
       "Lessons",
-      "03 Threads"
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
     ]
   },
   {
-    "objectID": "lessons/03 Threads/index.html#planned-contents",
-    "href": "lessons/03 Threads/index.html#planned-contents",
-    "title": "03 Threads",
-    "section": "Planned Contents",
-    "text": "Planned Contents\n\nProcesses vs. Threads\nMultithreading Models (single-threaded vs. multithreaded)\nMulticore Programming\nThread States and Synchronization\nUser-Level and Kernel-Level Threads\nThread Libraries and Pthreads\nFork-Join Parallelism\nThreading Issues",
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#priority-scheduling",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#priority-scheduling",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "",
+    "text": "In priority scheduling, a priority number (an integer) is associated with each process, and the CPU is allocated to the process with the highest priority.\n\n\n\n\n\n\nCourse conventions\n\n\n\n\nA smaller number means a higher priority. Priority 1 runs before priority 2.\nTies between processes of equal priority are broken by SJF for nonpreemptive priority scheduling, and by SRTF for preemptive priority scheduling. If they are still tied, the process that arrived first goes first.\n\n\n\nPriority scheduling can be either:\n\nNonpreemptive: a newly arrived high-priority process waits until the running process finishes its burst, then goes to the front of the ready queue.\nPreemptive: if a newly arrived process has a higher priority than the running process, the running process is preempted immediately.\n\nSJF is really a special case of priority scheduling, where the priority is the (predicted) length of the next CPU burst.",
     "crumbs": [
       "Lessons",
-      "03 Threads"
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#example-nonpreemptive",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#example-nonpreemptive",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "Example: nonpreemptive",
+    "text": "Example: nonpreemptive\nAll five processes arrive at time 0:\n\n\n\nProcess\nBurst\nPriority\n\n\n\n\nP1\n10\n3\n\n\nP2\n1\n1\n\n\nP3\n2\n4\n\n\nP4\n1\n5\n\n\nP5\n5\n2\n\n\n\nThey simply run in priority order: P2, P5, P1, P3, P4.\n| P2 |     P5    |          P1         |  P3 | P4 |\n0    1           6                     16    18   19\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n16\n16\n6\n\n\nP2\n1\n1\n0\n\n\nP3\n18\n18\n16\n\n\nP4\n19\n19\n18\n\n\nP5\n6\n6\n1\n\n\nAverage\n\n12.00\n8.20",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#example-preemptive",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#example-preemptive",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "Example: preemptive",
+    "text": "Example: preemptive\n\n\n\nProcess\nArrival\nBurst\nPriority\n\n\n\n\nP1\n0\n8\n3\n\n\nP2\n1\n4\n1\n\n\nP3\n3\n2\n2\n\n\nP4\n4\n5\n1\n\n\n\n\nt = 0: P1 starts.\nt = 1: P2 arrives with priority 1, higher than P1’s 3. P1 is preempted.\nt = 3: P3 arrives with priority 2. That is lower than P2’s priority, so P2 keeps running.\nt = 4: P4 arrives with priority 1, the same as P2. Using SRTF to break the tie: P2 has 1 unit left and P4 needs 5, so P2 keeps running.\nt = 5: P2 finishes. P4 (priority 1) runs, then P3 (priority 2), then P1 (priority 3).\n\n| P1 |    P2   |     P4    |  P3 |       P1      |\n0    1         5           10    12              19\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\nResponse\n\n\n\n\nP1\n19\n19\n11\n0\n\n\nP2\n5\n4\n0\n0\n\n\nP3\n12\n9\n7\n7\n\n\nP4\n10\n6\n1\n1\n\n\nAverage\n\n9.50\n4.75\n2.00",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#starvation-and-aging",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#starvation-and-aging",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "Starvation and aging",
+    "text": "Starvation and aging\nThe major problem with priority scheduling is starvation (also called indefinite blocking): a low-priority process may never run if higher-priority processes keep arriving.\nThe solution is aging: gradually increase the priority of a process the longer it waits. Eventually even the lowest-priority process becomes the highest-priority process in the system and gets to run.\n\n\n\n\n\n\n\nDid you know\n\n\n\nA widely repeated story says that when the IBM 7094 at MIT was shut down in 1973, administrators found a low-priority job that had been submitted in 1967 and had never run. Whether or not every detail is true, it is the classic illustration of starvation.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#multilevel-queues",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#multilevel-queues",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "Multilevel queues",
+    "text": "Multilevel queues\nWith priority scheduling, it is often easier to keep a separate ready queue for each priority than to search one big queue. This is called a multilevel queue:\n\nEach process is permanently assigned to a queue, usually based on its type.\nThe scheduler always serves the highest-priority non-empty queue first.\nEach queue can use its own scheduling algorithm. For example, the queue of interactive processes might use Round Robin, while the batch queue uses FCFS.\n\nA typical prioritization based on process type, from highest to lowest:\n\nReal-time processes\nSystem processes\nInteractive processes\nBatch processes\n\n\n\n\n\n\nflowchart TB\n    Q1[\"Real-time processes (highest priority)\"] --&gt; CPU\n    Q2[\"System processes\"] --&gt; CPU\n    Q3[\"Interactive processes\"] --&gt; CPU\n    Q4[\"Batch processes (lowest priority)\"] --&gt; CPU\n    CPU((\"CPU\"))",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#multilevel-feedback-queues",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#multilevel-feedback-queues",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "Multilevel feedback queues",
+    "text": "Multilevel feedback queues\nIn a plain multilevel queue, a process stays in the queue it was assigned to. A multilevel feedback queue allows processes to move between queues based on how they behave:\n\nA process that uses too much CPU time is moved to a lower-priority queue. This leaves I/O-bound and interactive processes, which use short bursts, in the higher-priority queues.\nA process that has waited too long in a low-priority queue can be moved to a higher-priority queue. This is a form of aging and prevents starvation.\n\nA multilevel feedback queue is defined by the number of queues, the scheduling algorithm for each queue, and the rules for when to promote or demote a process. It is the most general CPU scheduling scheme, and also the most complex to tune. Many real operating systems use a variation of it.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#summary",
+    "href": "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.html#summary",
+    "title": "Priority Scheduling and Multilevel Queues",
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\n\n\n\n\n\nPriority\nMultilevel feedback queue\n\n\n\n\nPreemptive?\nEither\nUsually yes\n\n\nSelection\nHighest priority (smallest number)\nHighest non-empty queue\n\n\nAdvantages\nLets important work go first\nAdapts to process behavior; favors short and I/O-bound processes\n\n\nDisadvantages\nStarvation of low-priority processes (fixed with aging)\nComplex to configure",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Priority Scheduling and Multilevel Queues"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html",
+    "title": "Shortest Job First and SRTF",
+    "section": "",
+    "text": "Shortest Job First (SJF), also called Shortest Process Next, associates each process with the length of its next CPU burst, and gives the CPU to the process with the shortest one.\n\nSJF as described here is nonpreemptive: once a process starts, it runs until its burst is done.\nIf two processes have the same burst length, the tie is broken by arrival order (FCFS).\nIn terms of the selection function, SJF chooses the process with the smallest expected service time \\(s\\).\n\nSJF is optimal among nonpreemptive algorithms: for a given set of processes, it gives the minimum average waiting time. Moving a short process ahead of a long one decreases the short process’s wait by more than it increases the long one’s.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#shortest-job-first-sjf",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#shortest-job-first-sjf",
+    "title": "Shortest Job First and SRTF",
+    "section": "",
+    "text": "Shortest Job First (SJF), also called Shortest Process Next, associates each process with the length of its next CPU burst, and gives the CPU to the process with the shortest one.\n\nSJF as described here is nonpreemptive: once a process starts, it runs until its burst is done.\nIf two processes have the same burst length, the tie is broken by arrival order (FCFS).\nIn terms of the selection function, SJF chooses the process with the smallest expected service time \\(s\\).\n\nSJF is optimal among nonpreemptive algorithms: for a given set of processes, it gives the minimum average waiting time. Moving a short process ahead of a long one decreases the short process’s wait by more than it increases the long one’s.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#example",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#example",
+    "title": "Shortest Job First and SRTF",
+    "section": "Example",
+    "text": "Example\n\n\n\nProcess\nArrival\nBurst\n\n\n\n\nP1\n0\n7\n\n\nP2\n2\n4\n\n\nP3\n4\n1\n\n\nP4\n5\n4\n\n\n\nAt time 0, only P1 has arrived, so it runs to completion. At time 7, P2, P3, and P4 are all waiting. P3 has the shortest burst (1), so it runs next. P2 and P4 are tied at 4, so P2 runs first because it arrived earlier.\n|       P1      | P3 |    P2   |    P4   |\n0               7    8         12        16\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n7\n7\n0\n\n\nP2\n12\n10\n6\n\n\nP3\n8\n4\n3\n\n\nP4\n16\n11\n7\n\n\nAverage\n\n8.00\n4.00\n\n\n\nFor comparison, FCFS on the same processes (P1, P2, P3, P4 in arrival order) gives an average waiting time of 4.75.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#the-catch-how-long-is-the-next-burst",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#the-catch-how-long-is-the-next-burst",
+    "title": "Shortest Job First and SRTF",
+    "section": "The catch: how long is the next burst?",
+    "text": "The catch: how long is the next burst?\nThe difficulty with SJF is that the scheduler has to know the length of each process’s next CPU burst, and that is not generally known in advance. Options are:\n\nAsk the user to supply an estimate (common for batch jobs).\nEstimate it from the process’s past behavior.\n\nThis is why SJF is hard to implement for short-term scheduling.\n\nEstimating with exponential averaging\nA common way to predict the next burst is an exponential average of the measured lengths of previous bursts:\n\\[\\tau_{n+1} = \\alpha \\, t_n + (1 - \\alpha)\\, \\tau_n\\]\nwhere:\n\n\\(t_n\\) is the actual length of the \\(n\\)th CPU burst,\n\\(\\tau_n\\) is the prediction that was made for the \\(n\\)th burst,\n\\(\\tau_{n+1}\\) is the prediction for the next burst, and\n\\(0 \\le \\alpha \\le 1\\) controls how much weight recent history gets.\n\nWith \\(\\alpha = 0\\), recent bursts are ignored and the prediction never changes. With \\(\\alpha = 1\\), only the most recent burst counts. A common choice is \\(\\alpha = 1/2\\), which weights recent and past history equally.\nExample. With \\(\\alpha = 0.5\\) and an initial guess \\(\\tau_0 = 10\\), suppose the actual bursts are 6, 4, 6, 4:\n\n\n\n\\(n\\)\nActual burst \\(t_n\\)\nPrediction \\(\\tau_n\\)\n\n\n\n\n0\n6\n10\n\n\n1\n4\n0.5(6) + 0.5(10) = 8\n\n\n2\n6\n0.5(4) + 0.5(8) = 6\n\n\n3\n4\n0.5(6) + 0.5(6) = 6\n\n\n4\n\n0.5(4) + 0.5(6) = 5",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#shortest-remaining-time-first-srtf",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#shortest-remaining-time-first-srtf",
+    "title": "Shortest Job First and SRTF",
+    "section": "Shortest Remaining Time First (SRTF)",
+    "text": "Shortest Remaining Time First (SRTF)\nShortest Remaining Time First (SRTF) is the preemptive version of SJF. It works like SJF, except that whenever a new process arrives, the scheduler compares the new process’s burst with the remaining time of the running process. If the new process is shorter, the running process is preempted.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#example-1",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#example-1",
+    "title": "Shortest Job First and SRTF",
+    "section": "Example",
+    "text": "Example\nUsing the same four processes:\n\n\n\nProcess\nArrival\nBurst\n\n\n\n\nP1\n0\n7\n\n\nP2\n2\n4\n\n\nP3\n4\n1\n\n\nP4\n5\n4\n\n\n\n\nt = 0: P1 starts.\nt = 2: P2 arrives with burst 4; P1 has 5 remaining. P2 is shorter, so P1 is preempted.\nt = 4: P3 arrives with burst 1; P2 has 2 remaining. P3 is shorter, so P2 is preempted.\nt = 5: P3 finishes. P4 arrives with burst 4. Remaining times: P1 = 5, P2 = 2, P4 = 4. P2 runs.\nt = 7: P2 finishes. P4 (4) runs before P1 (5).\nt = 11: P4 finishes, and P1 runs to completion.\n\n|  P1 |  P2 | P3 |  P2 |    P4   |     P1    |\n0     2     4    5     7         11          16\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\nResponse\n\n\n\n\nP1\n16\n16\n9\n0\n\n\nP2\n7\n5\n1\n0\n\n\nP3\n5\n1\n0\n0\n\n\nP4\n11\n6\n2\n2\n\n\nAverage\n\n7.00\n3.00\n0.50\n\n\n\nSRTF lowers the average waiting time further, to 3.00, and dramatically improves response time.\n\n\n\n\n\n\nComputing waiting time with preemption\n\n\n\nWhen a process runs in several pieces, waiting time is still Turnaround − Burst. For P1: it finished at 16, arrived at 0, and needed 7 units of CPU, so it waited 16 − 0 − 7 = 9. You don’t need to add up each gap by hand.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#summary",
+    "href": "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.html#summary",
+    "title": "Shortest Job First and SRTF",
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\n\n\n\n\n\nSJF\nSRTF\n\n\n\n\nPreemptive?\nNo\nYes\n\n\nSelection\nShortest next burst\nShortest remaining time\n\n\nAdvantages\nOptimal average waiting time (nonpreemptive); good for short processes\nEven lower average waiting time; good response time for short processes\n\n\nDisadvantages\nBurst lengths must be estimated; long processes can starve\nSame as SJF, plus overhead of preemption and of tracking remaining times",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Shortest Job First and SRTF"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html",
+    "href": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html",
+    "title": "Process Behavior and the CPU Scheduler",
+    "section": "",
+    "text": "Processes alternate between bursts of computing (CPU bursts) and waiting for I/O (I/O bursts). A process runs for a while, issues an I/O request, waits for it, runs again, and so on until it finishes.\n\nSome processes spend most of their time computing. These are called CPU-bound (or processor-bound). They have a few long CPU bursts.\nSome processes spend most of their time waiting for I/O. These are called I/O-bound. They have many short CPU bursts.\n\nWhen you measure real systems, there are generally many more short and medium CPU bursts than long ones.\n\n\n\n\n\n\n\nDid you know\n\n\n\nA text editor is a typical I/O-bound process: it runs for a tiny burst after each keystroke, then waits for the next one. A program that renders video is typically CPU-bound.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Process Behavior and the CPU Scheduler"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#cpu-bursts-and-io-bursts",
+    "href": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#cpu-bursts-and-io-bursts",
+    "title": "Process Behavior and the CPU Scheduler",
+    "section": "",
+    "text": "Processes alternate between bursts of computing (CPU bursts) and waiting for I/O (I/O bursts). A process runs for a while, issues an I/O request, waits for it, runs again, and so on until it finishes.\n\nSome processes spend most of their time computing. These are called CPU-bound (or processor-bound). They have a few long CPU bursts.\nSome processes spend most of their time waiting for I/O. These are called I/O-bound. They have many short CPU bursts.\n\nWhen you measure real systems, there are generally many more short and medium CPU bursts than long ones.\n\n\n\n\n\n\n\nDid you know\n\n\n\nA text editor is a typical I/O-bound process: it runs for a tiny burst after each keystroke, then waits for the next one. A program that renders video is typically CPU-bound.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Process Behavior and the CPU Scheduler"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#the-cpu-scheduler",
+    "href": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#the-cpu-scheduler",
+    "title": "Process Behavior and the CPU Scheduler",
+    "section": "The CPU scheduler",
+    "text": "The CPU scheduler\nThe CPU scheduler selects from among the processes in the ready queue and allocates the processor (a CPU core) to one of them. The ready queue does not have to be first-in, first-out; it can be ordered by burst time, priority, arrival time, or other factors, depending on the algorithm.\nCPU scheduling decisions may take place when a process:\n\nSwitches from running to waiting (for example, it requests I/O).\nSwitches from running to ready (for example, an interrupt occurs).\nSwitches from waiting to ready (for example, its I/O completes).\nTerminates.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Process Behavior and the CPU Scheduler"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#preemptive-and-nonpreemptive-scheduling",
+    "href": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#preemptive-and-nonpreemptive-scheduling",
+    "title": "Process Behavior and the CPU Scheduler",
+    "section": "Preemptive and nonpreemptive scheduling",
+    "text": "Preemptive and nonpreemptive scheduling\n\nIn nonpreemptive scheduling, once the CPU has been given to a process, the process keeps it until it releases it, either by switching to the waiting state (case 1) or by terminating (case 4).\nAny scheduling that can also take the CPU away in cases 2 and 3 is preemptive: the running process can be interrupted and moved to the ready state by the OS.\n\nVirtually all modern operating systems (Windows, macOS, Linux, and so on) use preemptive scheduling, because it prevents any one process from monopolizing the processor.\n\nPreemption and race conditions\nPreemptive scheduling can cause race conditions when data is shared between processes. Consider two processes that share some data. While the first is in the middle of updating the data, it is preempted so the second can run. The second process then reads the data, but it is in an inconsistent, half-updated state. This is one of the main motivations for the synchronization tools in the concurrency lesson.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Process Behavior and the CPU Scheduler"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#the-selection-function",
+    "href": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#the-selection-function",
+    "title": "Process Behavior and the CPU Scheduler",
+    "section": "The selection function",
+    "text": "The selection function\nThe selection function determines which of the ready processes is selected next for execution. It may be based on priority, resource requirements, or the execution characteristics of the process. When it is based on execution characteristics, three quantities matter:\n\n\\(w\\) = time spent in the system so far, waiting.\n\\(e\\) = time spent in execution so far.\n\\(s\\) = total service time required by the process, including \\(e\\). This usually has to be estimated or supplied by the user.\n\nFor example, first-come, first-served selects the process with the largest \\(w\\), and shortest-job-first selects the process with the smallest \\(s\\).",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Process Behavior and the CPU Scheduler"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#the-dispatcher",
+    "href": "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.html#the-dispatcher",
+    "title": "Process Behavior and the CPU Scheduler",
+    "section": "The dispatcher",
+    "text": "The dispatcher\nThe dispatcher is the module that gives control of the CPU to the process selected by the scheduler. This involves switching context, switching to user mode, and jumping to the right location in the program to resume it.\nDispatch latency is the time it takes for the dispatcher to stop one process and start another. Since no useful work is done during this time, it should be as short as possible, and a scheduling policy that switches very frequently pays this cost very often.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Process Behavior and the CPU Scheduler"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html",
+    "href": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html",
+    "title": "Types of Scheduling",
+    "section": "",
+    "text": "The aim of processor scheduling is to assign processes to be executed by the processor (or processors) over time, in a way that meets system objectives such as response time, throughput, and processor efficiency.\nScheduling decisions are made at several levels, distinguished by how often they are made and how far into the future they look.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Types of Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-goal-of-scheduling",
+    "href": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-goal-of-scheduling",
+    "title": "Types of Scheduling",
+    "section": "",
+    "text": "The aim of processor scheduling is to assign processes to be executed by the processor (or processors) over time, in a way that meets system objectives such as response time, throughput, and processor efficiency.\nScheduling decisions are made at several levels, distinguished by how often they are made and how far into the future they look.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Types of Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#four-types-of-scheduling",
+    "href": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#four-types-of-scheduling",
+    "title": "Types of Scheduling",
+    "section": "Four types of scheduling",
+    "text": "Four types of scheduling\n\n\n\n\n\n\n\nType\nDecision\n\n\n\n\nLong-term scheduling\nWhether to add a new process to the pool of processes to be executed.\n\n\nMedium-term scheduling\nWhether to add a process to the set of processes that are partially or fully in main memory.\n\n\nShort-term scheduling\nWhich of the available (ready) processes will be executed next by the processor.\n\n\nI/O scheduling\nWhich process’s pending I/O request will be handled by an available I/O device.\n\n\n\nThese map directly onto the process state diagram from Lesson 02:\n\n\n\n\n\nstateDiagram-v2\n    direction LR\n    state \"Ready/Suspend\" as RS\n    state \"Blocked/Suspend\" as BS\n    [*] --&gt; New\n    New --&gt; Ready : long-term\n    New --&gt; RS : long-term\n    RS --&gt; Ready : medium-term\n    BS --&gt; Blocked : medium-term\n    Ready --&gt; Running : short-term\n    Running --&gt; Ready\n    Running --&gt; Blocked\n    Blocked --&gt; Ready\n    Running --&gt; Exit\n\n\n\n\n\n\n\nLong-term scheduling controls the transition out of New.\nMedium-term scheduling controls the transitions between the suspended states and main memory.\nShort-term scheduling controls Ready → Running.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Types of Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-long-term-scheduler",
+    "href": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-long-term-scheduler",
+    "title": "Types of Scheduling",
+    "section": "The long-term scheduler",
+    "text": "The long-term scheduler\nThe long-term scheduler determines which programs are admitted to the system for processing. In doing so, it controls the degree of multiprogramming: the number of processes in memory.\n\nThe more processes there are, the smaller the percentage of time each one can execute.\nSo the long-term scheduler may limit the degree of multiprogramming to provide satisfactory service to the processes already in the system.\n\nEach time a job terminates, or when the processor has been idle for too long, the scheduler may decide to add one or more new processes. It has to decide:\n\nWhen the OS can take on one or more additional processes.\nWhich jobs to accept and turn into processes. This can be first-come, first-served, or based on priority, expected execution time, or I/O requirements. For example, the scheduler might try to keep a balanced mix of processor-bound and I/O-bound processes.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Types of Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-medium-term-scheduler",
+    "href": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-medium-term-scheduler",
+    "title": "Types of Scheduling",
+    "section": "The medium-term scheduler",
+    "text": "The medium-term scheduler\nThe medium-term scheduler is part of the swapping function. Its decisions to swap processes in and out are based on the need to manage the degree of multiprogramming and on the resources the swapped-out (suspended) processes will need, especially memory.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Types of Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-short-term-scheduler",
+    "href": "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.html#the-short-term-scheduler",
+    "title": "Types of Scheduling",
+    "section": "The short-term scheduler",
+    "text": "The short-term scheduler\nThe short-term scheduler, also known as the dispatcher, executes the most frequently of the three. It makes the fine-grained decision of which ready process to run next.\nThe short-term scheduler is invoked whenever an event occurs that may lead to the blocking of the current process, or that may provide an opportunity to preempt the running process in favor of another. Examples of such events are:\n\nClock interrupts\nI/O interrupts\nOperating system calls\nSignals (for example, semaphores, which we will cover in the concurrency lesson)\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThe long-term scheduler might run once every few seconds or minutes, but the short-term scheduler runs many times per second. Because it runs so often, it has to be fast; any time it spends deciding is overhead.\n\nThe rest of this lesson focuses on short-term scheduling on a single processor.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Types of Scheduling"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/09 Review Questions.html",
+    "href": "lessons/03 Threads/09 Review Questions.html",
+    "title": "Review Questions",
+    "section": "",
+    "text": "Use these questions to check your understanding of Lesson 03. They are similar in style to quiz and exam questions.\n\nWhat is the difference between the PCB and the process image?\nUsing the model \\(\\text{CPU utilization} = 1 - p^n\\), explain what \\(p\\) and \\(n\\) represent.\nA computer has 16 GB of memory. The OS uses 4 GB and each process needs 3 GB. If processes wait for I/O 75% of the time, what is the CPU utilization? What happens if memory is doubled to 32 GB?\nWhat two characteristics of a process are separated when an OS supports threads? Which one belongs to the process and which to the thread?\nWhat does every thread in a process share, and what does each thread have of its own?\nGive three performance benefits of threads compared to processes.\nDescribe the single-threaded approach and give an example of an OS that used it.\nList four challenges of multicore programming.\nExplain the difference between concurrency and parallelism. Can a single-core system be parallel?\nWhat is the difference between data parallelism and task parallelism?\nWhich states does a thread have, and why does a thread usually not have a Suspend state?\nName and describe the four basic thread operations (spawn, block, unblock, finish).\nWhat happens to a process’s threads when the process is suspended? When it is terminated?\nWhy must threads in the same process be synchronized?\nCompare user-level threads and kernel-level threads. Give two advantages and one disadvantage of each.\nWhy does a blocking system call in a pure ULT system block the whole process?\nWhat is jacketing?\nDescribe the combined approach to thread implementation.\nWhat do pthread_create, pthread_join, and pthread_exit do?\nIn the “several threads with arguments” example, why is each thread passed &ids[i] instead of &i?\nDescribe the fork-join model and write the general fork-join algorithm in pseudocode.\nIf one thread of a multithreaded Linux process calls fork(), how many threads does the child have? What does exec() do to a multithreaded process?",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Review Questions"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/07 Fork-Join Parallelism.html",
+    "href": "lessons/03 Threads/07 Fork-Join Parallelism.html",
+    "title": "Fork-Join Parallelism",
+    "section": "",
+    "text": "In fork-join parallelism, a main thread creates (forks) one or more child threads, each child works on part of the problem independently, and then the main thread waits for the children to finish (joins them) and combines their results.\n\n\n\n\n\nflowchart LR\n    M1[\"main\"] --&gt;|fork| A[\"task 1\"]\n    M1 --&gt;|fork| B[\"task 2\"]\n    A --&gt;|join| M2[\"main: combine results\"]\n    B --&gt;|join| M2\n\n\n\n\n\n\nThe word fork here is used in a general sense (“split into branches”). It is not the same as the fork() system call, which creates a new process.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Fork-Join Parallelism"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/07 Fork-Join Parallelism.html#the-fork-join-model",
+    "href": "lessons/03 Threads/07 Fork-Join Parallelism.html#the-fork-join-model",
+    "title": "Fork-Join Parallelism",
+    "section": "",
+    "text": "In fork-join parallelism, a main thread creates (forks) one or more child threads, each child works on part of the problem independently, and then the main thread waits for the children to finish (joins them) and combines their results.\n\n\n\n\n\nflowchart LR\n    M1[\"main\"] --&gt;|fork| A[\"task 1\"]\n    M1 --&gt;|fork| B[\"task 2\"]\n    A --&gt;|join| M2[\"main: combine results\"]\n    B --&gt;|join| M2\n\n\n\n\n\n\nThe word fork here is used in a general sense (“split into branches”). It is not the same as the fork() system call, which creates a new process.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Fork-Join Parallelism"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/07 Fork-Join Parallelism.html#the-general-algorithm",
+    "href": "lessons/03 Threads/07 Fork-Join Parallelism.html#the-general-algorithm",
+    "title": "Fork-Join Parallelism",
+    "section": "The general algorithm",
+    "text": "The general algorithm\nFork-join is naturally recursive. If a problem is small, solve it directly; otherwise, split it into pieces, solve the pieces in parallel, and combine the answers:\nTask(problem):\n    if problem is small enough:\n        solve the problem directly\n    else:\n        subtask1 = fork(new Task(subset of problem))\n        subtask2 = fork(new Task(subset of problem))\n\n        result1 = join(subtask1)\n        result2 = join(subtask2)\n\n        return result1 combined with result2\nMany familiar algorithms fit this pattern. Merge sort, for example, splits an array in half, sorts each half (possibly in parallel), and merges the results.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Fork-Join Parallelism"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/07 Fork-Join Parallelism.html#example-summing-an-array-in-parallel",
+    "href": "lessons/03 Threads/07 Fork-Join Parallelism.html#example-summing-an-array-in-parallel",
+    "title": "Fork-Join Parallelism",
+    "section": "Example: summing an array in parallel",
+    "text": "Example: summing an array in parallel\nThe program below sums the numbers from 1 to 1,000,000 by splitting the array in half. One thread sums the left half and another sums the right half. main then joins both threads and adds their partial sums.\n#include &lt;stdio.h&gt;\n#include &lt;pthread.h&gt;\n\n#define N 1000000\n\nint data[N];\n\ntypedef struct {\n    int start;        // first index (inclusive)\n    int end;          // last index (exclusive)\n    long long sum;    // result\n} Task;\n\nvoid *partial_sum(void *arg) {\n    Task *t = (Task *)arg;\n    t-&gt;sum = 0;\n    for (int i = t-&gt;start; i &lt; t-&gt;end; i++)\n        t-&gt;sum += data[i];\n    return NULL;\n}\n\nint main(void) {\n    for (int i = 0; i &lt; N; i++)\n        data[i] = i + 1;\n\n    Task left  = {0,     N / 2, 0};\n    Task right = {N / 2, N,     0};\n    pthread_t t1, t2;\n\n    pthread_create(&t1, NULL, partial_sum, &left);    // fork\n    pthread_create(&t2, NULL, partial_sum, &right);   // fork\n\n    pthread_join(t1, NULL);                           // join\n    pthread_join(t2, NULL);                           // join\n\n    printf(\"Sum = %lld\\n\", left.sum + right.sum);     // combine\n    return 0;\n}\nOutput:\nSum = 500000500000\nThis is an example of data parallelism: both threads perform the same operation on different parts of the data. Because each thread writes only to its own Task, there is no shared variable for the threads to fight over, and no synchronization is needed beyond the joins.\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nSplitting work across threads has a cost: creating and joining threads takes time. For a tiny array, a single loop is faster. Fork-join pays off when each piece of work is large enough to outweigh that overhead, which is why the algorithm says to solve small problems directly.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Fork-Join Parallelism"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html",
+    "href": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html",
+    "title": "User-Level and Kernel-Level Threads",
+    "section": "",
+    "text": "There are two broad categories of thread implementation: user-level threads (ULTs) and kernel-level threads (KLTs). Kernel-level threads are also called kernel-supported threads or lightweight processes.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "User-Level and Kernel-Level Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#user-level-threads",
+    "href": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#user-level-threads",
+    "title": "User-Level and Kernel-Level Threads",
+    "section": "User-level threads",
+    "text": "User-level threads\nIn a pure ULT approach, all of the work of thread management is done by the application, usually through a thread library. The kernel is not aware that the threads exist. As far as the kernel is concerned, it is scheduling a single-threaded process.\n\nAdvantages of ULTs\n\nThread switching does not require kernel-mode privileges. All of the thread management data structures are in the process’s own address space, so switching threads does not require a mode switch into the kernel and back. This saves overhead.\nScheduling can be application-specific. One application might benefit from a simple round-robin scheduling of its threads, while another might want priority-based scheduling. Each application can choose, without disturbing the OS scheduler.\nULTs can run on any OS. No changes to the underlying kernel are needed to support them. The thread library is just a set of application-level functions.\n\n\n\nDisadvantages of ULTs\n\nA blocking system call blocks the whole process. In a typical OS, many system calls are blocking: the caller has to wait for an event. When a ULT makes a blocking system call, the kernel blocks the entire process, so not only that thread but all of the threads in the process are blocked.\nNo true parallelism. In a pure ULT strategy, a multithreaded application cannot take advantage of multiprocessing. The kernel assigns one process to only one processor at a time, so only a single thread within the process can execute at any given moment.\n\n\n\nOvercoming the disadvantages\n\nJacketing converts a blocking system call into a non-blocking one. Instead of calling the blocking routine directly, the thread calls an application-level “jacket” routine that first checks whether the I/O device is busy. If it is, the thread is switched out within the process and another thread runs, instead of the whole process blocking.\nWriting the application as multiple processes rather than multiple threads allows it to use multiple processors. However, this eliminates the main advantage of threads: every switch becomes a process switch rather than a cheap thread switch.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "User-Level and Kernel-Level Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#kernel-level-threads",
+    "href": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#kernel-level-threads",
+    "title": "User-Level and Kernel-Level Threads",
+    "section": "Kernel-level threads",
+    "text": "Kernel-level threads\nIn a pure KLT approach, all of the work of thread management is done by the kernel. There is no thread management code at the application level, only an application programming interface (API) to the kernel’s thread facility. Windows is an example of an operating system that uses this approach, and Linux threads are also managed by the kernel.\n\nAdvantages of KLTs\n\nThe kernel can schedule multiple threads from the same process on multiple processors at the same time, giving true parallelism.\nIf one thread in a process is blocked, the kernel can schedule another thread from the same process.\nKernel routines themselves can be multithreaded.\n\n\n\nDisadvantage of KLTs\n\nSwitching between threads requires a mode switch. Transferring control from one thread to another within the same process requires a switch into the kernel. When this happens very frequently, the overhead can make the system noticeably less efficient.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "User-Level and Kernel-Level Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#comparison",
+    "href": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#comparison",
+    "title": "User-Level and Kernel-Level Threads",
+    "section": "Comparison",
+    "text": "Comparison\n\n\n\n\n\n\n\n\n\nUser-level threads\nKernel-level threads\n\n\n\n\nWho manages threads\nThe application (thread library)\nThe kernel\n\n\nKernel aware of threads?\nNo\nYes\n\n\nThread switch cost\nLow (no mode switch)\nHigher (mode switch required)\n\n\nBlocking system call\nBlocks the whole process\nBlocks only the calling thread\n\n\nUse of multiple cores\nNo\nYes\n\n\nPortable to any OS\nYes\nDepends on OS support",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "User-Level and Kernel-Level Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#the-combined-approach",
+    "href": "lessons/03 Threads/05 User-Level and Kernel-Level Threads.html#the-combined-approach",
+    "title": "User-Level and Kernel-Level Threads",
+    "section": "The combined approach",
+    "text": "The combined approach\nSome operating systems use a combined approach. Thread creation is done completely in user space, as is the bulk of scheduling and synchronization of threads within an application. The user-level threads are then mapped onto some (smaller or equal) number of kernel-level threads, and the kernel handles assigning those to processors and cores.\nWhen designed well, the combined approach gets the advantages of both: cheap thread operations in user space, plus the ability to run in parallel on multiple cores and to keep running when one thread blocks.\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThese arrangements are often described by how user threads map to kernel threads: many-to-one (pure ULT), one-to-one (pure KLT, used by Linux and Windows), and many-to-many (the combined approach).",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "User-Level and Kernel-Level Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/03 Multicore Programming.html",
+    "href": "lessons/03 Threads/03 Multicore Programming.html",
+    "title": "Multicore Programming",
+    "section": "",
+    "text": "Modern processors place several computing cores on a single chip. Multicore processing is the ability for these cores to execute different processes, or different threads of the same process, at the same time.\nThreads and multicore processors are a natural fit: a program split into several threads can have those threads running on several cores at once. This is a real opportunity to increase efficiency, but it comes with challenges for the programmer.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multicore Programming"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/03 Multicore Programming.html#multiple-cores",
+    "href": "lessons/03 Threads/03 Multicore Programming.html#multiple-cores",
+    "title": "Multicore Programming",
+    "section": "",
+    "text": "Modern processors place several computing cores on a single chip. Multicore processing is the ability for these cores to execute different processes, or different threads of the same process, at the same time.\nThreads and multicore processors are a natural fit: a program split into several threads can have those threads running on several cores at once. This is a real opportunity to increase efficiency, but it comes with challenges for the programmer.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multicore Programming"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/03 Multicore Programming.html#challenges-of-multicore-programming",
+    "href": "lessons/03 Threads/03 Multicore Programming.html#challenges-of-multicore-programming",
+    "title": "Multicore Programming",
+    "section": "Challenges of multicore programming",
+    "text": "Challenges of multicore programming\n\nDividing activities. The programmer has to find areas of the program that can be split into separate, concurrent tasks.\nBalance. The tasks should do roughly equal amounts of work. If one core does most of the work while the others sit idle, there is little benefit.\nData splitting. The data accessed by the tasks must also be divided so it can be processed on separate cores.\nData dependency. If one task depends on the results of another, the tasks must be synchronized so that they happen in the right order.\nTesting and debugging. A program running on several cores can follow many different execution paths depending on timing. Bugs may appear only occasionally, which makes them much harder to find than in a single-threaded program.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multicore Programming"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/03 Multicore Programming.html#concurrency-vs.-parallelism",
+    "href": "lessons/03 Threads/03 Multicore Programming.html#concurrency-vs.-parallelism",
+    "title": "Multicore Programming",
+    "section": "Concurrency vs. parallelism",
+    "text": "Concurrency vs. parallelism\nTwo terms are often confused:\n\nConcurrency means that more than one task is making progress over the same period of time. On a single core, this is done by the scheduler rapidly switching between tasks, so they take turns.\nParallelism means that a system can perform more than one task at exactly the same time. This requires multiple cores (or processors).\n\nA single-core system can be concurrent, but it cannot be truly parallel.\nConcurrency on a single core:\n  core 0:  | T1 | T2 | T3 | T4 | T1 | T2 | T3 | T4 | ...\n\nParallelism on two cores:\n  core 0:  | T1 | T3 | T1 | T3 | ...\n  core 1:  | T2 | T4 | T2 | T4 | ...\n\n\n\n\n\n\n\nDid you know\n\n\n\nAdding cores does not speed up every program equally. If part of a program must run serially (on one core), that part limits the total speedup no matter how many cores are added. This observation is known as Amdahl’s Law.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multicore Programming"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/03 Multicore Programming.html#types-of-parallelism",
+    "href": "lessons/03 Threads/03 Multicore Programming.html#types-of-parallelism",
+    "title": "Multicore Programming",
+    "section": "Types of parallelism",
+    "text": "Types of parallelism\nThere are two broad ways to divide work across cores:\n\nData parallelism distributes subsets of the same data across cores and performs the same operation on each. For example, summing the first half of an array on one core and the second half on another.\nTask parallelism distributes different tasks (threads) across cores. Each thread performs a different operation, possibly on the same data.\n\nMost real applications use a mix of the two.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multicore Programming"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html",
+    "href": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html",
+    "title": "Multiprogramming and CPU Utilization",
+    "section": "",
+    "text": "Before introducing threads, let’s revisit two ideas from Lesson 02.\n\nThe process control block (PCB) is the data structure the OS maintains for every process. It holds the process state, program counter, register contents, memory management information, accounting information, I/O status, and CPU scheduling information.\nThe process image is the entire collection of what makes up the running process: its code, its data, its stack, and its PCB.\n\nWe also saw that multiprogramming improves CPU utilization: while one process waits for I/O, another can use the processor. But how much does it help? That depends on how many processes are in memory.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multiprogramming and CPU Utilization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#a-quick-review",
+    "href": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#a-quick-review",
+    "title": "Multiprogramming and CPU Utilization",
+    "section": "",
+    "text": "Before introducing threads, let’s revisit two ideas from Lesson 02.\n\nThe process control block (PCB) is the data structure the OS maintains for every process. It holds the process state, program counter, register contents, memory management information, accounting information, I/O status, and CPU scheduling information.\nThe process image is the entire collection of what makes up the running process: its code, its data, its stack, and its PCB.\n\nWe also saw that multiprogramming improves CPU utilization: while one process waits for I/O, another can use the processor. But how much does it help? That depends on how many processes are in memory.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multiprogramming and CPU Utilization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#a-simple-and-unrealistic-estimate",
+    "href": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#a-simple-and-unrealistic-estimate",
+    "title": "Multiprogramming and CPU Utilization",
+    "section": "A simple (and unrealistic) estimate",
+    "text": "A simple (and unrealistic) estimate\nSuppose the average process computes only 30% of the time it sits in memory, and waits for I/O the other 70%. A naive argument says that with three or four processes in memory, the CPU should be busy all of the time.\nThat argument is unrealistic, because it assumes the processes will never all be waiting for I/O at the same time. In practice, they sometimes will be.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multiprogramming and CPU Utilization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#a-probabilistic-model",
+    "href": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#a-probabilistic-model",
+    "title": "Multiprogramming and CPU Utilization",
+    "section": "A probabilistic model",
+    "text": "A probabilistic model\nA better way to look at multiprogramming is from a probabilistic point of view.\n\nSuppose a process spends a fraction \\(p\\) of its time waiting for I/O.\nWith \\(n\\) independent processes in memory, the probability that all \\(n\\) are waiting for I/O at the same moment (so the CPU is idle) is \\(p^n\\).\nThe CPU is busy whenever at least one process is not waiting, so:\n\n\\[\\text{CPU utilization} = 1 - p^n\\]\nHere \\(n\\) is called the degree of multiprogramming.\n\n\n\n\n\n\n\nDid you know\n\n\n\nThis model assumes the processes are independent, which is not perfectly true on a real system. It is still a useful rule of thumb for seeing how utilization grows as more processes fit in memory.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multiprogramming and CPU Utilization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#worked-example",
+    "href": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#worked-example",
+    "title": "Multiprogramming and CPU Utilization",
+    "section": "Worked example",
+    "text": "Worked example\nA computer has 8 GB of memory. The operating system and its tables take up 2 GB, and each user process also takes 2 GB. Each process spends 80% of its time waiting for I/O (\\(p = 0.8\\)).\nWhat is the CPU utilization?\nThere is room for \\((8 - 2) / 2 = 3\\) processes, so \\(n = 3\\):\n\\[1 - 0.8^3 = 1 - 0.512 = 0.488\\]\nThe CPU is busy about 48.8% of the time.\nWhat if another 8 GB of memory is added?\nNow there is 16 GB, with room for \\((16 - 2) / 2 = 7\\) processes:\n\\[1 - 0.8^7 \\approx 1 - 0.210 = 0.790\\]\nUtilization rises to about 79%.\nWhat if another 8 GB is added?\nWith 24 GB there is room for \\((24 - 2) / 2 = 11\\) processes:\n\\[1 - 0.8^{11} \\approx 1 - 0.086 = 0.914\\]\nUtilization rises to about 91.4%.\nNotice the diminishing returns: the first 8 GB added raised utilization by about 30 percentage points, but the second 8 GB added only about 12. Each additional process helps less than the one before it.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multiprogramming and CPU Utilization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#why-this-leads-to-threads",
+    "href": "lessons/03 Threads/01 Multiprogramming and CPU Utilization.html#why-this-leads-to-threads",
+    "title": "Multiprogramming and CPU Utilization",
+    "section": "Why this leads to threads",
+    "text": "Why this leads to threads\nEach of those processes needed its own 2 GB, including its own copy of the program’s code and its own resources. If several of them are really working on the same job, that is a lot of duplication. Threads let several streams of execution share one process’s memory and resources, which is the subject of the rest of this lesson.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Multiprogramming and CPU Utilization"
     ]
   },
   {
@@ -1116,11 +1671,512 @@
     ]
   },
   {
+    "objectID": "lessons/03 Threads/02 Processes and Threads.html",
+    "href": "lessons/03 Threads/02 Processes and Threads.html",
+    "title": "Processes and Threads",
+    "section": "",
+    "text": "So far, a process has embodied two separate ideas:\n\nResource ownership. A process has a virtual address space that holds its process image, and it may be given control or ownership of resources such as main memory, I/O devices, and files. The OS protects these resources from unwanted interference by other processes.\nScheduling and execution. A process follows an execution path (a trace) through one or more programs, and that path may be interleaved with other processes. A process has an execution state (Running, Ready, and so on) and a dispatching priority, and it is the entity that the OS schedules and dispatches.\n\nThese two characteristics are independent, and an operating system can treat them separately:\n\nThe unit of resource ownership is still called the process (or task). A process is the whole.\nThe unit of dispatching is called a thread, or lightweight process. A thread is one path of execution within a process.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Processes and Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/02 Processes and Threads.html#two-characteristics-of-a-process",
+    "href": "lessons/03 Threads/02 Processes and Threads.html#two-characteristics-of-a-process",
+    "title": "Processes and Threads",
+    "section": "",
+    "text": "So far, a process has embodied two separate ideas:\n\nResource ownership. A process has a virtual address space that holds its process image, and it may be given control or ownership of resources such as main memory, I/O devices, and files. The OS protects these resources from unwanted interference by other processes.\nScheduling and execution. A process follows an execution path (a trace) through one or more programs, and that path may be interleaved with other processes. A process has an execution state (Running, Ready, and so on) and a dispatching priority, and it is the entity that the OS schedules and dispatches.\n\nThese two characteristics are independent, and an operating system can treat them separately:\n\nThe unit of resource ownership is still called the process (or task). A process is the whole.\nThe unit of dispatching is called a thread, or lightweight process. A thread is one path of execution within a process.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Processes and Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/02 Processes and Threads.html#multithreading",
+    "href": "lessons/03 Threads/02 Processes and Threads.html#multithreading",
+    "title": "Processes and Threads",
+    "section": "Multithreading",
+    "text": "Multithreading\nMultithreading is the ability of an OS to support multiple, concurrent paths of execution within a single process.\nAll threads in a multithreaded process share the process’s code, data, and open files. Each thread, however, has its own:\n\nProgram counter\nRegister set\nStack\n\n\n\n\n\n\nflowchart TB\n    subgraph P[\"Multithreaded process\"]\n        direction TB\n        S[\"Shared by all threads: code, data, open files\"]\n        subgraph T1[\"Thread 1\"]\n            R1[\"registers · stack · PC\"]\n        end\n        subgraph T2[\"Thread 2\"]\n            R2[\"registers · stack · PC\"]\n        end\n        subgraph T3[\"Thread 3\"]\n            R3[\"registers · stack · PC\"]\n        end\n    end\n\n\n\n\n\n\nThe opposite approach is the single-threaded approach: one thread of execution per process, with no separate concept of a thread at all. MS-DOS is a classic example of a single-process, single-thread OS. Early Unix systems supported multiple processes, but only one thread per process.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Processes and Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/02 Processes and Threads.html#what-belongs-to-the-process-and-what-belongs-to-the-thread",
+    "href": "lessons/03 Threads/02 Processes and Threads.html#what-belongs-to-the-process-and-what-belongs-to-the-thread",
+    "title": "Processes and Threads",
+    "section": "What belongs to the process, and what belongs to the thread",
+    "text": "What belongs to the process, and what belongs to the thread\nIn a multithreaded environment, the process is defined as the unit of resource allocation and the unit of protection. Associated with the process are:\n\nA virtual address space that holds the process image.\nProtected access to processors, other processes (for interprocess communication), files, and I/O resources.\n\nAssociated with each thread are:\n\nA thread execution state (Running, Ready, and so on).\nA saved thread context when it is not running. One way to think of a thread is as an independent program counter operating within a process.\nAn execution stack.\nSome per-thread storage for local variables.\nAccess to the memory and resources of its process, which it shares with all other threads in that process.\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nBecause all threads in a process share the same address space, one thread can read or overwrite a variable that another thread is using. That makes communication between threads easy, and it also makes bugs easy. We will see how to control this in the concurrency lesson.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Processes and Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/02 Processes and Threads.html#benefits-of-threads",
+    "href": "lessons/03 Threads/02 Processes and Threads.html#benefits-of-threads",
+    "title": "Processes and Threads",
+    "section": "Benefits of threads",
+    "text": "Benefits of threads\nThreads provide several performance benefits over using multiple processes:\n\nCreation and termination are faster. It takes far less time to create a new thread in an existing process than to create a brand-new process, and less time to terminate one.\nSwitching is faster. Switching between two threads in the same process takes less time than switching between two processes, because the address space and resources do not change.\nCommunication is more efficient. Threads in the same process share memory and files, so they can communicate without invoking the kernel. Separate processes generally need the kernel’s help (for example, pipes or message passing) to communicate.\n\nCommon uses of threads include doing work in the background while a user interacts with a program (for example, a spreadsheet recalculating while you type), handling many requests at once in a server, and splitting a large computation across several processor cores.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Processes and Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/04 Thread States and Synchronization.html",
+    "href": "lessons/03 Threads/04 Thread States and Synchronization.html",
+    "title": "Thread States and Synchronization",
+    "section": "",
+    "text": "In an operating system that supports threads, scheduling and dispatching are done thread by thread rather than process by process. Most of the state information about execution is kept in thread-level data structures.\nHowever, some actions still apply to the process as a whole, and therefore affect every thread in it:\n\nSuspending a process involves suspending all of its threads. Since all threads share the same address space, swapping the process out swaps them all out.\nTerminating a process terminates all of its threads.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread States and Synchronization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/04 Thread States and Synchronization.html#scheduling-threads",
+    "href": "lessons/03 Threads/04 Thread States and Synchronization.html#scheduling-threads",
+    "title": "Thread States and Synchronization",
+    "section": "",
+    "text": "In an operating system that supports threads, scheduling and dispatching are done thread by thread rather than process by process. Most of the state information about execution is kept in thread-level data structures.\nHowever, some actions still apply to the process as a whole, and therefore affect every thread in it:\n\nSuspending a process involves suspending all of its threads. Since all threads share the same address space, swapping the process out swaps them all out.\nTerminating a process terminates all of its threads.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread States and Synchronization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/04 Thread States and Synchronization.html#thread-execution-states",
+    "href": "lessons/03 Threads/04 Thread States and Synchronization.html#thread-execution-states",
+    "title": "Thread States and Synchronization",
+    "section": "Thread execution states",
+    "text": "Thread execution states\nLike processes, threads move between execution states. The key states for a thread are:\n\nRunning\nReady\nBlocked\n\nIt generally does not make sense to give threads a Suspend state, because suspension is a process-level concept: it is the process’s address space that gets swapped out.\nCompare the two levels:\n\n\n\nLevel\nStates\n\n\n\n\nProcess\nNew, Ready, Running, Blocked, Suspended, Terminated\n\n\nThread\nReady, Running, Blocked\n\n\n\nThere are four basic thread operations associated with a change in thread state:\n\nSpawn. When a new process is created, a thread for it is spawned too. A thread within a process can also spawn another thread in the same process. The new thread gets its own register context and stack and is placed on the ready queue.\nBlock. When a thread needs to wait for an event, it blocks. Its registers, program counter, and stack pointer are saved, and the processor can turn to another ready thread, in the same process or a different one.\nUnblock. When the event a blocked thread is waiting for occurs, the thread is moved to the ready queue.\nFinish. When a thread completes, its register context and stack are deallocated.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread States and Synchronization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/04 Thread States and Synchronization.html#thread-synchronization",
+    "href": "lessons/03 Threads/04 Thread States and Synchronization.html#thread-synchronization",
+    "title": "Thread States and Synchronization",
+    "section": "Thread synchronization",
+    "text": "Thread synchronization\nAll threads of a process share the same address space and resources, such as open files. Any change one thread makes to a resource affects every other thread in the same process. For example, if one thread modifies a global variable, the other threads see the new value. If one thread opens a file for reading, the others can read from it too.\nThat means the timing of what threads do matters a great deal. If two threads modify the same data at the same time, the result can depend on exactly how their instructions happen to interleave, and the data can be left in an inconsistent state.\nIt is therefore necessary to synchronize the activities of the threads so that they do not interfere with each other or corrupt shared data. The techniques for doing this are the same ones used to synchronize processes, and they are the subject of the Concurrency lesson.\n\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nA bug that depends on the timing of threads is called a race condition, because the outcome depends on which thread “wins the race” to the shared data. Race conditions are notoriously hard to reproduce because the timing changes every run.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread States and Synchronization"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html",
+    "title": "Thread Libraries and Pthreads",
+    "section": "",
+    "text": "A thread library provides the programmer with an API for creating and managing threads. There are two main ways to implement one:\n\nEntirely in user space, with no kernel support. Calling a library function is just a local function call, not a system call. This is the user-level thread approach.\nAs a kernel-level library supported directly by the OS. Calling a library function typically results in a system call to the kernel.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#thread-libraries",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#thread-libraries",
+    "title": "Thread Libraries and Pthreads",
+    "section": "",
+    "text": "A thread library provides the programmer with an API for creating and managing threads. There are two main ways to implement one:\n\nEntirely in user space, with no kernel support. Calling a library function is just a local function call, not a system call. This is the user-level thread approach.\nAs a kernel-level library supported directly by the OS. Calling a library function typically results in a system call to the kernel.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#pthreads",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#pthreads",
+    "title": "Thread Libraries and Pthreads",
+    "section": "Pthreads",
+    "text": "Pthreads\nPthreads refers to the POSIX standard (IEEE 1003.1c) that defines an API for thread creation and synchronization. It is common on Unix-like systems, including Linux and macOS.\nPthreads is a specification, not a single implementation: it describes how the functions must behave, and each OS is free to implement it as it likes. On Linux, each pthread is backed by its own kernel thread, so pthreads there are kernel-level threads.\nTo use pthreads in C, include &lt;pthread.h&gt; and compile with the -pthread flag:\ngcc program.c -o program -pthread",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#the-core-functions",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#the-core-functions",
+    "title": "Thread Libraries and Pthreads",
+    "section": "The core functions",
+    "text": "The core functions\n\n\n\n\n\n\n\nFunction\nPurpose\n\n\n\n\npthread_create\nCreate a new thread that runs a given function.\n\n\npthread_join\nWait for a specific thread to terminate (and optionally collect its return value).\n\n\npthread_exit\nTerminate the calling thread (and optionally return a value).\n\n\npthread_self\nReturn the ID of the calling thread.\n\n\npthread_attr_init\nCreate and initialize a thread attribute object with default values.\n\n\npthread_attr_destroy\nDestroy a thread attribute object.\n\n\nsched_yield\nGive up the CPU so another thread can run. (Some systems also provide the non-standard pthread_yield.)\n\n\n\n\npthread_create\nint pthread_create(pthread_t *tid, const pthread_attr_t *attr,\n                   void *(*start_routine)(void *), void *arg);\n\ntid receives the ID of the new thread.\nattr holds thread attributes; pass NULL for the defaults.\nstart_routine is the function the new thread will run. It must take one void * argument and return a void *.\narg is the single argument passed to that function. To pass more than one value, pass a pointer to a struct.\nReturns 0 on success and a nonzero error number on failure.\n\n\n\npthread_join\nint pthread_join(pthread_t tid, void **thread_return);\nThe calling thread blocks until thread tid terminates. If thread_return is not NULL, the value the thread returned (or passed to pthread_exit) is stored there. Returns 0 on success.\n\n\npthread_exit\nvoid pthread_exit(void *thread_return);\nTerminates the calling thread. Returning from the thread’s start function does the same thing.\n\n\n\n\n\n\nExiting main\n\n\n\nIf main returns (or calls exit()), the whole process ends, including all of its threads, even ones that have not finished. That is why programs call pthread_join before returning from main.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#example-1-creating-a-thread",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#example-1-creating-a-thread",
+    "title": "Thread Libraries and Pthreads",
+    "section": "Example 1: creating a thread",
+    "text": "Example 1: creating a thread\nThe simplest possible pthreads program creates one thread, waits for it, and then continues in main.\n#include &lt;stdio.h&gt;\n#include &lt;pthread.h&gt;\n\nvoid *hello(void *arg) {\n    printf(\"Hello from the thread!\\n\");\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t;\n\n    // create thread t with default attributes; it runs hello() with no argument\n    pthread_create(&t, NULL, hello, NULL);\n    pthread_join(t, NULL);   // wait for t to finish\n\n    printf(\"Hello from main!\\n\");\n    return 0;\n}\nBecause main joins the thread before printing, the output is always:\nHello from the thread!\nHello from main!",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#example-2-several-threads-with-arguments",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#example-2-several-threads-with-arguments",
+    "title": "Thread Libraries and Pthreads",
+    "section": "Example 2: several threads with arguments",
+    "text": "Example 2: several threads with arguments\nHere, main creates five threads and gives each one a different ID through its argument.\n#include &lt;stdio.h&gt;\n#include &lt;pthread.h&gt;\n\n#define NUM_THREADS 5\n\nvoid *print_id(void *arg) {\n    int id = *(int *)arg;          // convert the void* back to an int*\n    printf(\"Thread %d is running\\n\", id);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t threads[NUM_THREADS];\n    int ids[NUM_THREADS];\n\n    for (int i = 0; i &lt; NUM_THREADS; i++) {\n        ids[i] = i;\n        pthread_create(&threads[i], NULL, print_id, &ids[i]);\n    }\n\n    for (int i = 0; i &lt; NUM_THREADS; i++) {\n        pthread_join(threads[i], NULL);\n    }\n    return 0;\n}\nRun this several times. The threads will often print in a different order each run, because the OS decides when each thread gets the CPU.\n\n\n\n\n\n\n\nDid you know\n\n\n\nEach thread gets the address of its own element, &ids[i]. Passing &i instead would be a bug: every thread would share the same variable i, which keeps changing in the loop, so several threads could print the same ID.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#example-3-getting-a-result-back",
+    "href": "lessons/03 Threads/06 Thread Libraries and Pthreads.html#example-3-getting-a-result-back",
+    "title": "Thread Libraries and Pthreads",
+    "section": "Example 3: getting a result back",
+    "text": "Example 3: getting a result back\nA thread can hand results back through the struct it was given. Here each thread computes the sum of the numbers from 1 to some limit.\n#include &lt;stdio.h&gt;\n#include &lt;pthread.h&gt;\n\ntypedef struct {\n    int limit;        // input\n    long result;      // output\n} Job;\n\nvoid *sum_to(void *arg) {\n    Job *job = (Job *)arg;\n    job-&gt;result = 0;\n    for (int i = 1; i &lt;= job-&gt;limit; i++)\n        job-&gt;result += i;\n    return NULL;\n}\n\nint main(void) {\n    Job a = {100, 0}, b = {1000, 0};\n    pthread_t ta, tb;\n\n    pthread_create(&ta, NULL, sum_to, &a);\n    pthread_create(&tb, NULL, sum_to, &b);\n    pthread_join(ta, NULL);\n    pthread_join(tb, NULL);\n\n    printf(\"1..%d = %ld\\n\", a.limit, a.result);   // 5050\n    printf(\"1..%d = %ld\\n\", b.limit, b.result);   // 500500\n    return 0;\n}\nEach thread writes only to its own Job struct, so the two threads never touch the same data. When threads do need to update the same variable, they must be synchronized, which we will cover in the concurrency lesson.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Thread Libraries and Pthreads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/08 Threading Issues.html",
+    "href": "lessons/03 Threads/08 Threading Issues.html",
+    "title": "Threading Issues",
+    "section": "",
+    "text": "In Lesson 02 we saw how fork() and exec() work for single-threaded processes. In a multithreaded program, their behavior raises a new question.\n\n\nIf one thread in a multithreaded process calls fork(), should the new child process contain a copy of all the parent’s threads, or only the thread that called fork()?\nDifferent systems have answered this differently:\n\nLinux and POSIX: the child process is created with a single thread, a copy of the thread that called fork().\nSolaris (historically): provided two versions of fork, one that duplicates only the calling thread and one that duplicates all threads.\n\nDuplicating only the calling thread is usually what you want, especially if the child is about to call exec() and replace itself anyway. Copying all the threads would just be wasted work.\n\n\n\n\n\n\nA subtle danger\n\n\n\nBecause only the calling thread is copied, any lock that a different thread happened to be holding at the moment of the fork stays locked in the child forever, and nothing in the child will ever unlock it. This is why POSIX recommends that a multithreaded program call only a small set of “async-signal-safe” functions in the child between fork() and exec().\n\n\n\n\n\nexec() works the same way as before: it replaces the entire running process, including all of its threads, with the new program. After a successful exec(), none of the original threads remain.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Threading Issues"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/08 Threading Issues.html#fork-and-exec-in-a-multithreaded-program",
+    "href": "lessons/03 Threads/08 Threading Issues.html#fork-and-exec-in-a-multithreaded-program",
+    "title": "Threading Issues",
+    "section": "",
+    "text": "In Lesson 02 we saw how fork() and exec() work for single-threaded processes. In a multithreaded program, their behavior raises a new question.\n\n\nIf one thread in a multithreaded process calls fork(), should the new child process contain a copy of all the parent’s threads, or only the thread that called fork()?\nDifferent systems have answered this differently:\n\nLinux and POSIX: the child process is created with a single thread, a copy of the thread that called fork().\nSolaris (historically): provided two versions of fork, one that duplicates only the calling thread and one that duplicates all threads.\n\nDuplicating only the calling thread is usually what you want, especially if the child is about to call exec() and replace itself anyway. Copying all the threads would just be wasted work.\n\n\n\n\n\n\nA subtle danger\n\n\n\nBecause only the calling thread is copied, any lock that a different thread happened to be holding at the moment of the fork stays locked in the child forever, and nothing in the child will ever unlock it. This is why POSIX recommends that a multithreaded program call only a small set of “async-signal-safe” functions in the child between fork() and exec().\n\n\n\n\n\nexec() works the same way as before: it replaces the entire running process, including all of its threads, with the new program. After a successful exec(), none of the original threads remain.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Threading Issues"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/08 Threading Issues.html#other-threading-issues",
+    "href": "lessons/03 Threads/08 Threading Issues.html#other-threading-issues",
+    "title": "Threading Issues",
+    "section": "Other threading issues",
+    "text": "Other threading issues\nA few other issues come up when designing or using multithreaded programs. We will meet some of them again later in the course:\n\nSignal handling. When a signal is sent to a multithreaded process, which thread should handle it? The thread it applies to, every thread, certain threads, or one designated thread?\nThread cancellation. Terminating a thread before it has finished. Asynchronous cancellation stops the target immediately; deferred cancellation lets the target thread check periodically whether it should stop, so it can clean up first.\nThread-local storage. Sometimes each thread needs its own copy of certain data. Thread-local storage provides variables that look global but have a separate value in each thread.",
+    "crumbs": [
+      "Lessons",
+      "03 Threads",
+      "Threading Issues"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/index.html",
+    "href": "lessons/03 Threads/index.html",
+    "title": "03 Threads",
+    "section": "",
+    "text": "In this lesson, we will look at threads: what they are, how they differ from processes, and why nearly every modern operating system supports them. We will compare user-level and kernel-level threads, look at the challenges of programming for multicore processors, and write multithreaded programs in C using POSIX threads (pthreads).",
+    "crumbs": [
+      "Lessons",
+      "03 Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/index.html#overview",
+    "href": "lessons/03 Threads/index.html#overview",
+    "title": "03 Threads",
+    "section": "",
+    "text": "In this lesson, we will look at threads: what they are, how they differ from processes, and why nearly every modern operating system supports them. We will compare user-level and kernel-level threads, look at the challenges of programming for multicore processors, and write multithreaded programs in C using POSIX threads (pthreads).",
+    "crumbs": [
+      "Lessons",
+      "03 Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/03 Threads/index.html#contents",
+    "href": "lessons/03 Threads/index.html#contents",
+    "title": "03 Threads",
+    "section": "Contents",
+    "text": "Contents\n\nMultiprogramming and CPU Utilization\nProcesses and Threads\nMulticore Programming\nThread States and Synchronization\nUser-Level and Kernel-Level Threads\nThread Libraries and Pthreads\nFork-Join Parallelism\nThreading Issues\nReview Questions",
+    "crumbs": [
+      "Lessons",
+      "03 Threads"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html",
+    "href": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html",
+    "title": "Scheduling Criteria",
+    "section": "",
+    "text": "How do we decide whether one scheduling policy is better than another? It depends on what we care about. Scheduling criteria are usually grouped two ways: user-oriented versus system-oriented, and performance-related versus other.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Scheduling Criteria"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html#user-oriented-criteria",
+    "href": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html#user-oriented-criteria",
+    "title": "Scheduling Criteria",
+    "section": "User-oriented criteria",
+    "text": "User-oriented criteria\nUser-oriented criteria describe the behavior of the system as perceived by an individual user or process.\nPerformance-related:\n\nTurnaround time. The interval of time between the submission (creation) of a process and its completion. It includes the actual execution time plus time spent waiting for resources, including the processor. This is an appropriate measure for batch jobs.\nResponse time. For an interactive process, the time from the submission of a request until the response begins to be received. A process can often start producing output while it continues to work on the request, so from the user’s point of view this is a better measure than turnaround time. It matters most for interactive and time-sensitive systems, such as a website responding to a click.\nDeadlines. When process completion deadlines can be specified, the scheduler should subordinate other goals to maximizing the percentage of deadlines met.\n\nOther:\n\nPredictability. A given job should run in about the same amount of time, and at about the same cost, regardless of the load on the system. Wide variation in response time is itself frustrating to users.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Scheduling Criteria"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html#system-oriented-criteria",
+    "href": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html#system-oriented-criteria",
+    "title": "Scheduling Criteria",
+    "section": "System-oriented criteria",
+    "text": "System-oriented criteria\nSystem-oriented criteria focus on effective and efficient use of the processor.\nPerformance-related:\n\nThroughput. The number of processes completed per unit of time. This is a measure of how much work is being done. It depends on the average length of the processes, but is also influenced by the scheduling policy.\nProcessor utilization. The percentage of time the processor is busy. This is significant for expensive shared systems. For single-user systems, and some others such as real-time systems, it is less important than other criteria.\n\nOther:\n\nFairness. In the absence of guidance from the user or the system, processes should be treated the same, and no process should suffer starvation (being denied the resources it needs indefinitely).\nEnforcing priorities. When processes are assigned priorities, the scheduling policy should favor higher-priority processes.\nBalancing resources. The policy should keep the resources of the system busy. Processes that will underuse heavily stressed resources should be favored. This criterion mostly applies to long-term and medium-term scheduling.\n\n\n\n\n\n\n\n\nDid you know\n\n\n\nThese criteria conflict. For example, giving interactive users excellent response time usually means switching between processes often, and every switch is overhead that lowers throughput. No single algorithm is best on every criterion.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Scheduling Criteria"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html#the-metrics-we-will-compute",
+    "href": "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.html#the-metrics-we-will-compute",
+    "title": "Scheduling Criteria",
+    "section": "The metrics we will compute",
+    "text": "The metrics we will compute\nFor the short-term scheduler, the criteria we can measure most easily are quantitative ones. In the rest of this lesson we will compute:\n\n\n\n\n\n\n\n\nMetric\nMeaning\nGoal\n\n\n\n\nCPU utilization\nPercentage of time the CPU is busy\nMaximize\n\n\nThroughput\nProcesses completed per unit time\nMaximize\n\n\nTurnaround time\nTime from arrival to completion\nMinimize\n\n\nWaiting time\nTotal time spent waiting in the ready queue\nMinimize\n\n\nResponse time\nTime from arrival until the process first runs\nMinimize",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Scheduling Criteria"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html",
+    "href": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html",
+    "title": "First-Come, First-Served",
+    "section": "",
+    "text": "Before looking at the first algorithm, here is how we will measure every schedule in this lesson. For each process:\n\n\n\nQuantity\nFormula\n\n\n\n\nCompletion time\nThe time at which the process finishes.\n\n\nTurnaround time\nCompletion time − Arrival time\n\n\nWaiting time\nTurnaround time − Burst time\n\n\nResponse time\nTime the process first runs − Arrival time\n\n\n\nThe average of each is just the sum over all processes divided by the number of processes. For example, average waiting time is\n\\[W_{avg} = \\frac{W_1 + W_2 + \\cdots + W_n}{n}\\]\nWe show a schedule with a Gantt chart: a bar showing which process has the CPU over time, with the time each segment ends written underneath.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "First-Come, First-Served"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#measuring-a-schedule",
+    "href": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#measuring-a-schedule",
+    "title": "First-Come, First-Served",
+    "section": "",
+    "text": "Before looking at the first algorithm, here is how we will measure every schedule in this lesson. For each process:\n\n\n\nQuantity\nFormula\n\n\n\n\nCompletion time\nThe time at which the process finishes.\n\n\nTurnaround time\nCompletion time − Arrival time\n\n\nWaiting time\nTurnaround time − Burst time\n\n\nResponse time\nTime the process first runs − Arrival time\n\n\n\nThe average of each is just the sum over all processes divided by the number of processes. For example, average waiting time is\n\\[W_{avg} = \\frac{W_1 + W_2 + \\cdots + W_n}{n}\\]\nWe show a schedule with a Gantt chart: a bar showing which process has the CPU over time, with the time each segment ends written underneath.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "First-Come, First-Served"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#fcfs",
+    "href": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#fcfs",
+    "title": "First-Come, First-Served",
+    "section": "FCFS",
+    "text": "FCFS\nFirst-Come, First-Served (FCFS), also called first-in, first-out (FIFO), is the simplest CPU scheduling algorithm.\n\nProcesses are given the CPU in the order they arrive in the ready queue.\nFCFS is nonpreemptive: once a process is running, it continues until it blocks or terminates.\nIn terms of the selection function, FCFS chooses the process that has waited the longest (largest \\(w\\)).",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "First-Come, First-Served"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#example",
+    "href": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#example",
+    "title": "First-Come, First-Served",
+    "section": "Example",
+    "text": "Example\nThree processes all arrive at time 0, in the order P1, P2, P3:\n\n\n\nProcess\nArrival\nBurst\n\n\n\n\nP1\n0\n24\n\n\nP2\n0\n3\n\n\nP3\n0\n3\n\n\n\n|                        P1                       |   P2  |   P3  |\n0                                                 24      27      30\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n24\n24\n0\n\n\nP2\n27\n27\n24\n\n\nP3\n30\n30\n27\n\n\nAverage\n\n27\n17\n\n\n\nNow suppose the same processes arrive in the order P2, P3, P1:\n|   P2  |   P3  |                        P1                       |\n0       3       6                                                 30\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP2\n3\n3\n0\n\n\nP3\n6\n6\n3\n\n\nP1\n30\n30\n6\n\n\nAverage\n\n13\n3\n\n\n\nThe average waiting time drops from 17 to 3, just by changing the order of arrival.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "First-Come, First-Served"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#the-convoy-effect",
+    "href": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#the-convoy-effect",
+    "title": "First-Come, First-Served",
+    "section": "The convoy effect",
+    "text": "The convoy effect\nThe first schedule shows the main weakness of FCFS, the convoy effect: short processes that end up behind a long process have to wait for the entire long process to finish, which drives up their waiting time and the average.\nIn a real system, picture one CPU-bound process and many I/O-bound processes. The CPU-bound process holds the CPU for a long burst while all of the I/O-bound processes finish their I/O and line up behind it, leaving the I/O devices idle. Then they each run briefly and go back to I/O, leaving the CPU idle. Both the CPU and the devices end up underused.\n\n\n\n\n\n\n\nDid you know\n\n\n\nFCFS is rarely used on its own as a short-term scheduler, but it is often used within other schemes. For example, a priority scheduler may run processes of equal priority in FCFS order.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "First-Come, First-Served"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#summary",
+    "href": "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.html#summary",
+    "title": "First-Come, First-Served",
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\n\n\n\n\nFCFS\n\n\n\n\nPreemptive?\nNo\n\n\nSelection\nEarliest arrival\n\n\nAdvantages\nSimple; no starvation\n\n\nDisadvantages\nConvoy effect; average waiting time can be long; penalizes short and I/O-bound processes",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "First-Come, First-Served"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html",
+    "href": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html",
+    "title": "Round Robin",
+    "section": "",
+    "text": "Round Robin (RR) is designed for time-sharing systems. It is like FCFS, but preemptive, based on a clock:\n\nEach process gets a small unit of CPU time, called a time quantum (or time slice) \\(q\\), usually 10 to 100 milliseconds.\nWhen the quantum expires, a timer interrupt occurs, the running process is preempted, and it is added to the end of the ready queue.\nIf a process finishes or blocks before its quantum is up, it gives up the CPU voluntarily and the next process starts immediately.\n\nIf there are \\(n\\) processes in the ready queue and the time quantum is \\(q\\), each process gets \\(1/n\\) of the CPU time, in chunks of at most \\(q\\) time units at once. No process waits more than \\((n-1)q\\) time units before its next turn. This bound is what gives Round Robin its good response time.\n\n\n\n\n\n\nConvention for ties\n\n\n\nIf a new process arrives at the same moment another process’s quantum expires, we place the newly arrived process in the ready queue first, and then the preempted process behind it. Use this convention for all Round Robin problems in this course.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Round Robin"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#round-robin-rr",
+    "href": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#round-robin-rr",
+    "title": "Round Robin",
+    "section": "",
+    "text": "Round Robin (RR) is designed for time-sharing systems. It is like FCFS, but preemptive, based on a clock:\n\nEach process gets a small unit of CPU time, called a time quantum (or time slice) \\(q\\), usually 10 to 100 milliseconds.\nWhen the quantum expires, a timer interrupt occurs, the running process is preempted, and it is added to the end of the ready queue.\nIf a process finishes or blocks before its quantum is up, it gives up the CPU voluntarily and the next process starts immediately.\n\nIf there are \\(n\\) processes in the ready queue and the time quantum is \\(q\\), each process gets \\(1/n\\) of the CPU time, in chunks of at most \\(q\\) time units at once. No process waits more than \\((n-1)q\\) time units before its next turn. This bound is what gives Round Robin its good response time.\n\n\n\n\n\n\nConvention for ties\n\n\n\nIf a new process arrives at the same moment another process’s quantum expires, we place the newly arrived process in the ready queue first, and then the preempted process behind it. Use this convention for all Round Robin problems in this course.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Round Robin"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#example-q-2",
+    "href": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#example-q-2",
+    "title": "Round Robin",
+    "section": "Example (q = 2)",
+    "text": "Example (q = 2)\n\n\n\nProcess\nArrival\nBurst\n\n\n\n\nP1\n0\n7\n\n\nP2\n2\n4\n\n\nP3\n4\n1\n\n\nP4\n5\n4\n\n\n\nTracking the ready queue (front of the queue on the left):\n\n\n\nTime\nEvent\nReady queue after event\n\n\n\n\n0\nP1 arrives and starts\n—\n\n\n2\nP2 arrives; P1’s quantum expires (5 left)\nP2, P1\n\n\n2\nP2 starts\nP1\n\n\n4\nP3 arrives; P2’s quantum expires (2 left)\nP1, P3, P2\n\n\n4\nP1 starts\nP3, P2\n\n\n5\nP4 arrives\nP3, P2, P4\n\n\n6\nP1’s quantum expires (3 left)\nP3, P2, P4, P1\n\n\n6\nP3 runs and finishes at 7\nP2, P4, P1\n\n\n7\nP2 runs and finishes at 9\nP4, P1\n\n\n9\nP4 runs; quantum expires at 11 (2 left)\nP1, P4\n\n\n11\nP1 runs; quantum expires at 13 (1 left)\nP4, P1\n\n\n13\nP4 runs and finishes at 15\nP1\n\n\n15\nP1 runs and finishes at 16\n—\n\n\n\n|  P1 |  P2 |  P1 | P3 |  P2 |  P4 |  P1 |  P4 | P1 |\n0     2     4     6    7     9     11    13    15   16\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\nResponse\n\n\n\n\nP1\n16\n16\n9\n0\n\n\nP2\n9\n7\n3\n0\n\n\nP3\n7\n3\n2\n2\n\n\nP4\n15\n10\n6\n4\n\n\nAverage\n\n9.00\n5.00\n1.50\n\n\n\nCompared with SJF on the same processes, Round Robin has a higher average turnaround and waiting time, but a much better average response time (1.5 versus 4.0). That is the classic Round Robin trade-off.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Round Robin"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#choosing-the-time-quantum",
+    "href": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#choosing-the-time-quantum",
+    "title": "Round Robin",
+    "section": "Choosing the time quantum",
+    "text": "Choosing the time quantum\nThe size of the quantum has a big effect on performance:\n\nLarge \\(q\\): If the quantum is longer than almost every CPU burst, processes rarely get preempted, and Round Robin behaves almost exactly like FCFS.\nSmall \\(q\\): Response time improves, but the processor spends more and more time on context switches. Dispatch latency adds up and efficiency drops.\n\nA good rule of thumb is that the quantum should be slightly larger than the time needed for a typical interaction, so that most short interactive processes can finish their burst within a single quantum. It should also be large compared with the context-switch time.\nFor example, running the same four processes with q = 4:\n|    P1   |    P2   | P3 |   P1  |    P4   |\n0         4         8    9       12        16\nThe average waiting time drops to 4.50 (fewer switches), but the average response time rises to 3.25.\n\n\n\n\n\n\n\nDid you know\n\n\n\nRound Robin is particularly unkind to I/O-bound processes. They tend to use only a small part of their quantum before blocking for I/O, then go to the back of the queue, while CPU-bound processes use their full quantum every time. Variations such as virtual round robin give processes returning from I/O a separate, higher-priority queue to compensate.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Round Robin"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#summary",
+    "href": "lessons/04 Uniprocessor Scheduling/06 Round Robin.html#summary",
+    "title": "Round Robin",
+    "section": "Summary",
+    "text": "Summary\n\n\n\n\n\n\n\n\nRound Robin\n\n\n\n\nPreemptive?\nYes (at the end of each quantum)\n\n\nSelection\nFront of a FIFO ready queue\n\n\nAdvantages\nFair; no starvation; good response time; no burst estimates needed\n\n\nDisadvantages\nHigher average turnaround than SJF; context-switch overhead if \\(q\\) is small; becomes FCFS if \\(q\\) is large",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Round Robin"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html",
+    "href": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html",
+    "title": "Practice Problems",
+    "section": "",
+    "text": "Work each problem by hand first: draw the Gantt chart, then compute the completion, turnaround, and waiting time for every process, and the averages. Then expand the answer to check your work.\nUse the course conventions: ties are broken by arrival time; in Round Robin, a process that arrives at the same moment a quantum expires enters the ready queue before the preempted process; for priority scheduling, a smaller number is a higher priority, and equal priorities are broken by SJF (nonpreemptive) or SRTF (preemptive).",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Practice Problems"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-1",
+    "href": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-1",
+    "title": "Practice Problems",
+    "section": "Problem 1",
+    "text": "Problem 1\n\n\n\nProcess\nArrival\nBurst\n\n\n\n\nP1\n0\n6\n\n\nP2\n2\n2\n\n\nP3\n3\n7\n\n\nP4\n5\n3\n\n\n\nSchedule these processes using (a) FCFS, (b) SJF, (c) SRTF, and (d) Round Robin with q = 3.\n\n\n\n\n\n\nAnswer: (a) FCFS\n\n\n\n\n\n|      P1     |  P2 |       P3      |   P4  |\n0             6     8               15      18\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n6\n6\n0\n\n\nP2\n8\n6\n4\n\n\nP3\n15\n12\n5\n\n\nP4\n18\n13\n10\n\n\nAverage\n\n9.25\n4.75\n\n\n\n\n\n\n\n\n\n\n\n\nAnswer: (b) SJF\n\n\n\n\n\nAt time 6, P2 (2), P3 (7), and P4 (3) are waiting, so the order is P2, P4, P3.\n|      P1     |  P2 |   P4  |       P3      |\n0             6     8       11              18\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n6\n6\n0\n\n\nP2\n8\n6\n4\n\n\nP3\n18\n15\n8\n\n\nP4\n11\n6\n3\n\n\nAverage\n\n8.25\n3.75\n\n\n\n\n\n\n\n\n\n\n\n\nAnswer: (c) SRTF\n\n\n\n\n\nAt time 2, P2 (2) is shorter than P1’s remaining 4, so P1 is preempted. P3 (7) and P4 (3) never beat the running process when they arrive.\n|  P1 |  P2 |    P1   |   P4  |       P3      |\n0     2     4         8       11              18\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n8\n8\n2\n\n\nP2\n4\n2\n0\n\n\nP3\n18\n15\n8\n\n\nP4\n11\n6\n3\n\n\nAverage\n\n7.75\n3.25\n\n\n\n\n\n\n\n\n\n\n\n\nAnswer: (d) Round Robin, q = 3\n\n\n\n\n\n|   P1  |  P2 |   P3  |   P1  |   P4  |    P3   |\n0       3     5       8       11      14        18\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n11\n11\n5\n\n\nP2\n5\n3\n1\n\n\nP3\n18\n15\n8\n\n\nP4\n14\n9\n6\n\n\nAverage\n\n9.50\n5.00",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Practice Problems"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-2",
+    "href": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-2",
+    "title": "Practice Problems",
+    "section": "Problem 2",
+    "text": "Problem 2\n\n\n\nProcess\nArrival\nBurst\nPriority\n\n\n\n\nP1\n0\n4\n2\n\n\nP2\n1\n6\n4\n\n\nP3\n2\n3\n1\n\n\nP4\n4\n2\n3\n\n\nP5\n6\n5\n2\n\n\n\nSchedule these processes using (a) nonpreemptive priority, (b) preemptive priority, and (c) Round Robin with q = 2 (ignore priorities).\n\n\n\n\n\n\nAnswer: (a) Nonpreemptive priority\n\n\n\n\n\n|    P1   |   P3  |     P5    |  P4 |      P2     |\n0         4       7           12    14            20\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n4\n4\n0\n\n\nP2\n20\n19\n13\n\n\nP3\n7\n5\n2\n\n\nP4\n14\n10\n8\n\n\nP5\n12\n6\n1\n\n\nAverage\n\n8.80\n4.80\n\n\n\n\n\n\n\n\n\n\n\n\nAnswer: (b) Preemptive priority\n\n\n\n\n\nAt time 2, P3 (priority 1) preempts P1 (priority 2). At time 6, P5 arrives with the same priority as P1; P1 has 1 unit remaining versus P5’s 5, so P1 keeps running (SRTF tie-break).\n|  P1 |   P3  |  P1 |     P5    |  P4 |      P2     |\n0     2       5     7           12    14            20\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n7\n7\n3\n\n\nP2\n20\n19\n13\n\n\nP3\n5\n3\n0\n\n\nP4\n14\n10\n8\n\n\nP5\n12\n6\n1\n\n\nAverage\n\n9.00\n5.00\n\n\n\n\n\n\n\n\n\n\n\n\nAnswer: (c) Round Robin, q = 2\n\n\n\n\n\n|  P1 |  P2 |  P3 |  P1 |  P4 |  P2 |  P5 | P3 |  P2 |   P5  |\n0     2     4     6     8     10    12    14   15    17      20\n\n\n\nProcess\nCompletion\nTurnaround\nWaiting\n\n\n\n\nP1\n8\n8\n4\n\n\nP2\n17\n16\n10\n\n\nP3\n15\n13\n10\n\n\nP4\n10\n6\n4\n\n\nP5\n20\n14\n9\n\n\nAverage\n\n11.40\n7.40",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Practice Problems"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-3",
+    "href": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-3",
+    "title": "Practice Problems",
+    "section": "Problem 3",
+    "text": "Problem 3\nA process’s CPU bursts are predicted with exponential averaging, using \\(\\alpha = 0.5\\) and an initial prediction \\(\\tau_0 = 8\\). Its first three actual bursts are 4, 8, and 6. What are the predictions \\(\\tau_1\\), \\(\\tau_2\\), and \\(\\tau_3\\)?\n\n\n\n\n\n\nAnswer\n\n\n\n\n\n\n\\(\\tau_1 = 0.5(4) + 0.5(8) = 6\\)\n\\(\\tau_2 = 0.5(8) + 0.5(6) = 7\\)\n\\(\\tau_3 = 0.5(6) + 0.5(7) = 6.5\\)",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Practice Problems"
+    ]
+  },
+  {
+    "objectID": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-4",
+    "href": "lessons/04 Uniprocessor Scheduling/08 Practice Problems.html#problem-4",
+    "title": "Practice Problems",
+    "section": "Problem 4",
+    "text": "Problem 4\nA Round Robin system has 6 processes in the ready queue and a time quantum of 20 ms. What is the longest a process can wait before its next turn on the CPU?\n\n\n\n\n\n\nAnswer\n\n\n\n\n\n\\((n - 1)q = (6 - 1)(20) = 100\\) ms.",
+    "crumbs": [
+      "Lessons",
+      "04 Uniprocessor Scheduling",
+      "Practice Problems"
+    ]
+  },
+  {
     "objectID": "lessons/04 Uniprocessor Scheduling/index.html",
     "href": "lessons/04 Uniprocessor Scheduling/index.html",
     "title": "04 Uniprocessor Scheduling",
     "section": "",
-    "text": "Coming soon\n\n\n\nThe pages for this lesson are still being written.",
+    "text": "In a multiprogramming system, there are usually more processes ready to run than there are processors to run them. In this lesson, we will look at how the operating system decides which process runs next on a single processor. We will cover the different levels of scheduling, the criteria used to judge a scheduling policy, and the classic scheduling algorithms, and we will practice drawing Gantt charts and computing waiting and turnaround times.",
     "crumbs": [
       "Lessons",
       "04 Uniprocessor Scheduling"
@@ -1130,19 +2186,19 @@
     "objectID": "lessons/04 Uniprocessor Scheduling/index.html#overview",
     "href": "lessons/04 Uniprocessor Scheduling/index.html#overview",
     "title": "04 Uniprocessor Scheduling",
-    "section": "Overview",
-    "text": "Overview\nIn this lesson, we will cover how an operating system decides which process runs next on a single processor, the criteria used to judge a scheduling policy, and the classic scheduling algorithms.",
+    "section": "",
+    "text": "In a multiprogramming system, there are usually more processes ready to run than there are processors to run them. In this lesson, we will look at how the operating system decides which process runs next on a single processor. We will cover the different levels of scheduling, the criteria used to judge a scheduling policy, and the classic scheduling algorithms, and we will practice drawing Gantt charts and computing waiting and turnaround times.",
     "crumbs": [
       "Lessons",
       "04 Uniprocessor Scheduling"
     ]
   },
   {
-    "objectID": "lessons/04 Uniprocessor Scheduling/index.html#planned-contents",
-    "href": "lessons/04 Uniprocessor Scheduling/index.html#planned-contents",
+    "objectID": "lessons/04 Uniprocessor Scheduling/index.html#contents",
+    "href": "lessons/04 Uniprocessor Scheduling/index.html#contents",
     "title": "04 Uniprocessor Scheduling",
-    "section": "Planned Contents",
-    "text": "Planned Contents\n\nTypes of Scheduling (long-, medium-, and short-term)\nScheduling Criteria\nProcess Behavior and CPU Bursts\nPreemptive vs. Nonpreemptive Scheduling\nFCFS, SJF/SRTF, and Round Robin\nPriority and Multilevel Feedback Queues\nGantt Charts and Performance Calculations",
+    "section": "Contents",
+    "text": "Contents\n\nTypes of Scheduling\nScheduling Criteria\nProcess Behavior and the CPU Scheduler\nFirst-Come, First-Served\nShortest Job First and SRTF\nRound Robin\nPriority Scheduling and Multilevel Queues\nPractice Problems\nReview Questions",
     "crumbs": [
       "Lessons",
       "04 Uniprocessor Scheduling"

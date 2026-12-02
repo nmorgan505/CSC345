@@ -1,0 +1,50 @@
+---
+title: "Scheduling Criteria"
+---
+
+How do we decide whether one scheduling policy is better than another? It depends on what we care about. Scheduling criteria are usually grouped two ways: **user-oriented** versus **system-oriented**, and **performance-related** versus **other**.
+
+## User-oriented criteria
+
+User-oriented criteria describe the behavior of the system as perceived by an individual user or process.
+
+**Performance-related:**
+
+- **Turnaround time.** The interval of time between the submission (creation) of a process and its completion. It includes the actual execution time plus time spent waiting for resources, including the processor. This is an appropriate measure for **batch jobs**.
+- **Response time.** For an interactive process, the time from the submission of a request until the response *begins* to be received. A process can often start producing output while it continues to work on the request, so from the user's point of view this is a better measure than turnaround time. It matters most for interactive and time-sensitive systems, such as a website responding to a click.
+- **Deadlines.** When process completion deadlines can be specified, the scheduler should subordinate other goals to maximizing the percentage of deadlines met.
+
+**Other:**
+
+- **Predictability.** A given job should run in about the same amount of time, and at about the same cost, regardless of the load on the system. Wide variation in response time is itself frustrating to users.
+
+## System-oriented criteria
+
+System-oriented criteria focus on effective and efficient use of the processor.
+
+**Performance-related:**
+
+- **Throughput.** The number of processes completed per unit of time. This is a measure of how much work is being done. It depends on the average length of the processes, but is also influenced by the scheduling policy.
+- **Processor utilization.** The percentage of time the processor is busy. This is significant for expensive shared systems. For single-user systems, and some others such as real-time systems, it is less important than other criteria.
+
+**Other:**
+
+- **Fairness.** In the absence of guidance from the user or the system, processes should be treated the same, and no process should suffer **starvation** (being denied the resources it needs indefinitely).
+- **Enforcing priorities.** When processes are assigned priorities, the scheduling policy should favor higher-priority processes.
+- **Balancing resources.** The policy should keep the resources of the system busy. Processes that will underuse heavily stressed resources should be favored. This criterion mostly applies to long-term and medium-term scheduling.
+
+::: {.callout-note title="Did you know" .column-margin}
+These criteria conflict. For example, giving interactive users excellent response time usually means switching between processes often, and every switch is overhead that lowers throughput. No single algorithm is best on every criterion.
+:::
+
+## The metrics we will compute
+
+For the short-term scheduler, the criteria we can measure most easily are quantitative ones. In the rest of this lesson we will compute:
+
+| Metric | Meaning | Goal |
+|:--|:--|:--|
+| CPU utilization | Percentage of time the CPU is busy | Maximize |
+| Throughput | Processes completed per unit time | Maximize |
+| Turnaround time | Time from arrival to completion | Minimize |
+| Waiting time | Total time spent waiting in the ready queue | Minimize |
+| Response time | Time from arrival until the process first runs | Minimize |

@@ -59,8 +59,48 @@ website:
 
           - section: "03 Threads"
             href: "lessons/03 Threads/index.qmd"
+            contents:
+              - text: Multiprogramming and CPU Utilization
+                href: "lessons/03 Threads/01 Multiprogramming and CPU Utilization.qmd"
+              - text: Processes and Threads
+                href: "lessons/03 Threads/02 Processes and Threads.qmd"
+              - text: Multicore Programming
+                href: "lessons/03 Threads/03 Multicore Programming.qmd"
+              - text: Thread States and Synchronization
+                href: "lessons/03 Threads/04 Thread States and Synchronization.qmd"
+              - text: User-Level and Kernel-Level Threads
+                href: "lessons/03 Threads/05 User-Level and Kernel-Level Threads.qmd"
+              - text: Thread Libraries and Pthreads
+                href: "lessons/03 Threads/06 Thread Libraries and Pthreads.qmd"
+              - text: Fork-Join Parallelism
+                href: "lessons/03 Threads/07 Fork-Join Parallelism.qmd"
+              - text: Threading Issues
+                href: "lessons/03 Threads/08 Threading Issues.qmd"
+              - text: Review Questions
+                href: "lessons/03 Threads/09 Review Questions.qmd"
+
           - section: "04 Uniprocessor Scheduling"
             href: "lessons/04 Uniprocessor Scheduling/index.qmd"
+            contents:
+              - text: Types of Scheduling
+                href: "lessons/04 Uniprocessor Scheduling/01 Types of Scheduling.qmd"
+              - text: Scheduling Criteria
+                href: "lessons/04 Uniprocessor Scheduling/02 Scheduling Criteria.qmd"
+              - text: Process Behavior and the CPU Scheduler
+                href: "lessons/04 Uniprocessor Scheduling/03 Process Behavior and the CPU Scheduler.qmd"
+              - text: First-Come, First-Served
+                href: "lessons/04 Uniprocessor Scheduling/04 First-Come First-Served.qmd"
+              - text: Shortest Job First and SRTF
+                href: "lessons/04 Uniprocessor Scheduling/05 Shortest Job First and SRTF.qmd"
+              - text: Round Robin
+                href: "lessons/04 Uniprocessor Scheduling/06 Round Robin.qmd"
+              - text: Priority Scheduling and Multilevel Queues
+                href: "lessons/04 Uniprocessor Scheduling/07 Priority Scheduling and Multilevel Queues.qmd"
+              - text: Practice Problems
+                href: "lessons/04 Uniprocessor Scheduling/08 Practice Problems.qmd"
+              - text: Review Questions
+                href: "lessons/04 Uniprocessor Scheduling/09 Review Questions.qmd"
+
           - section: "05 Multiprocessor Scheduling"
             href: "lessons/05 Multiprocessor Scheduling/index.qmd"
           - section: "06 Concurrency"

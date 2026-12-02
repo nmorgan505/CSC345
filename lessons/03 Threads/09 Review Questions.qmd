@@ -1,0 +1,28 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 03. They are similar in style to quiz and exam questions.
+
+1. What is the difference between the PCB and the process image?
+2. Using the model $\text{CPU utilization} = 1 - p^n$, explain what $p$ and $n$ represent.
+3. A computer has 16 GB of memory. The OS uses 4 GB and each process needs 3 GB. If processes wait for I/O 75% of the time, what is the CPU utilization? What happens if memory is doubled to 32 GB?
+4. What two characteristics of a process are separated when an OS supports threads? Which one belongs to the process and which to the thread?
+5. What does every thread in a process share, and what does each thread have of its own?
+6. Give three performance benefits of threads compared to processes.
+7. Describe the single-threaded approach and give an example of an OS that used it.
+8. List four challenges of multicore programming.
+9. Explain the difference between concurrency and parallelism. Can a single-core system be parallel?
+10. What is the difference between data parallelism and task parallelism?
+11. Which states does a thread have, and why does a thread usually not have a Suspend state?
+12. Name and describe the four basic thread operations (spawn, block, unblock, finish).
+13. What happens to a process's threads when the process is suspended? When it is terminated?
+14. Why must threads in the same process be synchronized?
+15. Compare user-level threads and kernel-level threads. Give two advantages and one disadvantage of each.
+16. Why does a blocking system call in a pure ULT system block the whole process?
+17. What is jacketing?
+18. Describe the combined approach to thread implementation.
+19. What do `pthread_create`, `pthread_join`, and `pthread_exit` do?
+20. In the "several threads with arguments" example, why is each thread passed `&ids[i]` instead of `&i`?
+21. Describe the fork-join model and write the general fork-join algorithm in pseudocode.
+22. If one thread of a multithreaded Linux process calls `fork()`, how many threads does the child have? What does `exec()` do to a multithreaded process?

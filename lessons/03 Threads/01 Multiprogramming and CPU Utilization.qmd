@@ -1,0 +1,68 @@
+---
+title: "Multiprogramming and CPU Utilization"
+---
+
+## A quick review
+
+Before introducing threads, let's revisit two ideas from Lesson 02.
+
+- The **process control block (PCB)** is the data structure the OS maintains for every process. It holds the process state, program counter, register contents, memory management information, accounting information, I/O status, and CPU scheduling information.
+- The **process image** is the entire collection of what makes up the running process: its code, its data, its stack, and its PCB.
+
+We also saw that **multiprogramming** improves CPU utilization: while one process waits for I/O, another can use the processor. But how much does it help? That depends on how many processes are in memory.
+
+## A simple (and unrealistic) estimate
+
+Suppose the average process computes only 30% of the time it sits in memory, and waits for I/O the other 70%. A naive argument says that with three or four processes in memory, the CPU should be busy all of the time.
+
+That argument is unrealistic, because it assumes the processes will never all be waiting for I/O at the same time. In practice, they sometimes will be.
+
+## A probabilistic model
+
+A better way to look at multiprogramming is from a probabilistic point of view.
+
+- Suppose a process spends a fraction $p$ of its time waiting for I/O.
+- With $n$ independent processes in memory, the probability that **all** $n$ are waiting for I/O at the same moment (so the CPU is idle) is $p^n$.
+- The CPU is busy whenever at least one process is not waiting, so:
+
+$$\text{CPU utilization} = 1 - p^n$$
+
+Here $n$ is called the **degree of multiprogramming**.
+
+::: {.callout-note title="Did you know" .column-margin}
+This model assumes the processes are independent, which is not perfectly true on a real system. It is still a useful rule of thumb for seeing how utilization grows as more processes fit in memory.
+:::
+
+## Worked example
+
+A computer has 8 GB of memory. The operating system and its tables take up 2 GB, and each user process also takes 2 GB. Each process spends 80% of its time waiting for I/O ($p = 0.8$).
+
+**What is the CPU utilization?**
+
+There is room for $(8 - 2) / 2 = 3$ processes, so $n = 3$:
+
+$$1 - 0.8^3 = 1 - 0.512 = 0.488$$
+
+The CPU is busy about **48.8%** of the time.
+
+**What if another 8 GB of memory is added?**
+
+Now there is 16 GB, with room for $(16 - 2) / 2 = 7$ processes:
+
+$$1 - 0.8^7 \approx 1 - 0.210 = 0.790$$
+
+Utilization rises to about **79%**.
+
+**What if another 8 GB is added?**
+
+With 24 GB there is room for $(24 - 2) / 2 = 11$ processes:
+
+$$1 - 0.8^{11} \approx 1 - 0.086 = 0.914$$
+
+Utilization rises to about **91.4%**.
+
+Notice the **diminishing returns**: the first 8 GB added raised utilization by about 30 percentage points, but the second 8 GB added only about 12. Each additional process helps less than the one before it.
+
+## Why this leads to threads
+
+Each of those processes needed its own 2 GB, including its own copy of the program's code and its own resources. If several of them are really working on the same job, that is a lot of duplication. **Threads** let several streams of execution share one process's memory and resources, which is the subject of the rest of this lesson.

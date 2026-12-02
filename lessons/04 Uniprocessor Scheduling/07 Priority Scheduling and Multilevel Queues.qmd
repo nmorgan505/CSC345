@@ -1,0 +1,127 @@
+---
+title: "Priority Scheduling and Multilevel Queues"
+---
+
+## Priority scheduling
+
+In **priority scheduling**, a priority number (an integer) is associated with each process, and the CPU is allocated to the process with the **highest priority**.
+
+::: {.callout-important title="Course conventions"}
+- A **smaller number means a higher priority**. Priority 1 runs before priority 2.
+- **Ties** between processes of equal priority are broken by **SJF** for nonpreemptive priority scheduling, and by **SRTF** for preemptive priority scheduling. If they are still tied, the process that arrived first goes first.
+:::
+
+Priority scheduling can be either:
+
+- **Nonpreemptive:** a newly arrived high-priority process waits until the running process finishes its burst, then goes to the front of the ready queue.
+- **Preemptive:** if a newly arrived process has a higher priority than the running process, the running process is preempted immediately.
+
+SJF is really a special case of priority scheduling, where the priority is the (predicted) length of the next CPU burst.
+
+## Example: nonpreemptive
+
+All five processes arrive at time 0:
+
+| Process | Burst | Priority |
+|:--:|:--:|:--:|
+| P1 | 10 | 3 |
+| P2 | 1 | 1 |
+| P3 | 2 | 4 |
+| P4 | 1 | 5 |
+| P5 | 5 | 2 |
+
+They simply run in priority order: P2, P5, P1, P3, P4.
+
+```
+| P2 |     P5    |          P1         |  P3 | P4 |
+0    1           6                     16    18   19
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 16 | 16 | 6 |
+| P2 | 1 | 1 | 0 |
+| P3 | 18 | 18 | 16 |
+| P4 | 19 | 19 | 18 |
+| P5 | 6 | 6 | 1 |
+| **Average** | | **12.00** | **8.20** |
+
+## Example: preemptive
+
+| Process | Arrival | Burst | Priority |
+|:--:|:--:|:--:|:--:|
+| P1 | 0 | 8 | 3 |
+| P2 | 1 | 4 | 1 |
+| P3 | 3 | 2 | 2 |
+| P4 | 4 | 5 | 1 |
+
+- **t = 0:** P1 starts.
+- **t = 1:** P2 arrives with priority 1, higher than P1's 3. P1 is preempted.
+- **t = 3:** P3 arrives with priority 2. That is lower than P2's priority, so P2 keeps running.
+- **t = 4:** P4 arrives with priority 1, the *same* as P2. Using SRTF to break the tie: P2 has 1 unit left and P4 needs 5, so P2 keeps running.
+- **t = 5:** P2 finishes. P4 (priority 1) runs, then P3 (priority 2), then P1 (priority 3).
+
+```
+| P1 |    P2   |     P4    |  P3 |       P1      |
+0    1         5           10    12              19
+```
+
+| Process | Completion | Turnaround | Waiting | Response |
+|:--:|:--:|:--:|:--:|:--:|
+| P1 | 19 | 19 | 11 | 0 |
+| P2 | 5 | 4 | 0 | 0 |
+| P3 | 12 | 9 | 7 | 7 |
+| P4 | 10 | 6 | 1 | 1 |
+| **Average** | | **9.50** | **4.75** | **2.00** |
+
+## Starvation and aging
+
+The major problem with priority scheduling is **starvation** (also called *indefinite blocking*): a low-priority process may never run if higher-priority processes keep arriving.
+
+The solution is **aging**: gradually **increase the priority** of a process the longer it waits. Eventually even the lowest-priority process becomes the highest-priority process in the system and gets to run.
+
+::: {.callout-note title="Did you know" .column-margin}
+A widely repeated story says that when the IBM 7094 at MIT was shut down in 1973, administrators found a low-priority job that had been submitted in 1967 and had never run. Whether or not every detail is true, it is the classic illustration of starvation.
+:::
+
+## Multilevel queues
+
+With priority scheduling, it is often easier to keep a **separate ready queue for each priority** than to search one big queue. This is called a **multilevel queue**:
+
+- Each process is permanently assigned to a queue, usually based on its type.
+- The scheduler always serves the highest-priority non-empty queue first.
+- Each queue can use its own scheduling algorithm. For example, the queue of interactive processes might use Round Robin, while the batch queue uses FCFS.
+
+A typical prioritization based on process type, from highest to lowest:
+
+1. **Real-time processes**
+2. **System processes**
+3. **Interactive processes**
+4. **Batch processes**
+
+```{mermaid}
+flowchart TB
+    Q1["Real-time processes (highest priority)"] --> CPU
+    Q2["System processes"] --> CPU
+    Q3["Interactive processes"] --> CPU
+    Q4["Batch processes (lowest priority)"] --> CPU
+    CPU(("CPU"))
+```
+
+## Multilevel feedback queues
+
+In a plain multilevel queue, a process stays in the queue it was assigned to. A **multilevel feedback queue** allows processes to **move between queues** based on how they behave:
+
+- A process that uses too much CPU time is moved to a **lower-priority** queue. This leaves I/O-bound and interactive processes, which use short bursts, in the higher-priority queues.
+- A process that has waited too long in a low-priority queue can be moved to a **higher-priority** queue. This is a form of aging and prevents starvation.
+
+A multilevel feedback queue is defined by the number of queues, the scheduling algorithm for each queue, and the rules for when to promote or demote a process. It is the most general CPU scheduling scheme, and also the most complex to tune. Many real operating systems use a variation of it.
+
+## Summary
+
+| | Priority | Multilevel feedback queue |
+|:--|:--|:--|
+| Preemptive? | Either | Usually yes |
+| Selection | Highest priority (smallest number) | Highest non-empty queue |
+| Advantages | Lets important work go first | Adapts to process behavior; favors short and I/O-bound processes |
+| Disadvantages | Starvation of low-priority processes (fixed with aging) | Complex to configure |

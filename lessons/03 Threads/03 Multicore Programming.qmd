@@ -1,0 +1,48 @@
+---
+title: "Multicore Programming"
+---
+
+## Multiple cores
+
+Modern processors place several computing **cores** on a single chip. **Multicore processing** is the ability for these cores to execute different processes, or different threads of the same process, at the same time.
+
+Threads and multicore processors are a natural fit: a program split into several threads can have those threads running on several cores at once. This is a real opportunity to increase efficiency, but it comes with challenges for the programmer.
+
+## Challenges of multicore programming
+
+- **Dividing activities.** The programmer has to find areas of the program that can be split into separate, concurrent tasks.
+- **Balance.** The tasks should do roughly equal amounts of work. If one core does most of the work while the others sit idle, there is little benefit.
+- **Data splitting.** The data accessed by the tasks must also be divided so it can be processed on separate cores.
+- **Data dependency.** If one task depends on the results of another, the tasks must be synchronized so that they happen in the right order.
+- **Testing and debugging.** A program running on several cores can follow many different execution paths depending on timing. Bugs may appear only occasionally, which makes them much harder to find than in a single-threaded program.
+
+## Concurrency vs. parallelism
+
+Two terms are often confused:
+
+- **Concurrency** means that more than one task is *making progress* over the same period of time. On a single core, this is done by the scheduler rapidly switching between tasks, so they take turns.
+- **Parallelism** means that a system can *perform* more than one task *at exactly the same time*. This requires multiple cores (or processors).
+
+A single-core system can be concurrent, but it cannot be truly parallel.
+
+```
+Concurrency on a single core:
+  core 0:  | T1 | T2 | T3 | T4 | T1 | T2 | T3 | T4 | ...
+
+Parallelism on two cores:
+  core 0:  | T1 | T3 | T1 | T3 | ...
+  core 1:  | T2 | T4 | T2 | T4 | ...
+```
+
+::: {.callout-note title="Did you know" .column-margin}
+Adding cores does not speed up every program equally. If part of a program must run serially (on one core), that part limits the total speedup no matter how many cores are added. This observation is known as **Amdahl's Law**.
+:::
+
+## Types of parallelism
+
+There are two broad ways to divide work across cores:
+
+- **Data parallelism** distributes subsets of the *same data* across cores and performs the same operation on each. For example, summing the first half of an array on one core and the second half on another.
+- **Task parallelism** distributes *different tasks* (threads) across cores. Each thread performs a different operation, possibly on the same data.
+
+Most real applications use a mix of the two.

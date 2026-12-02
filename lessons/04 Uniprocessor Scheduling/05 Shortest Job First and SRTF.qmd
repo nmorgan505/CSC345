@@ -1,0 +1,123 @@
+---
+title: "Shortest Job First and SRTF"
+---
+
+## Shortest Job First (SJF)
+
+**Shortest Job First (SJF)**, also called *Shortest Process Next*, associates each process with the length of its **next CPU burst**, and gives the CPU to the process with the shortest one.
+
+- SJF as described here is **nonpreemptive**: once a process starts, it runs until its burst is done.
+- If two processes have the same burst length, the tie is broken by arrival order (FCFS).
+- In terms of the selection function, SJF chooses the process with the smallest expected service time $s$.
+
+SJF is **optimal** among nonpreemptive algorithms: for a given set of processes, it gives the **minimum average waiting time**. Moving a short process ahead of a long one decreases the short process's wait by more than it increases the long one's.
+
+## Example
+
+| Process | Arrival | Burst |
+|:--:|:--:|:--:|
+| P1 | 0 | 7 |
+| P2 | 2 | 4 |
+| P3 | 4 | 1 |
+| P4 | 5 | 4 |
+
+At time 0, only P1 has arrived, so it runs to completion. At time 7, P2, P3, and P4 are all waiting. P3 has the shortest burst (1), so it runs next. P2 and P4 are tied at 4, so P2 runs first because it arrived earlier.
+
+```
+|       P1      | P3 |    P2   |    P4   |
+0               7    8         12        16
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 7 | 7 | 0 |
+| P2 | 12 | 10 | 6 |
+| P3 | 8 | 4 | 3 |
+| P4 | 16 | 11 | 7 |
+| **Average** | | **8.00** | **4.00** |
+
+For comparison, FCFS on the same processes (P1, P2, P3, P4 in arrival order) gives an average waiting time of 4.75.
+
+## The catch: how long is the next burst?
+
+The difficulty with SJF is that the scheduler has to know the length of each process's next CPU burst, and that is not generally known in advance. Options are:
+
+- **Ask the user** to supply an estimate (common for batch jobs).
+- **Estimate** it from the process's past behavior.
+
+This is why SJF is hard to implement for short-term scheduling.
+
+### Estimating with exponential averaging
+
+A common way to predict the next burst is an **exponential average** of the measured lengths of previous bursts:
+
+$$\tau_{n+1} = \alpha \, t_n + (1 - \alpha)\, \tau_n$$
+
+where:
+
+- $t_n$ is the actual length of the $n$th CPU burst,
+- $\tau_n$ is the prediction that was made for the $n$th burst,
+- $\tau_{n+1}$ is the prediction for the next burst, and
+- $0 \le \alpha \le 1$ controls how much weight recent history gets.
+
+With $\alpha = 0$, recent bursts are ignored and the prediction never changes. With $\alpha = 1$, only the most recent burst counts. A common choice is $\alpha = 1/2$, which weights recent and past history equally.
+
+**Example.** With $\alpha = 0.5$ and an initial guess $\tau_0 = 10$, suppose the actual bursts are 6, 4, 6, 4:
+
+| $n$ | Actual burst $t_n$ | Prediction $\tau_n$ |
+|:--:|:--:|:--:|
+| 0 | 6 | 10 |
+| 1 | 4 | 0.5(6) + 0.5(10) = 8 |
+| 2 | 6 | 0.5(4) + 0.5(8) = 6 |
+| 3 | 4 | 0.5(6) + 0.5(6) = 6 |
+| 4 | | 0.5(4) + 0.5(6) = 5 |
+
+## Shortest Remaining Time First (SRTF)
+
+**Shortest Remaining Time First (SRTF)** is the **preemptive** version of SJF. It works like SJF, except that whenever a new process arrives, the scheduler compares the new process's burst with the **remaining** time of the running process. If the new process is shorter, the running process is **preempted**.
+
+## Example
+
+Using the same four processes:
+
+| Process | Arrival | Burst |
+|:--:|:--:|:--:|
+| P1 | 0 | 7 |
+| P2 | 2 | 4 |
+| P3 | 4 | 1 |
+| P4 | 5 | 4 |
+
+- **t = 0:** P1 starts.
+- **t = 2:** P2 arrives with burst 4; P1 has 5 remaining. P2 is shorter, so P1 is preempted.
+- **t = 4:** P3 arrives with burst 1; P2 has 2 remaining. P3 is shorter, so P2 is preempted.
+- **t = 5:** P3 finishes. P4 arrives with burst 4. Remaining times: P1 = 5, P2 = 2, P4 = 4. P2 runs.
+- **t = 7:** P2 finishes. P4 (4) runs before P1 (5).
+- **t = 11:** P4 finishes, and P1 runs to completion.
+
+```
+|  P1 |  P2 | P3 |  P2 |    P4   |     P1    |
+0     2     4    5     7         11          16
+```
+
+| Process | Completion | Turnaround | Waiting | Response |
+|:--:|:--:|:--:|:--:|:--:|
+| P1 | 16 | 16 | 9 | 0 |
+| P2 | 7 | 5 | 1 | 0 |
+| P3 | 5 | 1 | 0 | 0 |
+| P4 | 11 | 6 | 2 | 2 |
+| **Average** | | **7.00** | **3.00** | **0.50** |
+
+SRTF lowers the average waiting time further, to 3.00, and dramatically improves response time.
+
+::: {.callout-tip title="Computing waiting time with preemption"}
+When a process runs in several pieces, waiting time is still **Turnaround − Burst**. For P1: it finished at 16, arrived at 0, and needed 7 units of CPU, so it waited 16 − 0 − 7 = 9. You don't need to add up each gap by hand.
+:::
+
+## Summary
+
+| | SJF | SRTF |
+|:--|:--|:--|
+| Preemptive? | No | Yes |
+| Selection | Shortest next burst | Shortest remaining time |
+| Advantages | Optimal average waiting time (nonpreemptive); good for short processes | Even lower average waiting time; good response time for short processes |
+| Disadvantages | Burst lengths must be estimated; long processes can **starve** | Same as SJF, plus overhead of preemption and of tracking remaining times |

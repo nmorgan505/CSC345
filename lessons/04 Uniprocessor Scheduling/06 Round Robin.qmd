@@ -1,0 +1,90 @@
+---
+title: "Round Robin"
+---
+
+## Round Robin (RR)
+
+**Round Robin (RR)** is designed for time-sharing systems. It is like FCFS, but **preemptive**, based on a clock:
+
+- Each process gets a small unit of CPU time, called a **time quantum** (or time slice) $q$, usually 10 to 100 milliseconds.
+- When the quantum expires, a timer interrupt occurs, the running process is preempted, and it is added to the **end of the ready queue**.
+- If a process finishes or blocks before its quantum is up, it gives up the CPU voluntarily and the next process starts immediately.
+
+If there are $n$ processes in the ready queue and the time quantum is $q$, each process gets $1/n$ of the CPU time, in chunks of at most $q$ time units at once. **No process waits more than $(n-1)q$ time units** before its next turn. This bound is what gives Round Robin its good response time.
+
+::: {.callout-important title="Convention for ties"}
+If a new process arrives at the same moment another process's quantum expires, we place the **newly arrived process in the ready queue first**, and then the preempted process behind it. Use this convention for all Round Robin problems in this course.
+:::
+
+## Example (q = 2)
+
+| Process | Arrival | Burst |
+|:--:|:--:|:--:|
+| P1 | 0 | 7 |
+| P2 | 2 | 4 |
+| P3 | 4 | 1 |
+| P4 | 5 | 4 |
+
+Tracking the ready queue (front of the queue on the left):
+
+| Time | Event | Ready queue after event |
+|:--:|:--|:--|
+| 0 | P1 arrives and starts | — |
+| 2 | P2 arrives; P1's quantum expires (5 left) | P2, P1 |
+| 2 | P2 starts | P1 |
+| 4 | P3 arrives; P2's quantum expires (2 left) | P1, P3, P2 |
+| 4 | P1 starts | P3, P2 |
+| 5 | P4 arrives | P3, P2, P4 |
+| 6 | P1's quantum expires (3 left) | P3, P2, P4, P1 |
+| 6 | P3 runs and finishes at 7 | P2, P4, P1 |
+| 7 | P2 runs and finishes at 9 | P4, P1 |
+| 9 | P4 runs; quantum expires at 11 (2 left) | P1, P4 |
+| 11 | P1 runs; quantum expires at 13 (1 left) | P4, P1 |
+| 13 | P4 runs and finishes at 15 | P1 |
+| 15 | P1 runs and finishes at 16 | — |
+
+```
+|  P1 |  P2 |  P1 | P3 |  P2 |  P4 |  P1 |  P4 | P1 |
+0     2     4     6    7     9     11    13    15   16
+```
+
+| Process | Completion | Turnaround | Waiting | Response |
+|:--:|:--:|:--:|:--:|:--:|
+| P1 | 16 | 16 | 9 | 0 |
+| P2 | 9 | 7 | 3 | 0 |
+| P3 | 7 | 3 | 2 | 2 |
+| P4 | 15 | 10 | 6 | 4 |
+| **Average** | | **9.00** | **5.00** | **1.50** |
+
+Compared with SJF on the same processes, Round Robin has a **higher** average turnaround and waiting time, but a much **better** average response time (1.5 versus 4.0). That is the classic Round Robin trade-off.
+
+## Choosing the time quantum
+
+The size of the quantum has a big effect on performance:
+
+- **Large $q$:** If the quantum is longer than almost every CPU burst, processes rarely get preempted, and Round Robin behaves almost exactly like **FCFS**.
+- **Small $q$:** Response time improves, but the processor spends more and more time on context switches. Dispatch latency adds up and **efficiency drops**.
+
+A good rule of thumb is that the quantum should be slightly larger than the time needed for a typical interaction, so that most short interactive processes can finish their burst within a single quantum. It should also be large compared with the context-switch time.
+
+For example, running the same four processes with **q = 4**:
+
+```
+|    P1   |    P2   | P3 |   P1  |    P4   |
+0         4         8    9       12        16
+```
+
+The average waiting time drops to 4.50 (fewer switches), but the average response time rises to 3.25.
+
+::: {.callout-note title="Did you know" .column-margin}
+Round Robin is particularly unkind to I/O-bound processes. They tend to use only a small part of their quantum before blocking for I/O, then go to the back of the queue, while CPU-bound processes use their full quantum every time. Variations such as *virtual round robin* give processes returning from I/O a separate, higher-priority queue to compensate.
+:::
+
+## Summary
+
+| | Round Robin |
+|:--|:--|
+| Preemptive? | Yes (at the end of each quantum) |
+| Selection | Front of a FIFO ready queue |
+| Advantages | Fair; no starvation; good response time; no burst estimates needed |
+| Disadvantages | Higher average turnaround than SJF; context-switch overhead if $q$ is small; becomes FCFS if $q$ is large |

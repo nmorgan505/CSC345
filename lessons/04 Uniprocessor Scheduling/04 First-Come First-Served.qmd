@@ -1,0 +1,85 @@
+---
+title: "First-Come, First-Served"
+---
+
+## Measuring a schedule
+
+Before looking at the first algorithm, here is how we will measure every schedule in this lesson. For each process:
+
+| Quantity | Formula |
+|:--|:--|
+| **Completion time** | The time at which the process finishes. |
+| **Turnaround time** | Completion time − Arrival time |
+| **Waiting time** | Turnaround time − Burst time |
+| **Response time** | Time the process first runs − Arrival time |
+
+The **average** of each is just the sum over all processes divided by the number of processes. For example, average waiting time is
+
+$$W_{avg} = \frac{W_1 + W_2 + \cdots + W_n}{n}$$
+
+We show a schedule with a **Gantt chart**: a bar showing which process has the CPU over time, with the time each segment ends written underneath.
+
+## FCFS
+
+**First-Come, First-Served (FCFS)**, also called *first-in, first-out (FIFO)*, is the simplest CPU scheduling algorithm.
+
+- Processes are given the CPU in the order they arrive in the ready queue.
+- FCFS is **nonpreemptive**: once a process is running, it continues until it blocks or terminates.
+- In terms of the selection function, FCFS chooses the process that has waited the longest (largest $w$).
+
+## Example
+
+Three processes all arrive at time 0, in the order P1, P2, P3:
+
+| Process | Arrival | Burst |
+|:--:|:--:|:--:|
+| P1 | 0 | 24 |
+| P2 | 0 | 3 |
+| P3 | 0 | 3 |
+
+```
+|                        P1                       |   P2  |   P3  |
+0                                                 24      27      30
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 24 | 24 | 0 |
+| P2 | 27 | 27 | 24 |
+| P3 | 30 | 30 | 27 |
+| **Average** | | **27** | **17** |
+
+Now suppose the *same* processes arrive in the order P2, P3, P1:
+
+```
+|   P2  |   P3  |                        P1                       |
+0       3       6                                                 30
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P2 | 3 | 3 | 0 |
+| P3 | 6 | 6 | 3 |
+| P1 | 30 | 30 | 6 |
+| **Average** | | **13** | **3** |
+
+The average waiting time drops from 17 to 3, just by changing the order of arrival.
+
+## The convoy effect
+
+The first schedule shows the main weakness of FCFS, the **convoy effect**: short processes that end up behind a long process have to wait for the entire long process to finish, which drives up their waiting time and the average.
+
+In a real system, picture one CPU-bound process and many I/O-bound processes. The CPU-bound process holds the CPU for a long burst while all of the I/O-bound processes finish their I/O and line up behind it, leaving the I/O devices idle. Then they each run briefly and go back to I/O, leaving the CPU idle. Both the CPU and the devices end up underused.
+
+::: {.callout-note title="Did you know" .column-margin}
+FCFS is rarely used on its own as a short-term scheduler, but it is often used *within* other schemes. For example, a priority scheduler may run processes of equal priority in FCFS order.
+:::
+
+## Summary
+
+| | FCFS |
+|:--|:--|
+| Preemptive? | No |
+| Selection | Earliest arrival |
+| Advantages | Simple; no starvation |
+| Disadvantages | Convoy effect; average waiting time can be long; penalizes short and I/O-bound processes |

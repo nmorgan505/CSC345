@@ -1,0 +1,175 @@
+---
+title: "Thread Libraries and Pthreads"
+---
+
+## Thread libraries
+
+A **thread library** provides the programmer with an API for creating and managing threads. There are two main ways to implement one:
+
+- **Entirely in user space,** with no kernel support. Calling a library function is just a local function call, not a system call. This is the user-level thread approach.
+- **As a kernel-level library** supported directly by the OS. Calling a library function typically results in a system call to the kernel.
+
+## Pthreads
+
+**Pthreads** refers to the POSIX standard (IEEE 1003.1c) that defines an API for thread creation and synchronization. It is common on Unix-like systems, including Linux and macOS.
+
+Pthreads is a *specification*, not a single implementation: it describes how the functions must behave, and each OS is free to implement it as it likes. On Linux, each pthread is backed by its own kernel thread, so pthreads there are kernel-level threads.
+
+To use pthreads in C, include `<pthread.h>` and compile with the `-pthread` flag:
+
+```bash
+gcc program.c -o program -pthread
+```
+
+## The core functions
+
+| Function | Purpose |
+|:--|:--|
+| `pthread_create` | Create a new thread that runs a given function. |
+| `pthread_join` | Wait for a specific thread to terminate (and optionally collect its return value). |
+| `pthread_exit` | Terminate the calling thread (and optionally return a value). |
+| `pthread_self` | Return the ID of the calling thread. |
+| `pthread_attr_init` | Create and initialize a thread attribute object with default values. |
+| `pthread_attr_destroy` | Destroy a thread attribute object. |
+| `sched_yield` | Give up the CPU so another thread can run. (Some systems also provide the non-standard `pthread_yield`.) |
+
+### pthread_create
+
+```c
+int pthread_create(pthread_t *tid, const pthread_attr_t *attr,
+                   void *(*start_routine)(void *), void *arg);
+```
+
+- `tid` receives the ID of the new thread.
+- `attr` holds thread attributes; pass `NULL` for the defaults.
+- `start_routine` is the function the new thread will run. It must take one `void *` argument and return a `void *`.
+- `arg` is the single argument passed to that function. To pass more than one value, pass a pointer to a struct.
+- Returns `0` on success and a nonzero error number on failure.
+
+### pthread_join
+
+```c
+int pthread_join(pthread_t tid, void **thread_return);
+```
+
+The calling thread blocks until thread `tid` terminates. If `thread_return` is not `NULL`, the value the thread returned (or passed to `pthread_exit`) is stored there. Returns `0` on success.
+
+### pthread_exit
+
+```c
+void pthread_exit(void *thread_return);
+```
+
+Terminates the calling thread. Returning from the thread's start function does the same thing.
+
+::: {.callout-warning title="Exiting main"}
+If `main` returns (or calls `exit()`), the **whole process** ends, including all of its threads, even ones that have not finished. That is why programs call `pthread_join` before returning from `main`.
+:::
+
+## Example 1: creating a thread
+
+The simplest possible pthreads program creates one thread, waits for it, and then continues in `main`.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+
+void *hello(void *arg) {
+    printf("Hello from the thread!\n");
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t;
+
+    // create thread t with default attributes; it runs hello() with no argument
+    pthread_create(&t, NULL, hello, NULL);
+    pthread_join(t, NULL);   // wait for t to finish
+
+    printf("Hello from main!\n");
+    return 0;
+}
+```
+
+Because `main` joins the thread before printing, the output is always:
+
+```
+Hello from the thread!
+Hello from main!
+```
+
+## Example 2: several threads with arguments
+
+Here, `main` creates five threads and gives each one a different ID through its argument.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+
+#define NUM_THREADS 5
+
+void *print_id(void *arg) {
+    int id = *(int *)arg;          // convert the void* back to an int*
+    printf("Thread %d is running\n", id);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t threads[NUM_THREADS];
+    int ids[NUM_THREADS];
+
+    for (int i = 0; i < NUM_THREADS; i++) {
+        ids[i] = i;
+        pthread_create(&threads[i], NULL, print_id, &ids[i]);
+    }
+
+    for (int i = 0; i < NUM_THREADS; i++) {
+        pthread_join(threads[i], NULL);
+    }
+    return 0;
+}
+```
+
+Run this several times. The threads will often print in a **different order** each run, because the OS decides when each thread gets the CPU.
+
+::: {.callout-note title="Did you know" .column-margin}
+Each thread gets the address of its *own* element, `&ids[i]`. Passing `&i` instead would be a bug: every thread would share the same variable `i`, which keeps changing in the loop, so several threads could print the same ID.
+:::
+
+## Example 3: getting a result back
+
+A thread can hand results back through the struct it was given. Here each thread computes the sum of the numbers from 1 to some limit.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+
+typedef struct {
+    int limit;        // input
+    long result;      // output
+} Job;
+
+void *sum_to(void *arg) {
+    Job *job = (Job *)arg;
+    job->result = 0;
+    for (int i = 1; i <= job->limit; i++)
+        job->result += i;
+    return NULL;
+}
+
+int main(void) {
+    Job a = {100, 0}, b = {1000, 0};
+    pthread_t ta, tb;
+
+    pthread_create(&ta, NULL, sum_to, &a);
+    pthread_create(&tb, NULL, sum_to, &b);
+    pthread_join(ta, NULL);
+    pthread_join(tb, NULL);
+
+    printf("1..%d = %ld\n", a.limit, a.result);   // 5050
+    printf("1..%d = %ld\n", b.limit, b.result);   // 500500
+    return 0;
+}
+```
+
+Each thread writes only to its own `Job` struct, so the two threads never touch the same data. When threads *do* need to update the same variable, they must be synchronized, which we will cover in the concurrency lesson.

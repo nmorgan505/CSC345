@@ -1,0 +1,73 @@
+---
+title: "Processes and Threads"
+---
+
+## Two characteristics of a process
+
+So far, a process has embodied two separate ideas:
+
+- **Resource ownership.** A process has a virtual address space that holds its process image, and it may be given control or ownership of resources such as main memory, I/O devices, and files. The OS protects these resources from unwanted interference by other processes.
+- **Scheduling and execution.** A process follows an execution path (a trace) through one or more programs, and that path may be interleaved with other processes. A process has an execution state (Running, Ready, and so on) and a dispatching priority, and it is the entity that the OS schedules and dispatches.
+
+These two characteristics are independent, and an operating system can treat them separately:
+
+- The unit of **resource ownership** is still called the **process** (or *task*). A process is the whole.
+- The unit of **dispatching** is called a **thread**, or **lightweight process**. A thread is one path of execution within a process.
+
+## Multithreading
+
+**Multithreading** is the ability of an OS to support multiple, concurrent paths of execution within a single process.
+
+All threads in a multithreaded process share the process's code, data, and open files. Each thread, however, has its own:
+
+- Program counter
+- Register set
+- Stack
+
+```{mermaid}
+flowchart TB
+    subgraph P["Multithreaded process"]
+        direction TB
+        S["Shared by all threads: code, data, open files"]
+        subgraph T1["Thread 1"]
+            R1["registers · stack · PC"]
+        end
+        subgraph T2["Thread 2"]
+            R2["registers · stack · PC"]
+        end
+        subgraph T3["Thread 3"]
+            R3["registers · stack · PC"]
+        end
+    end
+```
+
+The opposite approach is the **single-threaded approach**: one thread of execution per process, with no separate concept of a thread at all. MS-DOS is a classic example of a single-process, single-thread OS. Early Unix systems supported multiple processes, but only one thread per process.
+
+## What belongs to the process, and what belongs to the thread
+
+In a multithreaded environment, the process is defined as **the unit of resource allocation and the unit of protection**. Associated with the **process** are:
+
+- A virtual address space that holds the process image.
+- Protected access to processors, other processes (for interprocess communication), files, and I/O resources.
+
+Associated with **each thread** are:
+
+- A thread execution state (Running, Ready, and so on).
+- A saved thread context when it is not running. One way to think of a thread is as an independent program counter operating within a process.
+- An execution stack.
+- Some per-thread storage for local variables.
+- Access to the memory and resources of its process, which it shares with all other threads in that process.
+
+::: {.callout-note title="Did you know" .column-margin}
+Because all threads in a process share the same address space, one thread can read or overwrite a variable that another thread is using. That makes communication between threads easy, and it also makes bugs easy. We will see how to control this in the concurrency lesson.
+:::
+
+## Benefits of threads
+
+Threads provide several performance benefits over using multiple processes:
+
+1. **Creation and termination are faster.** It takes far less time to create a new thread in an existing process than to create a brand-new process, and less time to terminate one.
+2. **Switching is faster.** Switching between two threads in the same process takes less time than switching between two processes, because the address space and resources do not change.
+3. **Communication is more efficient.** Threads in the same process share memory and files, so they can communicate without invoking the kernel. Separate processes generally need the kernel's help (for example, pipes or message passing) to communicate.
+
+Common uses of threads include doing work in the background while a user interacts with a program (for example, a spreadsheet recalculating while you type), handling many requests at once in a server, and splitting a large computation across several processor cores.

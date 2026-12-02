@@ -1,0 +1,74 @@
+---
+title: "Types of Scheduling"
+---
+
+## The goal of scheduling
+
+The aim of processor scheduling is to assign processes to be executed by the processor (or processors) over time, in a way that meets system objectives such as **response time**, **throughput**, and **processor efficiency**.
+
+Scheduling decisions are made at several levels, distinguished by how often they are made and how far into the future they look.
+
+## Four types of scheduling
+
+| Type | Decision |
+|:--|:--|
+| **Long-term scheduling** | Whether to add a new process to the pool of processes to be executed. |
+| **Medium-term scheduling** | Whether to add a process to the set of processes that are partially or fully in main memory. |
+| **Short-term scheduling** | Which of the available (ready) processes will be executed next by the processor. |
+| **I/O scheduling** | Which process's pending I/O request will be handled by an available I/O device. |
+
+These map directly onto the process state diagram from Lesson 02:
+
+```{mermaid}
+stateDiagram-v2
+    direction LR
+    state "Ready/Suspend" as RS
+    state "Blocked/Suspend" as BS
+    [*] --> New
+    New --> Ready : long-term
+    New --> RS : long-term
+    RS --> Ready : medium-term
+    BS --> Blocked : medium-term
+    Ready --> Running : short-term
+    Running --> Ready
+    Running --> Blocked
+    Blocked --> Ready
+    Running --> Exit
+```
+
+- **Long-term** scheduling controls the transition out of **New**.
+- **Medium-term** scheduling controls the transitions between the **suspended** states and main memory.
+- **Short-term** scheduling controls **Ready → Running**.
+
+## The long-term scheduler
+
+The **long-term scheduler** determines which programs are admitted to the system for processing. In doing so, it controls the **degree of multiprogramming**: the number of processes in memory.
+
+- The more processes there are, the smaller the percentage of time each one can execute.
+- So the long-term scheduler may limit the degree of multiprogramming to provide satisfactory service to the processes already in the system.
+
+Each time a job terminates, or when the processor has been idle for too long, the scheduler may decide to add one or more new processes. It has to decide:
+
+1. **When** the OS can take on one or more additional processes.
+2. **Which** jobs to accept and turn into processes. This can be first-come, first-served, or based on priority, expected execution time, or I/O requirements. For example, the scheduler might try to keep a balanced mix of processor-bound and I/O-bound processes.
+
+## The medium-term scheduler
+
+The **medium-term scheduler** is part of the **swapping** function. Its decisions to swap processes in and out are based on the need to manage the degree of multiprogramming and on the resources the swapped-out (suspended) processes will need, especially memory.
+
+## The short-term scheduler
+
+The **short-term scheduler**, also known as the **dispatcher**, executes the most frequently of the three. It makes the fine-grained decision of which ready process to run next.
+
+The short-term scheduler is invoked whenever an event occurs that may lead to the blocking of the current process, or that may provide an opportunity to preempt the running process in favor of another. Examples of such events are:
+
+- Clock interrupts
+- I/O interrupts
+- Operating system calls
+- Signals (for example, semaphores, which we will cover in the concurrency lesson)
+
+::: {.callout-note title="Did you know" .column-margin}
+The long-term scheduler might run once every few seconds or minutes, but the short-term scheduler runs many times per second. Because it runs so often, it has to be fast; any time it spends deciding is overhead.
+:::
+
+The rest of this lesson focuses on **short-term scheduling** on a single processor.

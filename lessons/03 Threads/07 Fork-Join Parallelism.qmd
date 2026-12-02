@@ -1,0 +1,94 @@
+---
+title: "Fork-Join Parallelism"
+---
+
+## The fork-join model
+
+In **fork-join parallelism**, a main thread creates (*forks*) one or more child threads, each child works on part of the problem independently, and then the main thread waits for the children to finish (*joins* them) and combines their results.
+
+```{mermaid}
+flowchart LR
+    M1["main"] -->|fork| A["task 1"]
+    M1 -->|fork| B["task 2"]
+    A -->|join| M2["main: combine results"]
+    B -->|join| M2
+```
+
+The word *fork* here is used in a general sense ("split into branches"). It is not the same as the `fork()` system call, which creates a new process.
+
+## The general algorithm
+
+Fork-join is naturally recursive. If a problem is small, solve it directly; otherwise, split it into pieces, solve the pieces in parallel, and combine the answers:
+
+```
+Task(problem):
+    if problem is small enough:
+        solve the problem directly
+    else:
+        subtask1 = fork(new Task(subset of problem))
+        subtask2 = fork(new Task(subset of problem))
+
+        result1 = join(subtask1)
+        result2 = join(subtask2)
+
+        return result1 combined with result2
+```
+
+Many familiar algorithms fit this pattern. Merge sort, for example, splits an array in half, sorts each half (possibly in parallel), and merges the results.
+
+## Example: summing an array in parallel
+
+The program below sums the numbers from 1 to 1,000,000 by splitting the array in half. One thread sums the left half and another sums the right half. `main` then joins both threads and adds their partial sums.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+
+#define N 1000000
+
+int data[N];
+
+typedef struct {
+    int start;        // first index (inclusive)
+    int end;          // last index (exclusive)
+    long long sum;    // result
+} Task;
+
+void *partial_sum(void *arg) {
+    Task *t = (Task *)arg;
+    t->sum = 0;
+    for (int i = t->start; i < t->end; i++)
+        t->sum += data[i];
+    return NULL;
+}
+
+int main(void) {
+    for (int i = 0; i < N; i++)
+        data[i] = i + 1;
+
+    Task left  = {0,     N / 2, 0};
+    Task right = {N / 2, N,     0};
+    pthread_t t1, t2;
+
+    pthread_create(&t1, NULL, partial_sum, &left);    // fork
+    pthread_create(&t2, NULL, partial_sum, &right);   // fork
+
+    pthread_join(t1, NULL);                           // join
+    pthread_join(t2, NULL);                           // join
+
+    printf("Sum = %lld\n", left.sum + right.sum);     // combine
+    return 0;
+}
+```
+
+Output:
+
+```
+Sum = 500000500000
+```
+
+This is an example of **data parallelism**: both threads perform the same operation on different parts of the data. Because each thread writes only to its own `Task`, there is no shared variable for the threads to fight over, and no synchronization is needed beyond the joins.
+
+::: {.callout-note title="Did you know" .column-margin}
+Splitting work across threads has a cost: creating and joining threads takes time. For a tiny array, a single loop is faster. Fork-join pays off when each piece of work is large enough to outweigh that overhead, which is why the algorithm says to solve small problems directly.
+:::

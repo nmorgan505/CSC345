@@ -1,0 +1,54 @@
+---
+title: "Process Behavior and the CPU Scheduler"
+---
+
+## CPU bursts and I/O bursts
+
+Processes alternate between bursts of computing (**CPU bursts**) and waiting for I/O (**I/O bursts**). A process runs for a while, issues an I/O request, waits for it, runs again, and so on until it finishes.
+
+- Some processes spend most of their time computing. These are called **CPU-bound** (or processor-bound). They have a few long CPU bursts.
+- Some processes spend most of their time waiting for I/O. These are called **I/O-bound**. They have many short CPU bursts.
+
+When you measure real systems, there are generally many more short and medium CPU bursts than long ones.
+
+::: {.callout-note title="Did you know" .column-margin}
+A text editor is a typical I/O-bound process: it runs for a tiny burst after each keystroke, then waits for the next one. A program that renders video is typically CPU-bound.
+:::
+
+## The CPU scheduler
+
+The **CPU scheduler** selects from among the processes in the ready queue and allocates the processor (a CPU core) to one of them. The ready queue does not have to be first-in, first-out; it can be ordered by burst time, priority, arrival time, or other factors, depending on the algorithm.
+
+CPU scheduling decisions may take place when a process:
+
+1. Switches from **running to waiting** (for example, it requests I/O).
+2. Switches from **running to ready** (for example, an interrupt occurs).
+3. Switches from **waiting to ready** (for example, its I/O completes).
+4. **Terminates.**
+
+## Preemptive and nonpreemptive scheduling
+
+- In **nonpreemptive** scheduling, once the CPU has been given to a process, the process keeps it until it releases it, either by switching to the waiting state (case 1) or by terminating (case 4).
+- Any scheduling that can also take the CPU away in cases 2 and 3 is **preemptive**: the running process can be interrupted and moved to the ready state by the OS.
+
+Virtually all modern operating systems (Windows, macOS, Linux, and so on) use preemptive scheduling, because it prevents any one process from monopolizing the processor.
+
+### Preemption and race conditions
+
+Preemptive scheduling can cause **race conditions** when data is shared between processes. Consider two processes that share some data. While the first is in the middle of updating the data, it is preempted so the second can run. The second process then reads the data, but it is in an inconsistent, half-updated state. This is one of the main motivations for the synchronization tools in the concurrency lesson.
+
+## The selection function
+
+The **selection function** determines which of the ready processes is selected next for execution. It may be based on priority, resource requirements, or the execution characteristics of the process. When it is based on execution characteristics, three quantities matter:
+
+- $w$ = time spent in the system so far, waiting.
+- $e$ = time spent in execution so far.
+- $s$ = total service time required by the process, including $e$. This usually has to be **estimated** or supplied by the user.
+
+For example, first-come, first-served selects the process with the largest $w$, and shortest-job-first selects the process with the smallest $s$.
+
+## The dispatcher
+
+The **dispatcher** is the module that gives control of the CPU to the process selected by the scheduler. This involves switching context, switching to user mode, and jumping to the right location in the program to resume it.
+
+**Dispatch latency** is the time it takes for the dispatcher to stop one process and start another. Since no useful work is done during this time, it should be as short as possible, and a scheduling policy that switches very frequently pays this cost very often.

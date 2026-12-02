@@ -1,0 +1,162 @@
+---
+title: "Practice Problems"
+---
+
+Work each problem by hand first: draw the Gantt chart, then compute the completion, turnaround, and waiting time for every process, and the averages. Then expand the answer to check your work.
+
+Use the course conventions: ties are broken by arrival time; in Round Robin, a process that arrives at the same moment a quantum expires enters the ready queue *before* the preempted process; for priority scheduling, a smaller number is a higher priority, and equal priorities are broken by SJF (nonpreemptive) or SRTF (preemptive).
+
+## Problem 1
+
+| Process | Arrival | Burst |
+|:--:|:--:|:--:|
+| P1 | 0 | 6 |
+| P2 | 2 | 2 |
+| P3 | 3 | 7 |
+| P4 | 5 | 3 |
+
+Schedule these processes using (a) FCFS, (b) SJF, (c) SRTF, and (d) Round Robin with q = 3.
+
+::: {.callout-tip title="Answer: (a) FCFS" collapse="true"}
+```
+|      P1     |  P2 |       P3      |   P4  |
+0             6     8               15      18
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 6 | 6 | 0 |
+| P2 | 8 | 6 | 4 |
+| P3 | 15 | 12 | 5 |
+| P4 | 18 | 13 | 10 |
+| **Average** | | **9.25** | **4.75** |
+:::
+
+::: {.callout-tip title="Answer: (b) SJF" collapse="true"}
+At time 6, P2 (2), P3 (7), and P4 (3) are waiting, so the order is P2, P4, P3.
+
+```
+|      P1     |  P2 |   P4  |       P3      |
+0             6     8       11              18
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 6 | 6 | 0 |
+| P2 | 8 | 6 | 4 |
+| P3 | 18 | 15 | 8 |
+| P4 | 11 | 6 | 3 |
+| **Average** | | **8.25** | **3.75** |
+:::
+
+::: {.callout-tip title="Answer: (c) SRTF" collapse="true"}
+At time 2, P2 (2) is shorter than P1's remaining 4, so P1 is preempted. P3 (7) and P4 (3) never beat the running process when they arrive.
+
+```
+|  P1 |  P2 |    P1   |   P4  |       P3      |
+0     2     4         8       11              18
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 8 | 8 | 2 |
+| P2 | 4 | 2 | 0 |
+| P3 | 18 | 15 | 8 |
+| P4 | 11 | 6 | 3 |
+| **Average** | | **7.75** | **3.25** |
+:::
+
+::: {.callout-tip title="Answer: (d) Round Robin, q = 3" collapse="true"}
+```
+|   P1  |  P2 |   P3  |   P1  |   P4  |    P3   |
+0       3     5       8       11      14        18
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 11 | 11 | 5 |
+| P2 | 5 | 3 | 1 |
+| P3 | 18 | 15 | 8 |
+| P4 | 14 | 9 | 6 |
+| **Average** | | **9.50** | **5.00** |
+:::
+
+## Problem 2
+
+| Process | Arrival | Burst | Priority |
+|:--:|:--:|:--:|:--:|
+| P1 | 0 | 4 | 2 |
+| P2 | 1 | 6 | 4 |
+| P3 | 2 | 3 | 1 |
+| P4 | 4 | 2 | 3 |
+| P5 | 6 | 5 | 2 |
+
+Schedule these processes using (a) nonpreemptive priority, (b) preemptive priority, and (c) Round Robin with q = 2 (ignore priorities).
+
+::: {.callout-tip title="Answer: (a) Nonpreemptive priority" collapse="true"}
+```
+|    P1   |   P3  |     P5    |  P4 |      P2     |
+0         4       7           12    14            20
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 4 | 4 | 0 |
+| P2 | 20 | 19 | 13 |
+| P3 | 7 | 5 | 2 |
+| P4 | 14 | 10 | 8 |
+| P5 | 12 | 6 | 1 |
+| **Average** | | **8.80** | **4.80** |
+:::
+
+::: {.callout-tip title="Answer: (b) Preemptive priority" collapse="true"}
+At time 2, P3 (priority 1) preempts P1 (priority 2). At time 6, P5 arrives with the same priority as P1; P1 has 1 unit remaining versus P5's 5, so P1 keeps running (SRTF tie-break).
+
+```
+|  P1 |   P3  |  P1 |     P5    |  P4 |      P2     |
+0     2       5     7           12    14            20
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 7 | 7 | 3 |
+| P2 | 20 | 19 | 13 |
+| P3 | 5 | 3 | 0 |
+| P4 | 14 | 10 | 8 |
+| P5 | 12 | 6 | 1 |
+| **Average** | | **9.00** | **5.00** |
+:::
+
+::: {.callout-tip title="Answer: (c) Round Robin, q = 2" collapse="true"}
+```
+|  P1 |  P2 |  P3 |  P1 |  P4 |  P2 |  P5 | P3 |  P2 |   P5  |
+0     2     4     6     8     10    12    14   15    17      20
+```
+
+| Process | Completion | Turnaround | Waiting |
+|:--:|:--:|:--:|:--:|
+| P1 | 8 | 8 | 4 |
+| P2 | 17 | 16 | 10 |
+| P3 | 15 | 13 | 10 |
+| P4 | 10 | 6 | 4 |
+| P5 | 20 | 14 | 9 |
+| **Average** | | **11.40** | **7.40** |
+:::
+
+## Problem 3
+
+A process's CPU bursts are predicted with exponential averaging, using $\alpha = 0.5$ and an initial prediction $\tau_0 = 8$. Its first three actual bursts are 4, 8, and 6. What are the predictions $\tau_1$, $\tau_2$, and $\tau_3$?
+
+::: {.callout-tip title="Answer" collapse="true"}
+- $\tau_1 = 0.5(4) + 0.5(8) = 6$
+- $\tau_2 = 0.5(8) + 0.5(6) = 7$
+- $\tau_3 = 0.5(6) + 0.5(7) = 6.5$
+:::
+
+## Problem 4
+
+A Round Robin system has 6 processes in the ready queue and a time quantum of 20 ms. What is the longest a process can wait before its next turn on the CPU?
+
+::: {.callout-tip title="Answer" collapse="true"}
+$(n - 1)q = (6 - 1)(20) = 100$ ms.
+:::

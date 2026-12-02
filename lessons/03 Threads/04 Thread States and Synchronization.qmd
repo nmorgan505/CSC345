@@ -1,0 +1,48 @@
+---
+title: "Thread States and Synchronization"
+---
+
+## Scheduling threads
+
+In an operating system that supports threads, scheduling and dispatching are done **thread by thread** rather than process by process. Most of the state information about execution is kept in thread-level data structures.
+
+However, some actions still apply to the process as a whole, and therefore affect every thread in it:
+
+- **Suspending** a process involves suspending all of its threads. Since all threads share the same address space, swapping the process out swaps them all out.
+- **Terminating** a process terminates all of its threads.
+
+## Thread execution states
+
+Like processes, threads move between execution states. The key states for a thread are:
+
+- **Running**
+- **Ready**
+- **Blocked**
+
+It generally does not make sense to give threads a *Suspend* state, because suspension is a process-level concept: it is the process's address space that gets swapped out.
+
+Compare the two levels:
+
+| Level | States |
+|:--|:--|
+| Process | New, Ready, Running, Blocked, Suspended, Terminated |
+| Thread | Ready, Running, Blocked |
+
+There are four basic **thread operations** associated with a change in thread state:
+
+- **Spawn.** When a new process is created, a thread for it is spawned too. A thread within a process can also spawn another thread in the same process. The new thread gets its own register context and stack and is placed on the ready queue.
+- **Block.** When a thread needs to wait for an event, it blocks. Its registers, program counter, and stack pointer are saved, and the processor can turn to another ready thread, in the same process or a different one.
+- **Unblock.** When the event a blocked thread is waiting for occurs, the thread is moved to the ready queue.
+- **Finish.** When a thread completes, its register context and stack are deallocated.
+
+## Thread synchronization
+
+All threads of a process share the same address space and resources, such as open files. Any change one thread makes to a resource affects every other thread in the same process. For example, if one thread modifies a global variable, the other threads see the new value. If one thread opens a file for reading, the others can read from it too.
+
+That means the **timing** of what threads do matters a great deal. If two threads modify the same data at the same time, the result can depend on exactly how their instructions happen to interleave, and the data can be left in an inconsistent state.
+
+It is therefore necessary to **synchronize** the activities of the threads so that they do not interfere with each other or corrupt shared data. The techniques for doing this are the same ones used to synchronize processes, and they are the subject of the [Concurrency](../06 Concurrency/index.qmd) lesson.
+
+::: {.callout-note title="Did you know" .column-margin}
+A bug that depends on the timing of threads is called a **race condition**, because the outcome depends on which thread "wins the race" to the shared data. Race conditions are notoriously hard to reproduce because the timing changes every run.
+:::

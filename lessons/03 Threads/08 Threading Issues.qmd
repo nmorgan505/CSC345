@@ -1,0 +1,34 @@
+---
+title: "Threading Issues"
+---
+
+## fork() and exec() in a multithreaded program
+
+In Lesson 02 we saw how `fork()` and `exec()` work for single-threaded processes. In a multithreaded program, their behavior raises a new question.
+
+### Does fork() copy every thread?
+
+If one thread in a multithreaded process calls `fork()`, should the new child process contain a copy of **all** the parent's threads, or **only the thread that called `fork()`**?
+
+Different systems have answered this differently:
+
+- **Linux and POSIX:** the child process is created with **a single thread**, a copy of the thread that called `fork()`.
+- **Solaris (historically):** provided two versions of fork, one that duplicates only the calling thread and one that duplicates all threads.
+
+Duplicating only the calling thread is usually what you want, especially if the child is about to call `exec()` and replace itself anyway. Copying all the threads would just be wasted work.
+
+::: {.callout-warning title="A subtle danger"}
+Because only the calling thread is copied, any lock that a *different* thread happened to be holding at the moment of the fork stays locked in the child forever, and nothing in the child will ever unlock it. This is why POSIX recommends that a multithreaded program call only a small set of "async-signal-safe" functions in the child between `fork()` and `exec()`.
+:::
+
+### exec()
+
+`exec()` works the same way as before: it replaces the **entire** running process, including **all** of its threads, with the new program. After a successful `exec()`, none of the original threads remain.
+
+## Other threading issues
+
+A few other issues come up when designing or using multithreaded programs. We will meet some of them again later in the course:
+
+- **Signal handling.** When a signal is sent to a multithreaded process, which thread should handle it? The thread it applies to, every thread, certain threads, or one designated thread?
+- **Thread cancellation.** Terminating a thread before it has finished. *Asynchronous* cancellation stops the target immediately; *deferred* cancellation lets the target thread check periodically whether it should stop, so it can clean up first.
+- **Thread-local storage.** Sometimes each thread needs its own copy of certain data. Thread-local storage provides variables that look global but have a separate value in each thread.

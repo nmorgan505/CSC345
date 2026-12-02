@@ -1,0 +1,27 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 04. They are similar in style to quiz and exam questions.
+
+1. Name the four types of scheduling and the decision each one makes.
+2. Draw the process state diagram and label where long-, medium-, and short-term scheduling decisions occur.
+3. How does the long-term scheduler control the degree of multiprogramming?
+4. When is the short-term scheduler invoked? Give four examples of events that invoke it.
+5. Define turnaround time and response time. Which is more appropriate for batch jobs, and which for interactive users?
+6. List the user-oriented and system-oriented scheduling criteria. Give an example of two criteria that conflict.
+7. What is the difference between a CPU-bound and an I/O-bound process?
+8. List the four situations in which a CPU scheduling decision can take place. Which of them occur in nonpreemptive scheduling?
+9. How can preemptive scheduling lead to a race condition?
+10. What are $w$, $e$, and $s$ in the selection function?
+11. What is dispatch latency?
+12. Write the formulas for turnaround time and waiting time.
+13. What is the convoy effect? Which algorithm suffers from it?
+14. Why is SJF optimal for average waiting time, and why is it difficult to implement?
+15. Write the exponential averaging formula and explain what $\alpha$ controls.
+16. How does SRTF differ from SJF?
+17. In Round Robin with $n$ processes and quantum $q$, what is the maximum time a process waits for its next turn?
+18. What happens to Round Robin when $q$ is very large? When $q$ is very small?
+19. What is starvation, which algorithms can cause it, and how does aging prevent it?
+20. What is the difference between a multilevel queue and a multilevel feedback queue?
+21. For each algorithm (FCFS, SJF, SRTF, RR, Priority), state whether it is preemptive and whether it can cause starvation.
