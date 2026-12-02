@@ -1,0 +1,49 @@
+---
+title: "Thread Scheduling and Load Sharing"
+---
+
+## Why thread scheduling is different
+
+With threads, the concept of execution is separated from the rest of the definition of a process. An application can be a set of threads that cooperate and execute concurrently in the same address space.
+
+- **On a uniprocessor,** threads are useful as a program-structuring aid and to overlap I/O with processing, but only one thread runs at a time.
+- **On a multiprocessor,** threads can exploit **true parallelism**: several threads of one application can run on different processors at the same time. Dramatic performance gains are possible, but only if the threads are scheduled well. Because the threads of an application interact, delaying one of them can slow down all of them.
+
+## Four approaches
+
+There are four general approaches to multiprocessor thread scheduling:
+
+| Approach | Idea |
+|:--|:--|
+| **Load sharing** | Processes are not assigned to a particular processor. A global queue of ready threads is kept, and each processor, when idle, picks a thread from the queue. |
+| **Gang scheduling** | A set of related threads is scheduled to run on a set of processors at the same time, on a one-to-one basis. |
+| **Dedicated processor assignment** | Each thread of an application is assigned its own processor for as long as the application runs. Scheduling is implicit in the assignment. |
+| **Dynamic scheduling** | The number of threads in a process can be changed during execution, and the OS adjusts the load accordingly. |
+
+The rest of this page covers load sharing. The other three are covered on the [next page](./06 Gang Dedicated and Dynamic Scheduling.qmd).
+
+## Load sharing
+
+**Load sharing** is the simplest approach, and the one that carries over most directly from uniprocessor scheduling.
+
+### Advantages
+
+- **The load is distributed evenly** across the processors. No processor is idle while there is work available.
+- **No centralized scheduler is required.** When a processor is free, it runs the scheduling routine itself to pick the next thread.
+- **The global queue is easy to organize and access,** using any of the uniprocessor algorithms from Lesson 04.
+
+### Disadvantages
+
+- **The central queue is a bottleneck.** The queue lives in a region of memory that must be accessed with mutual exclusion, so that two processors never take the same thread. With many processors, they end up waiting on each other to access the queue.
+- **Poor cache use.** A preempted thread is unlikely to resume on the same processor it was running on before, so the data it had in that processor's cache is lost, and it has to be reloaded.
+- **Threads of one program rarely run together.** If all threads are treated as one common pool, it is unlikely that all of the threads of a program will be running at the same time. If those threads need to coordinate closely, they spend time waiting for each other, and the resulting process switches can seriously hurt performance.
+
+### Versions of load sharing
+
+- **First-come, first-served.** When a job arrives, each of its threads is placed at the end of the shared queue. When a processor is idle, it takes the next ready thread and runs it until it completes or blocks.
+- **Smallest number of threads first.** The shared ready queue is organized as a priority queue, with the highest priority given to threads from jobs with the smallest number of unscheduled threads. Threads run until they complete or block.
+- **Preemptive smallest number of threads first.** Same as above, but an arriving job with fewer threads than a running job will preempt threads belonging to the running job.
+
+::: {.callout-note title="Did you know" .column-margin}
+Despite its disadvantages, load sharing is very widely used because it is simple and keeps every processor busy. Most of its problems only become serious for applications whose threads must coordinate very closely.
+:::

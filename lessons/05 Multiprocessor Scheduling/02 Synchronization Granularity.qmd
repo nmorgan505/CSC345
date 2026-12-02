@@ -1,0 +1,42 @@
+---
+title: "Synchronization Granularity"
+---
+
+## What is granularity?
+
+A good way to characterize multiprocessor workloads is by **synchronization granularity**: how frequently the processes (or threads) in a system need to synchronize with one another. The more often they must coordinate, the finer the grain.
+
+| Grain size | Description | Synchronization interval (instructions) |
+|:--|:--|:--:|
+| **Fine** | Parallelism inherent in a single instruction stream | < 20 |
+| **Medium** | Parallel processing or multitasking within a single application | 20 – 200 |
+| **Coarse** | Multiprocessing of concurrent processes in a multiprogramming environment | 200 – 2,000 |
+| **Very coarse** | Distributed processing across network nodes to form a single computing environment | 2,000 – 1 million |
+| **Independent** | Multiple unrelated processes | Not applicable |
+
+## Independent parallelism
+
+With **independent parallelism**, there is **no explicit synchronization** between processes. Each process is a separate, independent job or application. This is typical of a time-sharing system, where each user is generally running their own, unrelated work.
+
+A multiprocessor provides the same service as a multiprogrammed uniprocessor here, but because there are more processors, **average response time is lower**.
+
+## Coarse and very coarse parallelism
+
+With **coarse** and **very coarse** grain parallelism, there *is* synchronization between processes, but it happens infrequently. These can be handled easily as a set of concurrent processes on a multiprogrammed uniprocessor, and they can be moved to a multiprocessor with **little or no change to the user software**.
+
+## Medium-grained parallelism
+
+With **medium-grained parallelism**, a single application is implemented as a **collection of threads** within a single process.
+
+- The **programmer must explicitly specify** the potential parallelism in the code.
+- The threads need a **high degree of coordination and interaction**.
+
+Because the threads interact so frequently, **scheduling decisions about one thread can affect the performance of the entire application**. For example, if one thread is not scheduled (or is blocked) while the others are waiting for its result, the whole application stalls.
+
+## Fine-grained parallelism
+
+**Fine-grained parallelism** is a much more complex use of parallelism than is found in ordinary threaded code. It happens at the level of individual instructions and is mostly handled by the hardware, the compiler, or highly specialized schedulers, rather than by the general-purpose OS scheduler.
+
+::: {.callout-note title="Did you know" .column-margin}
+Granularity is the key to the rest of this lesson. Independent and coarse-grained workloads can be scheduled much as on a uniprocessor. Medium-grained (threaded) applications are where multiprocessor thread scheduling really matters.
+:::

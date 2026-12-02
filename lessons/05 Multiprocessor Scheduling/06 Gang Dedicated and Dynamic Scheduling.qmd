@@ -1,0 +1,58 @@
+---
+title: "Gang, Dedicated, and Dynamic Scheduling"
+---
+
+## Gang scheduling
+
+In **gang scheduling** (also called *group scheduling*), a set of related threads is scheduled to run on a set of processors **at the same time, on a one-to-one basis**. All the threads of one application run together as a "gang," then all the threads of another, and so on.
+
+Processor time can be divided among the gangs in two ways:
+
+- **Uniform:** each application (gang) gets an equal share of time, regardless of how many threads it has. The gangs simply take turns.
+- **Weighted:** processor time is divided according to some weighting, such as the number of threads or a priority. A heavier-weighted (higher-priority or larger) application receives a larger share of the processor time before others run.
+
+### Advantages
+
+- **Less synchronization blocking and fewer process switches.** Closely related threads run at the same time, so a thread waiting on another thread's result is less likely to be waiting on a thread that isn't running.
+- **Less scheduling overhead,** since a single decision schedules a whole group of threads and processors at once.
+- **Best for medium- and fine-grained applications** whose performance degrades severely when any part of the application is not running while other parts are ready to run.
+
+### Disadvantage
+
+- **Waiting for enough processors.** If the system is busy, an application may have to wait until enough processors are free for all of its threads at once, which can delay it longer than if its threads ran individually.
+
+## Dedicated processor assignment
+
+**Dedicated processor assignment** is an extreme form of gang scheduling. When an application is scheduled, **each of its threads is assigned a processor that remains dedicated to that thread until the application completes**.
+
+The obvious objection is waste: if a thread blocks for I/O or for synchronization with another thread, its processor simply **sits idle**, since no other thread is allowed to use it.
+
+The defense of this strategy is:
+
+1. **In a highly parallel system** with tens or hundreds of processors, each processor is a small fraction of the system's cost, so **processor utilization is no longer the most important metric**.
+2. **Avoiding process switches entirely** during the life of a program should give that program a **substantial speedup**.
+
+::: {.callout-note title="Did you know" .column-margin}
+Experiments with dedicated assignment found that performance is best when the number of an application's threads does not exceed the number of processors given to it. Creating more threads than processors adds switching overhead without adding parallelism.
+:::
+
+## Dynamic scheduling
+
+With **dynamic scheduling**, the **number of threads in a process can change** during execution. This lets the application adjust to the processors available, and lets the OS reallocate processors based on the current workload to improve utilization.
+
+The OS is responsible for partitioning processors among jobs. When a job requests one or more processors (either when it first arrives or because its requirements change):
+
+1. **If there are idle processors,** use them to satisfy the request.
+2. **Otherwise, if the job making the request is a new arrival,** allocate it a single processor by taking one away from a job that currently holds more than one processor.
+3. **If any part of the request cannot be satisfied,** it remains outstanding until a processor becomes available or the job rescinds the request (for example, if it no longer needs the extra processor).
+
+When a processor is released, the OS looks at the outstanding requests and assigns the processor to them, generally favoring new arrivals first so that every job gets at least one processor.
+
+## Comparing the approaches
+
+| Approach | Strength | Weakness |
+|:--|:--|:--|
+| Load sharing | Simple; keeps all processors busy | Queue bottleneck; poor cache use; related threads rarely run together |
+| Gang scheduling | Related threads run together; less blocking | May wait for enough free processors |
+| Dedicated assignment | No process switching at all | Processors sit idle when threads block |
+| Dynamic scheduling | Adapts to the workload | Requires cooperation between the OS and the application |

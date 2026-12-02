@@ -1,0 +1,32 @@
+---
+title: "Fragmentation"
+---
+
+As processes are loaded into memory and removed, the free memory gets broken into pieces. Wasted memory of this kind is called **fragmentation**, and it comes in two forms.
+
+## External fragmentation
+
+**External fragmentation** happens when there is **enough total free memory** to satisfy a request, but it is **not contiguous**: it is split into small holes scattered between allocated regions, and none of them is big enough on its own.
+
+```
+|  P1  | free 30 |   P2   | free 20 |  P3  | free 25 |
+```
+
+There are 75 units free in total, but a request for 50 units can't be satisfied, because no single hole is that big. The free memory is "wasted" because of where it is.
+
+## Internal fragmentation
+
+**Internal fragmentation** happens when the memory allocated to a process is **slightly larger than the memory it requested**. The leftover space is *inside* the allocated block, so it belongs to that process, but the process isn't using it, and no other process can use it either.
+
+```
+|  P1 (needs 90 of a 100-unit block) [10 unused] |
+```
+
+The 10 unused units are internal fragmentation.
+
+::: {.callout-tip title="Remembering which is which"}
+- **External** fragmentation: wasted space **outside** any allocated block, between them.
+- **Internal** fragmentation: wasted space **inside** an allocated block.
+:::
+
+Every memory allocation technique in this lesson trades off one kind of fragmentation against the other, or against overhead. As we go through them, keep track of which kind each one suffers from.

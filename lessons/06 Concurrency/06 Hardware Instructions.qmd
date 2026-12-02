@@ -1,0 +1,95 @@
+---
+title: "Hardware Instructions"
+---
+
+Modern processors provide special instructions that can either **test and modify the contents of a word**, or **swap the contents of two words**, **atomically**: as one uninterruptible unit. Two common examples are **test-and-set** and **compare-and-swap**. The code below describes what each instruction does; in reality, each is a single hardware instruction, not a C function.
+
+## Test-and-set
+
+The `test_and_set` instruction:
+
+1. Saves the current value of the target variable,
+2. Sets the target variable to `true`, and
+3. Returns the **original** value,
+
+all as one atomic step.
+
+```c
+bool test_and_set(bool *target) {
+    bool rv = *target;    // remember the old value
+    *target = true;       // set it to true
+    return rv;            // return the old value
+}
+```
+
+### Using test-and-set for mutual exclusion
+
+A shared boolean variable `lock` is initialized to `false`, meaning "unlocked."
+
+```c
+bool lock = false;   // shared
+
+do {
+    while (test_and_set(&lock))
+        ;                 // spin: wait until the lock was false
+
+    /* critical section */
+
+    lock = false;         // release the lock
+
+    /* remainder section */
+} while (true);
+```
+
+If `lock` was `false`, `test_and_set` returns `false` (so the process stops waiting) and, in the same atomic step, sets `lock` to `true`, locking out everyone else. If `lock` was already `true`, it returns `true` and the process keeps looping. Because the test and the set happen together, two processes can never both see `false`.
+
+## Compare-and-swap
+
+The `compare_and_swap` (CAS) instruction takes three operands:
+
+- `value`: a pointer to the variable,
+- `expected`: the value we expect it to have, and
+- `new_value`: the value to store.
+
+It sets `*value` to `new_value` **only if** `*value == expected`, and in every case returns the **original** value of `*value`, all atomically.
+
+```c
+int compare_and_swap(int *value, int expected, int new_value) {
+    int temp = *value;
+    if (*value == expected)
+        *value = new_value;
+    return temp;
+}
+```
+
+### Using compare-and-swap for mutual exclusion
+
+A shared integer `lock` is initialized to 0 (unlocked).
+
+```c
+int lock = 0;   // shared
+
+while (true) {
+    while (compare_and_swap(&lock, 0, 1) != 0)
+        ;                 // spin until we change lock from 0 to 1
+
+    /* critical section */
+
+    lock = 0;             // release the lock
+
+    /* remainder section */
+}
+```
+
+The first process to call `compare_and_swap` finds `lock == 0`, sets it to 1, and gets 0 back, so it enters. Every other process finds `lock == 1`, leaves it alone, and gets 1 back, so it keeps waiting.
+
+::: {.callout-note title="Did you know" .column-margin}
+These simple versions satisfy mutual exclusion but **not bounded waiting**: when the lock is released, whichever waiting process happens to run next grabs it, and an unlucky process could lose the race every time. More elaborate algorithms built on the same instructions add bounded waiting.
+:::
+
+## Busy waiting
+
+Both of these solutions use **busy waiting** (also called **spinning**): a waiting process sits in a tight loop, using CPU time, until the lock becomes available. A lock implemented this way is called a **spinlock**.
+
+- **Downside:** on a single processor, spinning wastes CPU time that the lock holder could be using to finish its critical section.
+- **Upside:** spinning involves no context switch, so on a **multiprocessor**, when locks are held only briefly, a spinlock can be faster than blocking and later being woken up.

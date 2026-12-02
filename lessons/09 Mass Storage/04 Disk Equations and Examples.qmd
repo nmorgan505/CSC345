@@ -1,0 +1,76 @@
+---
+title: "Disk Equations and Examples"
+---
+
+## The equations
+
+In these equations, **rotation time** means the time for one full revolution of the disk.
+
+**Rotation and latency**
+
+| Quantity | Formula |
+|:--|:--|
+| Rotation time (ms) | $60{,}000 / \text{RPM}$ |
+| Average rotational latency (ms) | $\frac{1}{2} \times \text{rotation time}$ |
+
+**Capacity**
+
+| Quantity | Formula |
+|:--|:--|
+| Capacity of a track (bytes) | sector size × sectors per track |
+| Capacity of a cylinder (bytes) | number of platters × surfaces used per platter × capacity of a track |
+| Total disk capacity (bytes) | total number of sectors × sector size (equivalently, number of cylinders × cylinder capacity) |
+
+**Transfer**
+
+| Quantity | Formula |
+|:--|:--|
+| Time to transfer one sector (ms) | rotation time / sectors per track |
+| Transfer rate (bytes/ms) | capacity of a track / rotation time |
+| Time to transfer $x$ bytes (ms) | $x$ / transfer rate |
+
+**Access and I/O time**
+
+| Quantity | Formula |
+|:--|:--|
+| Average access time | average seek time + average rotational latency |
+| Average I/O time | average seek time + average rotational latency + transfer time + controller overhead |
+| Average time to read or write one random sector | average seek + average rotational latency + (rotation time / sectors per track) + controller overhead |
+| Average time for $x$ random sectors | $x$ × (average time for one random sector) |
+| Average time for $x$ consecutive sectors | average seek + average rotational latency + ($x$ × sector size / transfer rate) + controller overhead |
+
+::: {.callout-tip title="Random vs. consecutive"}
+Reading $x$ **random** sectors pays the seek and rotational latency **$x$ times**. Reading $x$ **consecutive** sectors pays them **once**, and then the sectors stream past the head one after another. That is why sequential access is so much faster on a hard drive.
+:::
+
+## Example 1: one block
+
+Transfer a **4 KB** block on a **7,200 RPM** disk with a **5 ms** average seek time, a **1 Gb/s** transfer rate, and **0.1 ms** controller overhead.
+
+1. **Average rotational latency:** rotation time $= 60{,}000 / 7{,}200 = 8.33$ ms, so average latency $= 8.33 / 2 = 4.17$ ms.
+2. **Access time:** $5 + 4.17 = 9.17$ ms.
+3. **Transfer time:** 4 KB is $4 \times 1{,}024 \times 8 = 32{,}768$ bits. At 1 Gb/s ($1{,}024^3$ bits per second, or about $1.07 \times 10^6$ bits per ms), that takes about $0.031$ ms.
+4. **Average I/O time:** $5 + 4.17 + 0.031 + 0.1 \approx$ **9.30 ms**.
+
+Almost all of that time, more than 99%, is seek time and rotational latency.
+
+## Example 2: random vs. consecutive sectors
+
+A disk rotates at **15,000 RPM**, has an average seek time of **4 ms**, a controller overhead of **0.2 ms**, and **400 sectors per track** of 512 bytes each.
+
+- Rotation time $= 60{,}000 / 15{,}000 = 4$ ms; average rotational latency $= 2$ ms.
+- Time to transfer one sector $= 4 / 400 = 0.01$ ms.
+
+**Average time to read one random sector:**
+
+$$4 + 2 + 0.01 + 0.2 = 6.21 \text{ ms}$$
+
+**Average time to read 50 consecutive sectors:**
+
+$$4 + 2 + (50 \times 0.01) + 0.2 = 6.7 \text{ ms}$$
+
+Reading 50 **random** sectors instead would take $50 \times 6.21 = 310.5$ ms, more than 46 times as long.
+
+::: {.callout-note title="Did you know" .column-margin}
+The transfer rate in Example 2 is one track per rotation: $400 \times 512 / 4 = 51{,}200$ bytes per ms. So 50 sectors (25,600 bytes) take $25{,}600 / 51{,}200 = 0.5$ ms, the same answer as $50 \times 0.01$.
+:::

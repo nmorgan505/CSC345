@@ -1,0 +1,30 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 06. They are similar in style to quiz and exam questions.
+
+1. Distinguish between multiprogramming, multiprocessing, and distributed processing.
+2. What is a race condition? Which process "loses" the race, and why does that matter?
+3. Explain how a race condition on `next_available_pid` could give two processes the same PID.
+4. Why can `counter++` produce a wrong result when two threads run it at the same time? Show an interleaving that loses an update.
+5. Define: atomic operation, critical section, mutual exclusion, deadlock, livelock, and starvation.
+6. How does livelock differ from deadlock?
+7. Write the general structure of a process for the critical-section problem, labeling the entry, critical, exit, and remainder sections.
+8. State the three requirements for a solution to the critical-section problem.
+9. For Attempt 1 (the `turn` variable), which requirements are met and which are not? Explain.
+10. For Attempt 2 (the `flag` array), show an interleaving that violates mutual exclusion.
+11. Write Peterson's algorithm and explain the roles of `flag` and `turn`. Why must `turn = j` come before the `while` loop?
+12. Why is Peterson's algorithm not guaranteed to work on modern architectures? What is a memory barrier?
+13. Explain the difference between strongly ordered and weakly ordered memory models.
+14. Describe what test-and-set does, and show how it can be used to implement mutual exclusion.
+15. Describe what compare-and-swap does, and show how it can be used to implement mutual exclusion.
+16. What is busy waiting? When can a spinlock be a good choice?
+17. What are the two operations on a mutex lock? Why must they be atomic?
+18. What is the key difference between a mutex and a binary semaphore?
+19. Define `semWait` and `semSignal`. If a semaphore's count is −3, what does that tell you?
+20. What is the difference between a strong and a weak semaphore? Which one guarantees freedom from starvation?
+21. Show how a semaphore initialized to 0 can force statement S1 in one thread to run before S2 in another.
+22. What is a monitor, and what problem with semaphores does it help avoid?
+23. What do `wait` and `signal` do on a condition variable? How is a condition variable's `signal` different from a semaphore's?
+24. What are event flags, and what is the difference between waiting with AND versus OR?

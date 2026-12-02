@@ -1,0 +1,23 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 09. They are similar in style to quiz and exam questions.
+
+1. Define track, sector, and cylinder.
+2. What is a head crash?
+3. What two components make up positioning (random-access) time?
+4. What are the three components of seek time?
+5. Write the formulas for rotation time and average rotational latency. What is the average rotational latency of a 10,000 RPM disk?
+6. What is the difference between access time and transfer time?
+7. Why is almost all of the time in a random disk access spent on seek and rotational latency?
+8. Compare SSDs with HDDs in terms of speed, durability, lifespan, cost, and capacity.
+9. Why do disk scheduling algorithms not help SSDs?
+10. Why is reading consecutive sectors so much faster than reading random sectors on a hard drive?
+11. What is disk bandwidth?
+12. What information does a disk I/O request contain?
+13. Describe FCFS, SSTF, SCAN, LOOK, and C-SCAN disk scheduling.
+14. Which disk scheduling algorithm can cause starvation, and why?
+15. Why does C-SCAN give more uniform wait times than SCAN?
+16. How do N-step-SCAN and FSCAN keep the disk arm from getting stuck?
+17. How does a deadline scheduler avoid starvation, and why does it favor reads over writes?

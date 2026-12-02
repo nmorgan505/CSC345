@@ -1,0 +1,79 @@
+---
+title: "The Buddy System"
+---
+
+## A compromise
+
+Fixed partitioning limits the number of processes and wastes space, and dynamic partitioning is complex to maintain and needs compaction. The **buddy system** is a reasonable compromise that **combines fixed and dynamic partitioning**.
+
+In the buddy system, memory blocks are available in sizes of $2^K$ words, where $L \le K \le U$:
+
+- $2^L$ is the **smallest** block size that is allocated.
+- $2^U$ is the **largest** block size that is allocated. Generally, $2^U$ is the size of the entire memory available for allocation.
+
+At the start, the entire space available for allocation is treated as **a single block** of size $2^U$.
+
+## Allocating a block
+
+**Requested sizes are rounded up to the nearest power of 2.** For a request of size $s$:
+
+- If $2^{U-1} < s \le 2^U$, the entire block is allocated.
+- Otherwise, the block is **split into two equal buddies** of size $2^{U-1}$.
+- If $2^{U-2} < s \le 2^{U-1}$, one of the two buddies is allocated. Otherwise, one of them is split in half again.
+- This continues until the smallest block greater than or equal to $s$ is produced and allocated.
+
+## Freeing a block
+
+When a block is freed, the system checks whether its **buddy** (the block it was split from, the other half of its parent) is also free. If it is, the two buddies are **coalesced** back into a single block of twice the size, and the check repeats one level up.
+
+## Example
+
+A 1 MB (1024 KB) block is managed with the buddy system. The following requests arrive:
+
+**A requests 100 KB.** Round up to 128 KB. Split 1024 → 512 + 512, then 512 → 256 + 256, then 256 → 128 + 128. Allocate one 128 KB block to A.
+
+```
+|  A 128  |   128   |       256       |               512               |
+```
+
+**B requests 240 KB.** Round up to 256 KB. A free 256 KB block exists, so allocate it.
+
+```
+|  A 128  |   128   |      B 256      |               512               |
+```
+
+**C requests 60 KB.** Round up to 64 KB. Split the free 128 KB block into 64 + 64 and allocate one to C.
+
+```
+|  A 128  | C 64| 64|      B 256      |               512               |
+```
+
+**D requests 250 KB.** Round up to 256 KB. Split the free 512 KB block into 256 + 256 and allocate one to D.
+
+```
+|  A 128  | C 64| 64|      B 256      |      D 256      |      256      |
+```
+
+**C is released.** C's buddy (the other 64 KB half) is free, so they coalesce into a 128 KB block. That block's buddy is A, which is still allocated, so coalescing stops.
+
+```
+|  A 128  |   128   |      B 256      |      D 256      |      256      |
+```
+
+The same history can be drawn as a binary tree, where each split creates two children:
+
+```{mermaid}
+flowchart TB
+    R["1024"] --> L1["512"]
+    R --> R1["512"]
+    L1 --> L2["256"]
+    L1 --> B["256: B"]
+    L2 --> A["128: A"]
+    L2 --> F1["128: free (C freed and merged)"]
+    R1 --> D["256: D"]
+    R1 --> F2["256: free"]
+```
+
+::: {.callout-note title="Did you know" .column-margin}
+The buddy system still has internal fragmentation (A asked for 100 KB but got 128 KB), but finding and merging buddies is very fast, because a block's buddy address can be computed directly from its own address and size. Variants of the buddy system are used by the Linux kernel to allocate physical pages.
+:::

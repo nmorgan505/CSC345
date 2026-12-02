@@ -1,0 +1,24 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 05. They are similar in style to quiz and exam questions.
+
+1. Describe the three classifications of multiprocessor systems. Which one does SMP belong to?
+2. What is synchronization granularity? List the five grain sizes from finest to coarsest, with their approximate synchronization intervals.
+3. How does a multiprocessor benefit independent parallelism?
+4. Why can coarse-grained applications run on a multiprocessor with little or no change?
+5. Why do scheduling decisions about one thread affect an entire medium-grained application?
+6. What three things does the right multiprocessor scheduling approach depend on?
+7. What are the three interrelated issues in multiprocessor scheduling?
+8. Compare static and dynamic assignment of processes to processors. What problem does static assignment cause, and how can it be solved?
+9. Describe the primary/secondary architecture. Give two advantages and two disadvantages.
+10. How does the peer architecture differ, and why does it complicate the OS?
+11. Why does the choice of process scheduling algorithm matter less on a multiprocessor than on a uniprocessor?
+12. Name and briefly describe the four approaches to multiprocessor thread scheduling.
+13. Give two advantages and three disadvantages of load sharing.
+14. Describe the three versions of load sharing.
+15. What is gang scheduling? Explain the difference between uniform and weighted gang scheduling.
+16. What kinds of applications benefit most from gang scheduling, and why?
+17. What is the main objection to dedicated processor assignment, and how is the strategy defended?
+18. Describe the rules the OS follows in dynamic scheduling when a job requests more processors.

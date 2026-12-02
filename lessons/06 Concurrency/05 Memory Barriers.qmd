@@ -1,0 +1,38 @@
+---
+title: "Memory Barriers"
+---
+
+## Peterson's algorithm on modern hardware
+
+Peterson's algorithm is correct, but it is **not guaranteed to work on modern computer architectures**. To improve performance, processors and compilers may **reorder** read and write operations that have no dependencies between them.
+
+Within a single thread, this reordering is invisible: the results are the same either way. But with multiple threads sharing data, reordering can change what other threads see. In Peterson's algorithm, the writes to `flag[i]` and `turn` don't depend on each other, so the hardware might perform them in either order, or even let a later read of `flag[j]` happen before the write to `flag[i]` is visible to the other processor. If that happens, both processes can end up in their critical sections at the same time.
+
+## Memory models
+
+How a computer architecture guarantees memory visibility is called its **memory model**. There are two broad kinds:
+
+- **Strongly ordered:** a memory modification on one processor is **immediately visible** to all other processors.
+- **Weakly ordered:** a memory modification on one processor **may not be immediately visible** to other processors.
+
+Memory models vary between processor types, so a kernel developer cannot assume a strongly ordered model.
+
+## Memory barriers
+
+A **memory barrier** (also called a *memory fence*) is an instruction that **forces any changes in memory to be propagated (made visible) to all other processors** before any later loads or stores are performed. In other words, operations before the barrier cannot be reordered with operations after it.
+
+If we place a barrier in Peterson's algorithm between the assignments in the entry section and the `while` loop, the writes are guaranteed to become visible before the process checks the other process's flag, and the algorithm works again:
+
+```c
+flag[i] = true;
+turn = j;
+memory_barrier();             // make the writes above visible before reading below
+while (flag[j] && turn == j)
+    ;
+```
+
+::: {.callout-note title="Did you know" .column-margin}
+Memory barriers are very low-level. Application programmers rarely write them directly; instead, they use locks and other synchronization tools that already contain the necessary barriers internally.
+:::
+
+Because software-only solutions like Peterson's are so fragile on real hardware, operating systems rely on **special hardware instructions** to build synchronization tools, which is the topic of the next page.

@@ -1,0 +1,27 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 08. They are similar in style to quiz and exam questions.
+
+1. Why must a program be brought into main memory before it can run? Why does the CPU stall when accessing main memory?
+2. What two competing goals must the memory manager balance in a multiprogramming system?
+3. List the five requirements of memory management.
+4. Why must processes be relocatable?
+5. How do base and limit registers provide protection? Why must the instructions that load them be privileged?
+6. Why is sharing memory useful, and what must the memory manager ensure when it allows sharing?
+7. Explain the logical organization and physical organization requirements. Why shouldn't programmers be responsible for moving data between main memory and disk?
+8. Define internal and external fragmentation and give an example of each.
+9. Compare fixed and dynamic partitioning. Which kind of fragmentation does each suffer from?
+10. What is compaction, and what does it cost?
+11. Describe the first-fit, best-fit, and next-fit placement algorithms.
+12. How does the buddy system allocate a block? How does it free one?
+13. Describe simple paging. What are pages, frames, and the page table?
+14. How is a logical address split into a page number and an offset? How is the physical address formed?
+15. With a page size of 2,048 bytes, how much internal fragmentation does a 10,000-byte process cause? What are the worst-case and average internal fragmentation for this page size?
+16. Describe simple segmentation. What does a segment table hold, and how is a logical address checked and translated?
+17. Compare paging and segmentation.
+18. What is virtual memory? List four benefits.
+19. What does the memory management unit (MMU) do?
+20. What is demand paging, and what is a page fault?
+21. For each of the six memory management techniques, state its main strength and weakness.

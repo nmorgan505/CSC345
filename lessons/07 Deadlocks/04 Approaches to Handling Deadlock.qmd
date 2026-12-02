@@ -1,0 +1,17 @@
+---
+title: "Approaches to Handling Deadlock"
+---
+
+There is **no single effective strategy** that can deal with every kind of deadlock. Instead, there are three general approaches, each with its own costs:
+
+| Approach | Idea | Cost |
+|:--|:--|:--|
+| **Prevention** | Design the system so that one of the four necessary conditions can never hold. | Often inefficient: resources sit idle or are requested long before they're needed. |
+| **Avoidance** | Allow all four conditions, but check each resource request dynamically and **refuse** any request that could lead to deadlock. | Requires advance knowledge of each process's maximum resource needs. |
+| **Detection** | Grant requests whenever possible, but **periodically check** whether a deadlock has occurred, and take action to recover if so. | Deadlocks do happen, and recovery means aborting processes or taking resources away. |
+
+The next three pages cover each approach in turn.
+
+::: {.callout-note title="Did you know" .column-margin}
+There is an unofficial fourth approach: **ignore the problem** and assume deadlocks will be rare. Many general-purpose operating systems, including Linux and Windows, largely do this for application-level resources and leave it to programmers to avoid deadlocks in their own code.
+:::

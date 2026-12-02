@@ -1,0 +1,28 @@
+---
+title: "Background"
+---
+
+## Programs must be in memory to run
+
+A program is stored on disk, but the CPU can only execute instructions and access data that are in **main memory** (and in its own registers). So before a program can run, it must be brought from disk into main memory and placed within a process.
+
+The CPU can access main memory and its registers directly, but there is a big difference in speed:
+
+- **Registers** can be accessed in **one CPU clock cycle** or less.
+- **Main memory** can take **many cycles**. While the CPU waits for memory, it **stalls**: it has nothing to do.
+- **Cache** sits between main memory and the CPU registers to reduce these stalls, as we saw in Lesson 01.
+
+## Sharing memory
+
+Main memory must hold the operating system **and** the various user processes at the same time. Because it is a limited and heavily used resource, it should be allocated as **efficiently** as possible.
+
+In a multiprogramming system, the OS has two goals that pull in opposite directions:
+
+- Keep **enough processes** in memory that there is always a reasonable supply of ready processes to keep the processor busy.
+- Leave **enough free space** to bring in new processes when they are created.
+
+The part of the OS that handles this is the **memory manager**. The rest of this lesson looks at what it must provide and the techniques it can use.
+
+::: {.callout-note title="Did you know" .column-margin}
+A modern CPU can execute hundreds of instructions in the time it takes to fetch one value from main memory that isn't in the cache. That gap is why memory management and caching matter so much to performance.
+:::

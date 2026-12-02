@@ -1,0 +1,49 @@
+---
+title: "Virtual Memory"
+---
+
+## Not all of a process has to be in memory
+
+In simple paging and simple segmentation, **all** of a process's pages or segments must be loaded into memory before it can run. But most programs don't use all of their code and data all the time: error-handling routines are rarely run, arrays are often declared larger than needed, and some features are used only occasionally.
+
+**Virtual memory** is the **separation of user logical memory from physical memory**. With virtual memory:
+
+- **Only part of a process needs to be in main memory** for it to execute.
+- The **logical address space can be much larger** than the physical memory available.
+- **Process creation is more efficient**, since a new process doesn't need to be fully loaded before it starts.
+- **Less I/O** is needed to load or swap processes, since only the parts in use are moved.
+- More processes fit in memory at once, giving a **higher degree of multiprogramming** and concurrency.
+
+## Virtual address spaces
+
+A process's **virtual address space** is its logical view of memory. It usually starts at address 0 and continues in contiguous addresses to the end of the space.
+
+Physical memory, meanwhile, is divided into **frames**, and the frames assigned to a process **don't have to be contiguous**. The **memory management unit (MMU)**, a piece of hardware, **maps logical (virtual) addresses to physical addresses** at run time, using the page tables maintained by the OS.
+
+## Implementing virtual memory
+
+Virtual memory is usually implemented in one of two ways:
+
+- **Demand paging:**
+  - Load **only the pages** a process actually needs in order to run.
+  - As the process runs and references other pages, **load them when they are needed** (on demand), and **swap out** pages that are no longer being used.
+  - If a process references a page that isn't in memory, the hardware raises a **page fault**, and the OS loads the page from disk and restarts the instruction.
+  - This gives a significant increase in efficiency, at the cost of increased complexity.
+- **Demand segmentation:** the same idea, applied to segments instead of pages.
+
+With **virtual memory paging**, there is **no external fragmentation**, a **higher degree of multiprogramming**, and a **large virtual address space**, but at the cost of the overhead of more complex memory management. **Virtual memory segmentation** has the same benefits, with **no internal fragmentation**.
+
+::: {.callout-note title="Did you know" .column-margin}
+Virtual memory works for the same reason caching does: the **principle of locality**. At any moment, a process is usually using only a small set of its pages, so keeping just those pages in memory is enough for it to run at nearly full speed.
+:::
+
+## Summary of memory management techniques
+
+| Technique | Description | Strengths | Weaknesses |
+|:--|:--|:--|:--|
+| **Fixed partitioning** | Memory is divided into static partitions at system generation time. A process may be loaded into a partition of equal or greater size. | Simple to implement; little OS overhead | Internal fragmentation; maximum number of active processes is fixed |
+| **Dynamic partitioning** | Partitions are created dynamically, each exactly the size of the process loaded into it. | No internal fragmentation; more efficient use of memory | External fragmentation; compaction wastes processor time |
+| **Simple paging** | Memory is divided into equal-size frames; each process into pages of the same size. All of a process's pages are loaded into available, not necessarily contiguous, frames. | No external fragmentation | A small amount of internal fragmentation |
+| **Simple segmentation** | Each process is divided into segments. All segments are loaded into dynamic partitions that need not be contiguous. | No internal fragmentation; better utilization and less overhead than dynamic partitioning | External fragmentation |
+| **Virtual memory paging** | As simple paging, but not all pages need to be loaded; nonresident pages are brought in automatically when needed. | No external fragmentation; higher degree of multiprogramming; large virtual address space | Overhead of complex memory management |
+| **Virtual memory segmentation** | As simple segmentation, but not all segments need to be loaded; nonresident segments are brought in automatically when needed. | No internal fragmentation; higher degree of multiprogramming; large virtual address space; protection and sharing support | Overhead of complex memory management |

@@ -1,0 +1,80 @@
+---
+title: "Disk Scheduling Algorithms"
+---
+
+## The running example
+
+To compare the algorithms, we'll use the same queue of requests for each one. The disk has cylinders numbered **0 to 200**, the head is currently at **cylinder 53**, and it is **moving upward** (toward higher numbers). The queue of requests, in the order they arrived, is:
+
+**98, 183, 37, 122, 14, 124, 65, 67**
+
+For each algorithm, we measure the **total head movement**: the total number of cylinders the head travels. Less movement means less seek time.
+
+## FCFS
+
+**First-come, first-served (FCFS)**, or FIFO, services the requests **in the order they arrive**. It is simple and fair, but it pays no attention to where the head is, so it can make the arm swing wildly back and forth.
+
+**Order:** 53 → 98 → 183 → 37 → 122 → 14 → 124 → 65 → 67
+
+**Total head movement:** 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = **640 cylinders**
+
+## SSTF
+
+**Shortest service time first (SSTF)** always selects the request that requires the **least movement of the disk arm** from its current position: always the minimum seek time.
+
+**Order:** 53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183
+
+**Total head movement:** 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = **236 cylinders**
+
+SSTF is common and has a natural appeal, with good performance. But it can cause **starvation**: if new requests keep arriving near the head, a request far away might never be serviced. And it isn't optimal; in this example, going from 53 down to 37 and 14 first and then up to 183 would total only 208.
+
+## SCAN
+
+In **SCAN**, the arm starts at its current position and moves toward **one end** of the disk, servicing requests as it reaches them. When it gets to the end, it **reverses direction** and services requests on the way back. This is sometimes called the **elevator algorithm**, because it works like an elevator going up and then down.
+
+**Order:** 53 → 65 → 67 → 98 → 122 → 124 → 183 → (200) → 37 → 14
+
+**Total head movement:** (200 − 53) + (200 − 14) = 147 + 186 = **333 cylinders**
+
+### LOOK
+
+An optimized version of SCAN, called **LOOK**, only goes as far as the **last request** in each direction before reversing, instead of going all the way to the end of the disk.
+
+**Order:** 53 → 65 → 67 → 98 → 122 → 124 → 183 → 37 → 14
+
+**Total head movement:** (183 − 53) + (183 − 14) = 130 + 169 = **299 cylinders**
+
+## C-SCAN
+
+**Circular SCAN (C-SCAN)** provides a **more uniform wait time** than SCAN. The head moves from one end of the disk to the other, servicing requests along the way. When it reaches the end, it **immediately returns to the beginning** of the disk **without servicing any requests** on the return trip, then starts again. It treats the cylinders as a **circular list** that wraps around from the last cylinder to the first.
+
+**Order:** 53 → 65 → 67 → 98 → 122 → 124 → 183 → (200) → (0) → 14 → 37
+
+**Total head movement:** (200 − 53) + (200 − 0) + (37 − 0) = 147 + 200 + 37 = **384 cylinders**
+
+::: {.callout-important title="Course convention"}
+For C-SCAN, **include the return trip** (from the last cylinder back to cylinder 0) in the total head movement, as shown above.
+:::
+
+Why use C-SCAN if it moves the head farther? With SCAN, when the head reverses at one end, the requests just behind it were serviced very recently, while the requests at the far end have been waiting the longest. C-SCAN always sweeps in the same direction, so every cylinder waits about the same amount of time between visits.
+
+## N-step-SCAN and FSCAN
+
+With SSTF, SCAN, and C-SCAN, the arm can get "stuck": if one or more processes keep making requests to the same track, the arm may not move on for a long time. Two variations prevent this:
+
+- **N-step-SCAN** segments the request queue into **subqueues of length N**. Subqueues are processed one at a time, each using SCAN. While one subqueue is being processed, **new requests are added to some other queue**. If fewer than N requests are available at the end of a scan, all of them are processed with the next scan.
+- **FSCAN** uses **two subqueues**. When a scan begins, all of the pending requests are in one queue, and the other is empty. During the scan, **all new requests go into the other queue**, so service of new requests is deferred until all of the old requests have been processed. Then the queues swap roles.
+
+## Choosing an algorithm
+
+| Algorithm | Selection | Notes |
+|:--|:--|:--|
+| FCFS | Order of arrival | Fair and simple; poor performance |
+| SSTF | Shortest seek from current position | Good performance and common; can starve distant requests |
+| SCAN / LOOK | Sweep back and forth | Better for heavy disk loads; less starvation |
+| C-SCAN | Sweep in one direction, then return | More uniform wait times than SCAN |
+| N-step-SCAN / FSCAN | SCAN on batches of requests | Prevent the arm from getting stuck |
+
+- **SSTF** is common and has natural appeal and good performance.
+- **SCAN** and **C-SCAN** perform better on systems that place a **heavy load** on the disk, and are less likely to cause starvation.
+- To avoid starvation entirely, Linux has used a **deadline scheduler**, which keeps **separate read and write queues** and gives **reads priority**, because processes are more likely to block waiting for a read than for a write. Each request also gets a deadline, and a request that has waited too long is serviced next regardless of its position.

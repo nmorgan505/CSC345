@@ -1,0 +1,61 @@
+---
+title: "Segmentation"
+---
+
+## Dividing a program by meaning
+
+Paging divides a process into equal-sized pieces without regard to what is in them. **Segmentation** instead divides a process into **segments** that match the way the program is logically organized: a code segment, a data segment, a stack segment, segments for individual modules or arrays, and so on. Segments can be of **different lengths**.
+
+In **simple segmentation**, a process is loaded by loading **all** of its segments into dynamic partitions, which **do not need to be contiguous** with each other.
+
+- **Strengths:**
+  - **No internal fragmentation**, since each segment gets exactly the space it needs.
+  - **Improved memory utilization and reduced overhead** compared with dynamic partitioning, since a process doesn't need one large contiguous block.
+  - It matches the **logical organization** requirement: each segment can be given its own protection (read-only, execute-only, etc.) and can be shared as a unit.
+- **Weakness:** because segments vary in size, **external fragmentation** is still possible, as with dynamic partitioning.
+
+## Segment addressing
+
+A logical address in a segmented system consists of two parts:
+
+- A **segment number** $s$, and
+- An **offset** $d$ within that segment.
+
+Each process has a **segment table**. Each entry holds:
+
+- The segment's **base**: the starting physical address of the segment.
+- The segment's **limit**: its length.
+
+To translate a logical address $(s, d)$:
+
+1. Look up entry $s$ in the segment table.
+2. Check that $d < \text{limit}$. If not, the address is **illegal** and the hardware traps to the OS.
+3. Otherwise, the physical address is $\text{base} + d$.
+
+### Example
+
+| Segment | Base | Limit |
+|:--:|:--:|:--:|
+| 0 | 1400 | 1000 |
+| 1 | 6300 | 400 |
+| 2 | 4300 | 400 |
+
+| Logical address $(s, d)$ | Check | Physical address |
+|:--:|:--|:--:|
+| (2, 53) | 53 < 400 ✓ | 4300 + 53 = **4353** |
+| (0, 852) | 852 < 1000 ✓ | 1400 + 852 = **2252** |
+| (1, 500) | 500 < 400 ✗ | **trap**: offset beyond the end of segment 1 |
+
+## Paging vs. segmentation
+
+| | Paging | Segmentation |
+|:--|:--|:--|
+| Piece size | Fixed (page size) | Variable (segment length) |
+| Visible to programmer? | No | Usually yes |
+| Internal fragmentation | Small (last page) | None |
+| External fragmentation | None | Possible |
+| Address | (page, offset) | (segment, offset) |
+
+::: {.callout-note title="Did you know" .column-margin}
+Some systems combine the two: each segment is itself divided into pages. This gives the logical organization of segmentation with the fragmentation-free allocation of paging.
+:::

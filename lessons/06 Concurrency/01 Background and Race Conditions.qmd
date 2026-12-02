@@ -1,0 +1,91 @@
+---
+title: "Background and Race Conditions"
+---
+
+## Concurrency is everywhere
+
+Operating system design is largely concerned with managing processes and threads in three settings:
+
+- **Multiprogramming:** managing multiple processes within a **uniprocessor** system.
+- **Multiprocessing:** managing multiple processes within a **multiprocessor** system.
+- **Distributed processing:** managing multiple processes executing on **multiple, separate computer systems**.
+
+In all three, processes run **concurrently**. A process may be interrupted at any point in its execution, with its work only partially done, and another process may run before it continues. On a multiprocessor, two processes may literally run at the same instant.
+
+That is fine when processes don't share anything. But **concurrent access to shared data may result in data inconsistency**. Maintaining consistent data requires mechanisms that ensure the orderly execution of cooperating processes.
+
+## Race conditions
+
+A **race condition** occurs when multiple processes or threads read and write the same shared data items, and the **final result depends on the order in which their instructions execute**.
+
+It is called a race because the processes are effectively racing each other. The "loser" of the race, the process that updates the data **last**, determines the final value.
+
+### Example: next_available_pid
+
+Suppose processes P0 and P1 both call `fork()` at about the same time. The kernel keeps a variable, `next_available_pid`, holding the next unused process ID. Each call to `fork()` reads the variable, gives that PID to the new child, and increments it.
+
+If P0 reads `next_available_pid` and, before it can increment the variable, P1 also reads it, **both children get the same PID**. Unless there is a mechanism that prevents P0 and P1 from accessing `next_available_pid` at the same time, this can happen.
+
+### Example: a shared counter
+
+Here two threads each add 1 to a shared counter 100,000 times. The correct final value is 200,000.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+
+int counter = 0;   // shared by both threads
+
+void *increment(void *arg) {
+    for (int i = 0; i < 100000; i++) {
+        counter++;
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t1, t2;
+
+    pthread_create(&t1, NULL, increment, NULL);
+    pthread_create(&t2, NULL, increment, NULL);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+
+    printf("Final counter: %d\n", counter);
+    return 0;
+}
+```
+
+Run it several times, and you will often get a **different, smaller** number each time, for example:
+
+```
+Final counter: 137462
+```
+
+### Why it happens
+
+The single C statement `counter++` is not one machine instruction. It is really three:
+
+```
+register = counter        (load)
+register = register + 1   (add)
+counter  = register       (store)
+```
+
+If the threads' instructions interleave like this, one increment is lost:
+
+| Step | Thread 1 | Thread 2 | `counter` |
+|:--:|:--|:--|:--:|
+| 1 | load counter (5) into its register | | 5 |
+| 2 | | load counter (5) into its register | 5 |
+| 3 | add 1 → 6 | | 5 |
+| 4 | | add 1 → 6 | 5 |
+| 5 | store 6 | | 6 |
+| 6 | | store 6 | **6** |
+
+Two increments happened, but the counter only went up by one. The lines of code that touch `counter` need to be protected so that only one thread at a time can run them. Those lines are a **critical section**, which is the subject of the next pages.
+
+::: {.callout-note title="Did you know" .column-margin}
+Race conditions are dangerous precisely because they are *intermittent*. The program may give the right answer hundreds of times in testing and then fail in production, when the timing happens to be different.
+:::

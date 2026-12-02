@@ -1,0 +1,57 @@
+---
+title: "Deadlock Detection and Recovery"
+---
+
+## Deadlock detection
+
+Prevention and avoidance are both conservative: they limit how resources can be used in order to make deadlock impossible. **Deadlock detection** takes the opposite approach:
+
+- **Allow** the system to enter a deadlocked state. Resource requests are granted whenever possible.
+- Periodically run a **detection algorithm** to determine whether a deadlock has occurred.
+- If one has, use a **recovery scheme** to eliminate it.
+
+### How often to check
+
+A check for deadlock can be made **as frequently as every resource request**, or **less often**, depending on how likely a deadlock is to occur.
+
+- Checking on every request detects deadlocks early, and the algorithm is relatively simple, because it only needs to look at changes since the last check. But checking that often uses a lot of processor time.
+- Checking less often (for example, once an hour, or whenever CPU utilization drops suspiciously low) is cheaper, but deadlocks can go undetected for a while, and when one is found it may be hard to tell which process "caused" it.
+
+### The detection algorithm
+
+For resources with a **single instance** each, detection amounts to looking for a **cycle** in the resource allocation graph (or a simplified *wait-for graph* containing only processes).
+
+For resources with **multiple instances**, a detection algorithm very similar to the banker's safety algorithm is used. The difference is that instead of each process's maximum future **Need**, it uses each process's current **Request** (what it is waiting for right now). Any process that cannot be marked as able to finish at the end of the algorithm is **deadlocked**.
+
+## Recovery
+
+Once a deadlock is detected, the OS needs to break it. The possible approaches, roughly from most to least drastic, are:
+
+1. **Abort all deadlocked processes.** This is one of the most common solutions in operating systems. It certainly breaks the deadlock, but all of the work those processes did is lost.
+2. **Abort deadlocked processes one at a time** until the deadlock cycle no longer exists. After each abort, the detection algorithm is run again to see whether the deadlock is gone.
+3. **Back up each deadlocked process to a previously saved checkpoint** and restart it from there. This requires that the system support rollback and restart. The original deadlock may recur, but because of the nondeterminism of concurrent processing, it usually won't.
+4. **Successively preempt resources** from processes until the deadlock no longer exists. A process that has a resource preempted must be rolled back to a point before it acquired that resource.
+
+### Choosing a victim
+
+When processes are aborted (or resources preempted) one at a time, the OS has to choose which one to sacrifice. It should pick the one that costs the least. Factors it may consider include:
+
+- The **priority** of the process.
+- How much **computation time** it has already used (how much work would be lost).
+- How much **time remaining** it needs to finish.
+- How many and what kind of **resources** it has used.
+- How many more **resources it needs** to complete.
+- How many **processes would need to be terminated** in total.
+- Whether the process is **interactive or batch**.
+
+::: {.callout-note title="Did you know" .column-margin}
+If the same process is always chosen as the victim, it may never finish, which is a form of **starvation**. A common fix is to include the number of times a process has been rolled back in the cost factor.
+:::
+
+## Comparing the approaches
+
+| Approach | Resource allocation policy | Advantages | Disadvantages |
+|:--|:--|:--|:--|
+| **Prevention** | Conservative; resources may be under-committed | Works well for processes that do a single burst of activity; no run-time computation needed | Inefficient; delays process start; resources may be requested long before they're needed |
+| **Avoidance** | Midway between detection and prevention | No preemption necessary; less restrictive than prevention | Future resource requirements must be known in advance; processes can be blocked for long periods |
+| **Detection** | Very liberal; requests granted whenever possible | Never delays process start; allows online handling of deadlock | Deadlocks do happen; recovery causes lost work (aborts or preemption) |

@@ -1,0 +1,29 @@
+---
+title: "Classifications of Multiprocessor Systems"
+---
+
+Multiprocessor systems are usually placed in one of three categories:
+
+## Loosely coupled (distributed) systems
+
+A **loosely coupled** or **distributed** multiprocessor, sometimes called a *cluster*, consists of a collection of relatively autonomous systems. **Each processor has its own main memory and I/O channels.** The processors communicate over a network rather than through shared memory.
+
+## Functionally specialized processors
+
+In a system with **functionally specialized processors**, there is one **primary, general-purpose processor**, and one or more **specialized processors** that are controlled by it and provide services to it. An I/O processor or a graphics processor (GPU) working on behalf of the main CPU is an example.
+
+## Tightly coupled multiprocessors
+
+A **tightly coupled multiprocessor** consists of a set of processors that **share a common main memory** and are under the **integrated control of a single operating system**.
+
+**Symmetric multiprocessing (SMP)** is the most common modern example. In an SMP system, all processors are peers: each has equal access to memory and I/O, and the OS can run on any of them. A multicore laptop or desktop is an SMP system.
+
+| Type | Memory | Control |
+|:--|:--|:--|
+| Loosely coupled / distributed | Each processor has its own | Separate systems, connected by a network |
+| Functionally specialized | Primary processor's memory; specialized processors serve it | Primary processor controls the others |
+| Tightly coupled (SMP) | Shared by all processors | One OS, integrated control |
+
+::: {.callout-note title="Did you know" .column-margin}
+The rest of this lesson focuses on **tightly coupled** systems, since that is where the OS scheduler has to decide how to share processes and threads among processors that all see the same memory.
+:::

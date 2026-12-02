@@ -1,0 +1,67 @@
+---
+title: "Resource Allocation Graphs"
+---
+
+## The graph
+
+A **resource allocation graph** is a directed graph that describes the current allocation of resources to processes. It has a set of vertices $V$ and a set of edges $E$.
+
+The vertices $V$ are partitioned into two types:
+
+- $P = \{P_1, P_2, \ldots, P_n\}$, the set of all **processes**, drawn as circles.
+- $R = \{R_1, R_2, \ldots, R_m\}$, the set of all **resource types**, drawn as rectangles. Each instance of a resource type is drawn as a dot inside its rectangle.
+
+The edges $E$ are also of two types:
+
+- A **request edge** $P_i \rightarrow R_j$ means process $P_i$ has requested an instance of resource type $R_j$ and is waiting for it.
+- An **assignment edge** $R_j \rightarrow P_i$ means an instance of resource type $R_j$ has been allocated to process $P_i$.
+
+When a request is granted, the request edge is turned around into an assignment edge. When the process releases the resource, the assignment edge is removed.
+
+## Example 1: no cycle
+
+```{mermaid}
+flowchart LR
+    R1["R1 (1 instance)"] --> P1((P1))
+    P1 --> R2["R2 (1 instance)"]
+    R2 --> P2((P2))
+```
+
+$P_1$ holds $R_1$ and is waiting for $R_2$, which $P_2$ holds. There is **no cycle**. $P_2$ will eventually finish and release $R_2$, and then $P_1$ can continue. **No deadlock.**
+
+## Example 2: a cycle with single instances
+
+```{mermaid}
+flowchart LR
+    R1["R1 (1 instance)"] --> P1((P1))
+    P1 --> R2["R2 (1 instance)"]
+    R2 --> P2((P2))
+    P2 --> R1
+```
+
+$P_1$ holds $R_1$ and wants $R_2$. $P_2$ holds $R_2$ and wants $R_1$. There is a cycle, $P_1 \rightarrow R_2 \rightarrow P_2 \rightarrow R_1 \rightarrow P_1$, and each resource has only one instance. **Deadlock.**
+
+## Example 3: a cycle with multiple instances
+
+```{mermaid}
+flowchart LR
+    R1["R1 (2 instances)"] --> P1((P1))
+    R1 --> P3((P3))
+    P1 --> R2["R2 (2 instances)"]
+    R2 --> P2((P2))
+    R2 --> P4((P4))
+    P2 --> R1
+```
+
+There is a cycle, $P_1 \rightarrow R_2 \rightarrow P_2 \rightarrow R_1 \rightarrow P_1$. But $R_1$ has a second instance held by $P_3$, and $R_2$ has a second instance held by $P_4$. Neither $P_3$ nor $P_4$ is waiting for anything, so when one of them finishes and releases its instance, the cycle is broken. **No deadlock**, even though there is a cycle.
+
+## Basic facts
+
+- If the graph contains **no cycles**, then **no process is deadlocked**.
+- If the graph contains a **cycle**:
+  - If each resource type in the cycle has **only one instance**, then there **is a deadlock**.
+  - If the resource types have **several instances**, then there is the **possibility** of a deadlock, but not a certainty.
+
+::: {.callout-note title="Did you know" .column-margin}
+For single-instance resources, deadlock detection reduces to finding a cycle in a graph, which can be done efficiently. With multiple instances, a cycle is not enough to decide, and an algorithm like the one on the detection page is needed.
+:::

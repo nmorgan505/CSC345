@@ -1,0 +1,74 @@
+---
+title: "Requirements of Memory Management"
+---
+
+A memory management system is meant to satisfy five requirements: **relocation**, **protection**, **sharing**, **logical organization**, and **physical organization**.
+
+## Relocation
+
+- Programmers typically **don't know in advance** which other programs will be in memory when their program runs, or where in memory their program will be placed.
+- To maximize processor utilization, active processes need to be **swapped in and out** of main memory.
+- Requiring that a process be placed back in the **same memory region** each time it is swapped in would be severely limiting.
+
+So a process must be able to be **relocated**: moved to a different area of memory when it is swapped back in. This means the memory references in a program (addresses of instructions and data) must be translated into actual physical addresses at run time, reflecting wherever the program currently sits.
+
+## Protection
+
+Each process must be **protected against unwanted interference** by other processes, whether accidental or intentional. A process must only be able to access addresses **within its own address space**.
+
+One simple way to provide this protection is with a pair of registers:
+
+- The **base register** holds the smallest legal physical address for the process.
+- The **limit register** holds the size of the range of legal addresses.
+
+Together they define the process's address space.
+
+### Hardware address protection
+
+Because a program's addresses can't all be checked in advance (they may be computed at run time), the check must happen in **hardware, at run time**. The CPU checks **every memory access generated in user mode** to make sure it is between the base and the base plus limit for that process:
+
+```{mermaid}
+flowchart LR
+    A["CPU generates address"] --> B{"address ≥ base?"}
+    B -- no --> T["Trap to OS: addressing error"]
+    B -- yes --> C{"address < base + limit?"}
+    C -- no --> T
+    C -- yes --> M["Access memory"]
+```
+
+The instructions that load the base and limit registers are **privileged**: only the OS, running in kernel mode, can change them. Otherwise, a user program could simply widen its own limits.
+
+::: {.callout-note title="Did you know" .column-margin}
+The base register is also called the **relocation register**, because adding it to every address a program generates is one simple way to implement relocation as well as protection.
+:::
+
+## Sharing
+
+It is often advantageous to allow several processes to access the **same copy** of a program or data, rather than each having its own separate copy. For example, if many users are running the same editor, it saves a great deal of memory to keep only one copy of the editor's code in memory.
+
+Memory management must therefore allow **controlled access to shared areas** of memory, without compromising the protection described above.
+
+## Logical organization
+
+Main memory is organized as a **linear**, one-dimensional address space: a sequence of bytes or words. But most programs are not written that way:
+
+- Programs are written as **modules**.
+- Modules can be written and compiled **independently**.
+- Different modules may need **different degrees of protection**: read-only, execute-only, read/write.
+- Modules may be **shared** among processes.
+
+So even though we think of memory as linear, a program made of independent modules may not be allocated memory in one linear block. Memory management works best if it can deal with programs in terms of their modules. Segmentation, which we will see later in this lesson, does this directly.
+
+## Physical organization
+
+Computer memory is organized into at least two levels:
+
+- **Main memory** (primary storage, RAM): fast but relatively expensive and **volatile**.
+- **Secondary storage** (disk): slower and cheaper, larger, and **nonvolatile**, used for long-term storage.
+
+The flow of information between main memory and secondary storage is a **major system concern**, and one of the main limiting factors on system speed. The responsibility for organizing that flow should **not** be left to individual programmers, because:
+
+- The memory available for a program and its data **may be insufficient**. One old technique, **overlaying**, let different modules be assigned to the same region of memory at different times, but it is time-consuming and error-prone to program.
+- In a multiprogramming environment, the programmer **does not know** at the time of coding **how much space will be available** or where that space will be.
+
+Moving information between the two levels of memory is therefore a responsibility of the operating system.

@@ -1,0 +1,58 @@
+---
+title: "Design Issues and Processor Assignment"
+---
+
+## Design issues
+
+The right approach to multiprocessor scheduling depends on:
+
+- The **granularity** of the applications,
+- The **speed** and needs of the applications, and
+- The **number of processors** available.
+
+Scheduling on a multiprocessor involves three interrelated issues:
+
+1. The **assignment of processes to processors**.
+2. The use of **multiprogramming on each individual processor**.
+3. The actual **dispatching** of a process (which is separate from, but linked to, its assignment).
+
+## Static and dynamic assignment
+
+If we assume all processors are equal, the simplest approach is to treat them as a **pooled resource** and assign processes to processors on demand. The question is whether that assignment is permanent.
+
+### Static assignment
+
+With **static assignment**, a process is permanently assigned to one processor from activation until it terminates. Each processor keeps its own short-term queue.
+
+- **Advantages:** There may be less overhead in the scheduling function, since the processor assignment is made once and for all. It also allows **group (gang) scheduling**, which we will see later in this lesson.
+- **Disadvantage: load imbalance.** One processor can sit idle with an empty queue while another processor has a backlog.
+
+### Dynamic assignment
+
+To avoid load imbalance, the simplest solution is to use **one common queue** shared by all processors. Each process is then scheduled on whichever processor is available, so over its lifetime a process may run on different processors at different times. This is **dynamic assignment**. A middle ground is **dynamic load balancing**, in which processes are sometimes moved from busy processors' queues to idle ones.
+
+## Who runs the kernel? Two architectures
+
+Whether assignment is static or dynamic, the OS has to decide which processor does the scheduling. There are two approaches.
+
+### Primary/secondary architecture
+
+In a **primary/secondary** architecture (also called master/slave), key kernel functions always run on one particular processor, the **primary**. The primary is responsible for scheduling for all of the processors. The **secondary** processors only run user programs and send requests for OS services to the primary. Think of the primary as the brain and the secondaries as the arms and legs.
+
+- **Advantages:**
+  - It is **simple** and requires very little change to an existing multiprogrammed uniprocessor OS.
+  - **Conflict resolution is simplified**, since one processor controls all memory and I/O resources.
+- **Disadvantages:**
+  - **Single point of failure.** If the primary fails, the whole system fails.
+  - **Performance bottleneck.** The primary can become overloaded. If many small processes need scheduling at once, it can take the primary longer to hand each one to a processor than it takes that processor to run it.
+
+### Peer architecture
+
+In a **peer** architecture, the **kernel can execute on any processor**, and **each processor does its own scheduling** from the pool of available processes.
+
+- This removes the single point of failure and the bottleneck.
+- But it **complicates the OS**. The OS must make sure that two processors never choose the same process, and that processes are not lost from the queue. Kernel data structures shared by all processors must be protected with synchronization.
+
+::: {.callout-note title="Did you know" .column-margin}
+Modern SMP operating systems like Linux and Windows use the peer approach, with each core scheduling for itself. A lot of kernel complexity goes into making the shared scheduling data structures safe for many cores to use at once.
+:::

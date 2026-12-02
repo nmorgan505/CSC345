@@ -1,0 +1,26 @@
+---
+title: "Review Questions"
+---
+
+Use these questions to check your understanding of Lesson 07. They are similar in style to quiz and exam questions.
+
+1. Describe the dining philosophers problem and explain how it can deadlock.
+2. Define deadlock. Why is it permanent?
+3. List and explain the four conditions for deadlock. Show how each one holds in the dining philosophers problem.
+4. Describe the system model: resource types, instances, and the request–use–release sequence.
+5. What is the difference between reusable and consumable resources? Give two examples of each.
+6. What do request edges and assignment edges represent in a resource allocation graph?
+7. If a resource allocation graph has no cycle, what can you conclude? What if it has a cycle and every resource has one instance? What if resources have multiple instances?
+8. Compare the three general approaches to handling deadlock.
+9. Why can't mutual exclusion generally be disallowed?
+10. How can hold and wait be prevented, and what are the drawbacks?
+11. Describe two ways to prevent the no-preemption condition. For what kinds of resources does this work?
+12. How does a linear ordering of resource types prevent circular wait? Use it to fix the dining philosophers.
+13. What is a safe state? Is every unsafe state deadlocked?
+14. Define the Available, Max, Allocation, and Need data structures in the banker's algorithm.
+15. Describe the steps of the safety algorithm.
+16. Describe the steps of the resource-request algorithm.
+17. List the restrictions of deadlock avoidance.
+18. What is the trade-off in deciding how often to run a deadlock detection algorithm?
+19. List four ways to recover from deadlock.
+20. What factors might the OS consider when choosing which process to abort?

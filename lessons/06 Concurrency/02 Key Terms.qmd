@@ -1,0 +1,29 @@
+---
+title: "Key Terms"
+---
+
+The following terms come up throughout the rest of this lesson and the next one.
+
+**Atomic operation.** A function or action implemented as a sequence of one or more instructions that **appears to be indivisible**: no other process can see an intermediate state or interrupt the operation. The sequence is guaranteed to execute as a group, or not at all, with no visible effect on the system state. Atomicity guarantees isolation from concurrent processes.
+
+**Critical section.** A section of code within a process that requires access to shared resources and that **must not be executed while another process is in a corresponding section of code**.
+
+**Mutual exclusion.** The requirement that when one process is in a critical section that accesses shared resources, **no other process may be in a critical section that accesses any of those same resources**.
+
+**Race condition.** A situation in which multiple threads or processes read and write a shared data item and the **final result depends on the relative timing** of their execution.
+
+**Deadlock.** A situation in which two or more processes are unable to proceed because **each is waiting for one of the others** to do something.
+
+**Livelock.** A situation in which two or more processes continuously change their state in response to changes in the other process(es) **without doing any useful work**. For example, two processes each try to acquire the same pair of locks, see that the other holds one, politely release theirs, and retry, over and over, so that neither ever makes progress.
+
+**Starvation.** A situation in which a runnable process is **overlooked indefinitely** by the scheduler. Although it is able to proceed, it is never chosen.
+
+::: {.callout-note title="Did you know" .column-margin}
+Deadlock and livelock look different from the outside: deadlocked processes are blocked and doing nothing, while livelocked processes are busy running, but neither kind gets any real work done.
+:::
+
+| Term | Processes running? | Making progress? |
+|:--|:--|:--|
+| Deadlock | No (blocked, waiting on each other) | No |
+| Livelock | Yes (constantly reacting to each other) | No |
+| Starvation | One process is ready but never chosen | Others are; it is not |

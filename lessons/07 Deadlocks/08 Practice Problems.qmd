@@ -1,0 +1,99 @@
+---
+title: "Practice Problems"
+---
+
+Work each problem by hand first, then expand the answer to check your work.
+
+## Problem 1
+
+A system has three resource types with **total** instances $A = 9$, $B = 3$, $C = 6$. The current state is:
+
+| Process | Allocation (A B C) | Max (A B C) |
+|:--:|:--:|:--:|
+| $P_0$ | 1 0 0 | 3 2 2 |
+| $P_1$ | 6 1 2 | 6 1 3 |
+| $P_2$ | 2 1 1 | 3 1 4 |
+| $P_3$ | 0 0 2 | 4 2 2 |
+
+a. Compute the **Available** vector and the **Need** matrix.
+
+b. Is the system in a safe state? If so, give a safe sequence.
+
+c. $P_0$ requests (0, 1, 0). Should the request be granted?
+
+d. Starting again from the original state, $P_2$ requests (0, 0, 1). Should the request be granted?
+
+::: {.callout-tip title="Answer: (a)" collapse="true"}
+Available = Total − (sum of Allocation) = (9, 3, 6) − (9, 2, 5) = **(0, 1, 1)**.
+
+| Process | Need (A B C) |
+|:--:|:--:|
+| $P_0$ | 2 2 2 |
+| $P_1$ | 0 0 1 |
+| $P_2$ | 1 0 3 |
+| $P_3$ | 4 2 0 |
+:::
+
+::: {.callout-tip title="Answer: (b)" collapse="true"}
+| Step | Process | Need ≤ Work? | Work after |
+|:--:|:--:|:--|:--:|
+| start | | | (0, 1, 1) |
+| 1 | $P_1$ | (0,0,1) ≤ (0,1,1) ✓ | (6, 2, 3) |
+| 2 | $P_2$ | (1,0,3) ≤ (6,2,3) ✓ | (8, 3, 4) |
+| 3 | $P_3$ | (4,2,0) ≤ (8,3,4) ✓ | (8, 3, 6) |
+| 4 | $P_0$ | (2,2,2) ≤ (8,3,6) ✓ | (9, 3, 6) |
+
+**Safe**, with safe sequence $\langle P_1, P_2, P_3, P_0 \rangle$. (Other orders after $P_1$ also work; $P_1$ must go first, because it is the only process whose Need fits in Available.)
+:::
+
+::: {.callout-tip title="Answer: (c)" collapse="true"}
+(0, 1, 0) ≤ Need₀ = (2, 2, 2) ✓ and ≤ Available = (0, 1, 1) ✓.
+
+Pretend to grant it: Available = (0, 0, 1), Allocation₀ = (1, 1, 0), Need₀ = (2, 1, 2).
+
+Safety check: $P_1$ (0,0,1) fits → Work = (6, 1, 3); $P_0$ (2,1,2) fits → (7, 2, 3); $P_2$ (1,0,3) fits → (9, 3, 4); $P_3$ (4,2,0) fits → (9, 3, 6). The new state is **safe**, so the request is **granted**.
+:::
+
+::: {.callout-tip title="Answer: (d)" collapse="true"}
+(0, 0, 1) ≤ Need₂ = (1, 0, 3) ✓ and ≤ Available = (0, 1, 1) ✓.
+
+Pretend to grant it: Available = (0, 1, 0), Need₂ = (1, 0, 2).
+
+Safety check: no process's Need fits in (0, 1, 0). In particular, $P_1$ needs one more C, which is no longer available. The new state is **unsafe**, so the request is **denied** and $P_2$ must wait, even though the resource is free.
+:::
+
+## Problem 2
+
+For each resource allocation graph described below, state whether the system is deadlocked, might be deadlocked, or is definitely not deadlocked.
+
+a. $P_1$ holds $R_1$ and requests $R_2$. $P_2$ holds $R_2$. Each resource has one instance.
+
+b. $P_1$ holds $R_1$ and requests $R_2$. $P_2$ holds $R_2$ and requests $R_1$. Each resource has one instance.
+
+c. Same as (b), but $R_1$ has two instances, and the second instance is held by $P_3$, which is not waiting for anything.
+
+::: {.callout-tip title="Answer" collapse="true"}
+a. **No deadlock.** There is no cycle; $P_2$ can finish and release $R_2$.
+
+b. **Deadlock.** There is a cycle, and every resource in it has a single instance.
+
+c. **No deadlock (right now).** There is a cycle, but $R_1$ has multiple instances. When $P_3$ finishes and releases its instance of $R_1$, $P_2$ can proceed and the cycle is broken. In general, a cycle with multi-instance resources means deadlock is only *possible*.
+:::
+
+## Problem 3
+
+For each of the following rules, state which deadlock condition it prevents.
+
+a. A process must request all of its resources before it begins running.
+
+b. Resources are numbered, and processes must request them in increasing order.
+
+c. If a process is denied a request, it must release everything it holds.
+
+::: {.callout-tip title="Answer" collapse="true"}
+a. **Hold and wait.**
+
+b. **Circular wait.**
+
+c. **No preemption.**
+:::

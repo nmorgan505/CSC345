@@ -1,0 +1,77 @@
+---
+title: "Partitioning"
+---
+
+The simplest memory management techniques divide memory into **partitions**, with each process loaded into one contiguous partition.
+
+## Fixed partitioning
+
+In **fixed partitioning**, main memory is divided into a number of **static partitions** at system generation time. The partitions may all be the same size, or of different sizes. A process may be loaded into any partition of **equal or greater** size.
+
+- **Strengths:** Simple to implement; little operating system overhead.
+- **Weaknesses:**
+  - **Inefficient use of memory** due to **internal fragmentation**: a small process still occupies an entire partition.
+  - The **maximum number of active processes is fixed** by the number of partitions.
+
+## Dynamic partitioning
+
+In **dynamic partitioning**, partitions are created **dynamically**, so that each process is loaded into a partition of **exactly the same size** as the process.
+
+- **Strengths:** **No internal fragmentation**; more efficient use of main memory.
+- **Weaknesses:** Over time, as processes come and go, memory becomes full of small holes: **external fragmentation**.
+
+### Compaction
+
+**Compaction** is a technique for overcoming external fragmentation. From time to time, the OS **shifts the processes** in memory so that they are contiguous, and all of the free memory is gathered together in **one block**.
+
+Compaction works, but it is **time-consuming** and **wastes processor time**: every byte of every process may have to be copied. It also requires that processes be relocatable at run time.
+
+## Placement algorithms
+
+With dynamic partitioning, when a process needs to be loaded and there are several free holes big enough, the OS must decide which one to use:
+
+- **First-fit:** scan memory **from the beginning** and choose the **first** available block that is large enough.
+- **Best-fit:** choose the block that is **closest in size** to the request (the smallest hole that is large enough).
+- **Next-fit:** scan memory **from the location of the last placement**, and choose the **next** available block that is large enough. When the scan reaches the end of memory, it wraps around to the beginning.
+
+In each case, the process is placed at the start of the chosen hole, and whatever is left over remains as a smaller hole.
+
+### Example
+
+Memory has five free holes, in this order: **150, 400, 80, 300, and 250 MB**. Processes of size **220, 90, 280, 120, and 200 MB** arrive, in that order.
+
+**First-fit:**
+
+| Process | Placed in | Holes afterward |
+|:--:|:--|:--|
+| 220 | 400 | 150, 180, 80, 300, 250 |
+| 90 | 150 | 60, 180, 80, 300, 250 |
+| 280 | 300 | 60, 180, 80, 20, 250 |
+| 120 | 180 | 60, 60, 80, 20, 250 |
+| 200 | 250 | 60, 60, 80, 20, 50 |
+
+**Best-fit:**
+
+| Process | Placed in | Holes afterward |
+|:--:|:--|:--|
+| 220 | 250 | 150, 400, 80, 300, 30 |
+| 90 | 150 | 60, 400, 80, 300, 30 |
+| 280 | 300 | 60, 400, 80, 20, 30 |
+| 120 | 400 | 60, 280, 80, 20, 30 |
+| 200 | 280 | 60, 80, 80, 20, 30 |
+
+**Next-fit:**
+
+| Process | Placed in | Holes afterward |
+|:--:|:--|:--|
+| 220 | 400 (2nd hole) | 150, 180, 80, 300, 250 |
+| 90 | 180 (search starts at the 2nd hole) | 150, 90, 80, 300, 250 |
+| 280 | 300 | 150, 90, 80, 20, 250 |
+| 120 | 250 | 150, 90, 80, 20, 130 |
+| 200 | **must wait**: no hole is 200 or larger | 150, 90, 80, 20, 130 |
+
+All five processes fit with first-fit and best-fit, but next-fit cannot place the last process.
+
+::: {.callout-note title="Did you know" .column-margin}
+Best-fit sounds best, but it tends to leave behind many tiny holes that are too small to use, so memory may need compaction more often. In simulations, first-fit is usually the simplest and often the fastest, and generally performs as well as or better than the others.
+:::

@@ -1,0 +1,43 @@
+---
+title: "The Critical Section Problem"
+---
+
+## The problem
+
+Consider a system of $n$ processes $\{P_0, P_1, \ldots, P_{n-1}\}$. Each process has a segment of code called its **critical section (CS)**, in which it may be changing common variables, updating a table, writing a file, and so on.
+
+The important rule is: **when one process is executing in its critical section, no other process may be executing in its critical section.**
+
+The **critical-section problem** is to design a protocol that the processes can use to cooperate so that this rule always holds.
+
+## General structure of a process
+
+Every solution has the same general shape. Each process must request permission to enter its critical section (the **entry section**), and signal when it leaves (the **exit section**). Everything else is the **remainder section**.
+
+```c
+while (true) {
+    /* entry section */
+
+        /* critical section */
+
+    /* exit section */
+
+        /* remainder section */
+}
+```
+
+## Requirements for a solution
+
+A solution to the critical-section problem must satisfy three requirements:
+
+1. **Mutual exclusion.** If process $P_i$ is executing in its critical section, then no other process can be executing in its critical section.
+2. **Progress.** If no process is executing in its critical section and some processes wish to enter theirs, then only those processes that are not in their remainder sections can take part in deciding which will enter next, and this **selection cannot be postponed indefinitely**.
+3. **Bounded waiting.** There is a **bound on the number of times** other processes are allowed to enter their critical sections after a process has made a request to enter its critical section and before that request is granted.
+
+In stating these requirements, we assume each process executes at a nonzero speed, but we make **no assumption about the relative speeds** of the $n$ processes.
+
+::: {.callout-tip title="In plain language"}
+- **Mutual exclusion:** never two at once.
+- **Progress:** if the room is empty and someone wants in, someone gets in, and a process that isn't even interested can't block the door.
+- **Bounded waiting:** nobody waits forever while others keep cutting in line.
+:::

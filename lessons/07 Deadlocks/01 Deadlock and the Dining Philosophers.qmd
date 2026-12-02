@@ -1,0 +1,53 @@
+---
+title: "Deadlock and the Dining Philosophers"
+---
+
+## The dining philosophers problem
+
+The **dining philosophers problem** is a classic way to picture deadlock.
+
+- $N$ philosophers sit at a round table with a bowl of rice in the middle.
+- They spend their lives alternating between **thinking** and **eating**.
+- Between each pair of neighbors is a **single chopstick**, so there are $N$ chopsticks in total.
+- The philosophers don't talk to each other.
+- To eat, a philosopher needs **two chopsticks**: the one on their left and the one on their right. They pick them up one at a time.
+
+Suppose every philosopher follows the same simple rule:
+
+1. Pick up the chopstick on your left.
+2. Pick up the chopstick on your right.
+3. Eat.
+4. Put both chopsticks down and think.
+
+What happens if all $N$ philosophers get hungry at the same moment? Each one picks up their left chopstick. Now every chopstick is taken, and every philosopher is waiting for the right-hand chopstick, which their neighbor is holding and will never put down. **Nobody can eat, ever.** That is a deadlock.
+
+The question the problem asks is: **what rules should the philosophers follow so that deadlock (and starvation) cannot happen?** We will see several possible answers on the following pages.
+
+::: {.callout-note title="Did you know" .column-margin}
+The philosophers stand in for processes, and the chopsticks for resources that can only be used by one process at a time, like a printer, a file being written, or a mutex lock.
+:::
+
+## What is a deadlock?
+
+A **deadlock** is the **permanent blocking** of a set of processes that either **compete for system resources** or **communicate with each other**.
+
+More precisely, a set of processes is deadlocked when **each process in the set is blocked waiting for an event that can only be triggered by another blocked process in the set**. Since every process that could trigger the event is itself blocked, the event never happens.
+
+Deadlock is permanent: none of the events is ever triggered, so the processes stay blocked until something outside the set (the OS or an operator) intervenes. And unlike many problems in this course, **there is no efficient solution in the general case**; every approach to deadlock involves trade-offs.
+
+## A simple example
+
+Two processes each need two locks, `A` and `B`, but they request them in opposite orders:
+
+```c
+// Process P1           // Process P2
+lock(A);                lock(B);
+lock(B);                lock(A);
+/* use A and B */       /* use A and B */
+unlock(B);              unlock(A);
+unlock(A);              unlock(B);
+```
+
+If P1 acquires `A` and then P2 acquires `B` before P1 gets to its second line, P1 waits forever for `B` and P2 waits forever for `A`.
+
+Notice that this deadlock only happens with **some** interleavings. Most of the time, one process gets both locks before the other starts, and the program works fine. That makes deadlocks, like race conditions, very hard to find through testing.

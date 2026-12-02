@@ -1,0 +1,129 @@
+---
+title: "Semaphores"
+---
+
+## What is a semaphore?
+
+A **semaphore** is a variable with an integer value on which **only three operations** are defined:
+
+1. A semaphore may be **initialized** to a nonnegative integer value.
+2. The **`semWait`** operation **decrements** the value. If the value becomes negative, the process executing `semWait` is **blocked**. Otherwise, it continues.
+3. The **`semSignal`** operation **increments** the value. If the resulting value is less than or equal to zero, a process blocked by a `semWait` (if any) is **unblocked**.
+
+There is **no other way** to inspect or manipulate a semaphore. In particular, a process cannot simply read its current value.
+
+::: {.callout-note title="Did you know" .column-margin}
+Semaphores were introduced by Edsger Dijkstra in the 1960s. In many textbooks, `semWait` and `semSignal` are called `wait()` and `signal()`, or `P()` and `V()`, from the Dutch words *proberen* ("to test") and *verhogen* ("to increment").
+:::
+
+### Definition
+
+A semaphore can be thought of as a count plus a queue of blocked processes:
+
+```c
+struct semaphore {
+    int count;
+    queue_t queue;     // processes blocked on this semaphore
+};
+
+void semWait(semaphore s) {
+    s.count--;
+    if (s.count < 0) {
+        /* place this process in s.queue */
+        /* block this process */
+    }
+}
+
+void semSignal(semaphore s) {
+    s.count++;
+    if (s.count <= 0) {
+        /* remove a process P from s.queue */
+        /* place process P on the ready list */
+    }
+}
+```
+
+`semWait` and `semSignal` are themselves **atomic**. When the count is negative, its magnitude is the number of processes waiting in the queue.
+
+### Consequences of the definition
+
+- There is **no way to know, before a process decrements a semaphore, whether it will block**.
+- After a process increments a semaphore and another process is woken up, both processes continue running concurrently. On a uniprocessor, there is **no way to know which one will continue immediately**.
+- When you signal a semaphore, you **don't know whether another process is waiting**, so the number of processes unblocked may be zero or one.
+
+## Types of semaphores
+
+**Counting (general) semaphore.** The value can range over an unrestricted domain. A counting semaphore initialized to $N$ can be used to control access to a resource that has $N$ identical instances: each user does `semWait` before taking an instance and `semSignal` after returning it.
+
+**Binary semaphore.** The value may only be **0 or 1**. A binary semaphore initialized to 1 behaves much like a mutex lock. Unlike a mutex, however, a binary semaphore has **no owner**: one process can do the `semWait` and a different process can do the `semSignal`.
+
+**Strong vs. weak semaphores.** Both kinds keep a queue of blocked processes. The difference is the order in which they are released:
+
+- In a **strong semaphore**, the process that has been blocked the **longest** is released first (a FIFO queue). Strong semaphores guarantee freedom from starvation.
+- In a **weak semaphore**, the order in which blocked processes are removed from the queue is **not specified**.
+
+## Using semaphores
+
+### Mutual exclusion
+
+```c
+semaphore s = 1;
+
+while (true) {
+    semWait(s);
+    /* critical section */
+    semSignal(s);
+    /* remainder section */
+}
+```
+
+The first process to call `semWait` drops the count to 0 and enters. Any other process that calls `semWait` drops it below 0 and blocks until the first process calls `semSignal`.
+
+### Ordering
+
+Semaphores can also force events in different threads to happen in a particular order. Suppose statement **S1** in one thread must run before statement **S2** in another thread. Use a semaphore `synch` initialized to **0**:
+
+```c
+// Thread 1               // Thread 2
+S1;                       semWait(synch);
+semSignal(synch);         S2;
+```
+
+Because `synch` starts at 0, Thread 2 blocks at `semWait` until Thread 1 has executed S1 and signaled.
+
+Here is the same idea with POSIX semaphores in C (`sem_wait` and `sem_post` play the roles of `semWait` and `semSignal`):
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+#include <semaphore.h>
+
+sem_t synch;
+
+void *first(void *arg) {
+    printf("S1: this always prints first\n");
+    sem_post(&synch);          // semSignal
+    return NULL;
+}
+
+void *second(void *arg) {
+    sem_wait(&synch);          // semWait: blocks until first() posts
+    printf("S2: this always prints second\n");
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t1, t2;
+    sem_init(&synch, 0, 0);    // shared between threads, initial value 0
+
+    pthread_create(&t2, NULL, second, NULL);   // start "second" first on purpose
+    pthread_create(&t1, NULL, first, NULL);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+    sem_destroy(&synch);
+    return 0;
+}
+```
+
+Even though the `second` thread is created first, S1 always prints before S2.

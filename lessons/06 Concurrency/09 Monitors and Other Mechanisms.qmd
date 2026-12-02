@@ -1,0 +1,55 @@
+---
+title: "Monitors and Other Mechanisms"
+---
+
+## Monitors
+
+Semaphores are flexible, but they are easy to misuse. A single misplaced `semWait` or `semSignal`, or a swapped pair, can break mutual exclusion or cause a deadlock, and these mistakes can be scattered anywhere in a program.
+
+A **monitor** is a **programming language construct** that packages shared data together with the procedures that operate on it, in an abstract data type:
+
+- The monitor's **variables can only be accessed through its own access procedures**. Code outside the monitor cannot touch them directly.
+- **Only one process may be active inside the monitor at any one time.** In effect, each access procedure is automatically a critical section.
+- The monitor keeps a **queue of processes waiting to enter** it.
+
+Because mutual exclusion is enforced automatically by the monitor, the programmer doesn't have to place locks by hand, which removes a whole class of mistakes.
+
+```
+monitor BankAccount {
+    int balance = 0;
+
+    procedure deposit(int amount)  { balance = balance + amount; }
+    procedure withdraw(int amount) { balance = balance - amount; }
+    function  getBalance()         { return balance; }
+}
+```
+
+Two processes calling `deposit` at the same time can never interleave: the second waits until the first has left the monitor.
+
+::: {.callout-note title="Did you know" .column-margin}
+Java's `synchronized` methods are an example of the monitor idea built into a language: every object has a lock, and only one thread at a time can run that object's synchronized methods.
+:::
+
+## Condition variables
+
+Mutual exclusion alone is not always enough. Sometimes a process inside the monitor needs to **wait until some condition is true**; for example, a consumer may need to wait until a buffer is not empty. It can't just spin inside the monitor, because that would keep every other process out, including the one that would make the condition true.
+
+A **condition variable** is a data type used to **block a process or thread until a particular condition is true**. It supports two operations:
+
+- **`wait(c)`:** the calling process is suspended on condition `c` and **releases the monitor**, so another process can enter.
+- **`signal(c)`:** resumes **one** process that is suspended on `c`. If no process is waiting, the signal has no effect (unlike a semaphore signal, it is not remembered).
+
+Pthreads provides condition variables (`pthread_cond_t`) that are used together with a mutex.
+
+## Summary of OS concurrency mechanisms
+
+| Mechanism | Description |
+|:--|:--|
+| **Semaphore** (counting / general) | An integer value used for signaling among processes. Only three operations: initialize, decrement (`semWait`), and increment (`semSignal`). Decrementing may block a process; incrementing may unblock one. |
+| **Binary semaphore** | A semaphore that only takes the values 0 and 1. |
+| **Mutex** | Like a binary semaphore, but the process that locks the mutex (sets it to 0) must be the one to unlock it (set it to 1). |
+| **Condition variable** | A data type used to block a process or thread until a particular condition is true. |
+| **Monitor** | A language construct that encapsulates variables, access procedures, and initialization code in an abstract data type. Only one process may be active in the monitor at a time; its procedures are critical sections. It keeps a queue of processes waiting to enter. |
+| **Event flags** | A memory word used for synchronization. Different events are associated with different bits. A thread can wait for a single event, or a combination: until **all** required bits are set (AND), or until **at least one** is set (OR). |
+| **Mailboxes / messages** | A means for two processes to exchange information, which can also be used for synchronization. |
+| **Spinlock** | Mutual exclusion in which a process executes in an infinite loop, waiting for the value of a lock variable to indicate availability. |

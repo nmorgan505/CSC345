@@ -2,20 +2,28 @@
 title: "08 Main Memory"
 ---
 
-::: {.callout-note title="Coming soon"}
-The pages for this lesson are still being written.
-:::
-
 ## Overview
 
-In this lesson, we will cover how the operating system manages main memory: the requirements of memory management, fragmentation, and the major allocation techniques from fixed partitioning to virtual memory.
+Every program must be in main memory to run, and main memory has to be shared between the operating system and many processes at once. In this lesson, we will look at what a memory management system must provide, the problem of fragmentation, and the major techniques for allocating memory, from simple fixed partitions through the buddy system, paging, segmentation, and finally virtual memory.
 
-## Planned Contents
+## Contents
 
-- Background
-- Requirements of Memory Management
-- Fragmentation
-- Fixed and Dynamic Partitioning
-- The Buddy System
-- Paging and Segmentation
-- Practice Problems
+- [Background](./01 Background.qmd)
+
+- [Requirements of Memory Management](./02 Requirements of Memory Management.qmd)
+
+- [Fragmentation](./03 Fragmentation.qmd)
+
+- [Partitioning](./04 Partitioning.qmd)
+
+- [The Buddy System](./05 The Buddy System.qmd)
+
+- [Paging](./06 Paging.qmd)
+
+- [Segmentation](./07 Segmentation.qmd)
+
+- [Virtual Memory](./08 Virtual Memory.qmd)
+
+- [Practice Problems](./09 Practice Problems.qmd)
+
+- [Review Questions](./10 Review Questions.qmd)

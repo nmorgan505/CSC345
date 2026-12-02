@@ -1,0 +1,32 @@
+---
+title: "Nonvolatile Memory Devices"
+---
+
+## Beyond spinning disks
+
+**Nonvolatile memory (NVM)** devices store data electrically rather than magnetically, and keep it when the power is off. When an NVM device is built to behave like a disk drive, but without any moving parts, it is called a **solid-state drive (SSD)**.
+
+Other forms of nonvolatile memory include:
+
+- **USB drives** (thumb drives or flash drives),
+- DRAM disk replacements,
+- Storage **surface-mounted on motherboards**, and
+- The **main storage in phones and tablets**.
+
+## Compared with hard disk drives
+
+| | Solid-state / NVM | Hard disk drive |
+|:--|:--|:--|
+| Moving parts | **None** | Spinning platters, moving arm |
+| Seek time and rotational latency | **None** | Several milliseconds |
+| Speed | **Much faster** | Slower |
+| Physical durability | **More stable** (no head crashes) | Vulnerable to shock |
+| Lifespan | Limited: cells **wear out** after a large number of writes | Mechanical wear over time |
+| Cost per GB | **Higher** | Lower |
+| Capacity | Generally **less** | Generally more |
+
+NVM devices can be **more reliable** than HDDs, since there are no moving parts to fail, but they have a finite **lifespan**: each storage cell can only be erased and rewritten a limited number of times.
+
+::: {.callout-note title="Did you know" .column-margin}
+Because SSDs have no seek time, the disk scheduling algorithms on the following pages, which exist to reduce head movement, don't help them. Operating systems usually use simple first-come, first-served ordering for SSDs.
+:::

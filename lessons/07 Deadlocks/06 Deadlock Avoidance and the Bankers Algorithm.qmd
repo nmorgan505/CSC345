@@ -1,0 +1,124 @@
+---
+title: "Deadlock Avoidance and the Banker's Algorithm"
+---
+
+## Deadlock avoidance
+
+**Deadlock avoidance** takes a different approach from prevention. It **allows** all four necessary conditions, but makes judicious choices so that the deadlock point is **never reached**. Each time a process requests resources, the OS decides **dynamically** whether granting the request could lead to a deadlock. If it could, the process has to wait, even if the resources are currently available.
+
+The catch is that avoidance **requires knowledge of future resource requests**: each process must declare in advance the maximum number of each resource it might need.
+
+## Safe and unsafe states
+
+The **state** of the system reflects the current allocation of resources to processes.
+
+- A **safe state** is one in which the system can allocate resources to each process, up to its declared maximum, **in some order**, and still avoid deadlock. In other words, there is at least one sequence of processes (a **safe sequence**) in which each process can get everything it might need, finish, and release its resources for the next one.
+- An **unsafe state** is any state that is not safe.
+
+Three facts follow:
+
+- If a system is in a **safe** state, there is **no deadlock**.
+- If a system is in an **unsafe** state, there **may** be a deadlock. (Unsafe does not mean deadlocked; it means the OS can no longer guarantee that deadlock won't happen.)
+- Avoidance ensures that the system **never enters an unsafe state**.
+
+```{mermaid}
+flowchart TB
+    subgraph All["All states"]
+        S["Safe states"]
+        subgraph U["Unsafe states"]
+            D["Deadlocked states"]
+        end
+    end
+```
+
+## Resource allocation denial: the banker's algorithm
+
+The best-known avoidance strategy, **resource allocation denial**, is called the **banker's algorithm**. The name comes from a bank that never lends out its cash in such a way that it could no longer satisfy all of its customers' maximum credit lines.
+
+### Requirements
+
+- Resource types may have **multiple instances**.
+- Each process must declare, in advance, its **maximum claim**: the maximum number of instances of each resource type it will ever use.
+- When a process requests resources, it **may have to wait**.
+- When a process gets all of the resources it needs, it must **return them in a finite amount of time**.
+
+### Data structures
+
+Let $n$ be the number of processes and $m$ the number of resource types.
+
+| Name | Shape | Meaning |
+|:--|:--|:--|
+| **Available** | vector of length $m$ | `Available[j] = k` means $k$ instances of $R_j$ are currently free. |
+| **Max** | $n \times m$ matrix | `Max[i][j] = k` means $P_i$ may request at most $k$ instances of $R_j$. |
+| **Allocation** | $n \times m$ matrix | `Allocation[i][j] = k` means $P_i$ currently holds $k$ instances of $R_j$. |
+| **Need** | $n \times m$ matrix | `Need[i][j] = k` means $P_i$ may need $k$ more instances of $R_j$ to finish. |
+
+These are related by:
+
+$$\text{Need}[i][j] = \text{Max}[i][j] - \text{Allocation}[i][j]$$
+
+In what follows, for two vectors $X$ and $Y$, $X \le Y$ means every element of $X$ is less than or equal to the corresponding element of $Y$.
+
+### The safety algorithm
+
+To decide whether the current state is safe:
+
+1. Let **Work** (length $m$) and **Finish** (length $n$) be vectors. Initialize `Work = Available` and `Finish[i] = false` for every $i$.
+2. Find an $i$ such that **both** `Finish[i] == false` **and** `Need[i] ≤ Work`. If no such $i$ exists, go to step 4.
+3. Pretend $P_i$ runs to completion and releases its resources: `Work = Work + Allocation[i]`, `Finish[i] = true`. Go to step 2.
+4. If `Finish[i] == true` for **all** $i$, the state is **safe**. The order in which processes were picked is a safe sequence.
+
+### The resource-request algorithm
+
+When process $P_i$ requests resources with vector **Request**:
+
+1. If `Request > Need[i]`, raise an error: the process has exceeded its maximum claim.
+2. If `Request > Available`, $P_i$ must **wait**: the resources aren't free.
+3. Otherwise, **pretend** to grant the request:
+   - `Available = Available − Request`
+   - `Allocation[i] = Allocation[i] + Request`
+   - `Need[i] = Need[i] − Request`
+
+   Then run the safety algorithm on this new state. If it is **safe**, the request is granted. If it is **unsafe**, the old state is restored and $P_i$ must **wait**.
+
+## Worked example
+
+Five processes $P_0$–$P_4$ and three resource types: $A$ (10 instances), $B$ (5 instances), and $C$ (7 instances).
+
+| Process | Allocation (A B C) | Max (A B C) | Need (A B C) |
+|:--:|:--:|:--:|:--:|
+| $P_0$ | 0 1 0 | 7 5 3 | 7 4 3 |
+| $P_1$ | 2 0 0 | 3 2 2 | 1 2 2 |
+| $P_2$ | 3 0 2 | 9 0 2 | 6 0 0 |
+| $P_3$ | 2 1 1 | 2 2 2 | 0 1 1 |
+| $P_4$ | 0 0 2 | 4 3 3 | 4 3 1 |
+
+**Available** = (3, 3, 2).
+
+**Is this state safe?** Scan the processes in order, repeatedly, looking for one whose Need fits in Work:
+
+| Step | Process chosen | Need ≤ Work? | Work after it finishes |
+|:--:|:--:|:--|:--:|
+| start | | | (3, 3, 2) |
+| 1 | $P_1$ | (1,2,2) ≤ (3,3,2) ✓ | (5, 3, 2) |
+| 2 | $P_3$ | (0,1,1) ≤ (5,3,2) ✓ | (7, 4, 3) |
+| 3 | $P_4$ | (4,3,1) ≤ (7,4,3) ✓ | (7, 4, 5) |
+| 4 | $P_0$ | (7,4,3) ≤ (7,4,5) ✓ | (7, 5, 5) |
+| 5 | $P_2$ | (6,0,0) ≤ (7,5,5) ✓ | (10, 5, 7) |
+
+Every process can finish, so the state is **safe**, with safe sequence $\langle P_1, P_3, P_4, P_0, P_2 \rangle$. (Other safe sequences exist too; you only need to find one.)
+
+**$P_1$ requests (1, 0, 2).** Is $(1,0,2) \le \text{Need}_1 = (1,2,2)$? Yes. Is it $\le \text{Available} = (3,3,2)$? Yes. Pretend to grant it: Available becomes (2, 3, 0), $P_1$'s Allocation becomes (3, 0, 2), and its Need becomes (0, 2, 0). Running the safety algorithm again finds the safe sequence $\langle P_1, P_3, P_4, P_0, P_2 \rangle$, so the request is **granted**.
+
+**Next, $P_4$ requests (3, 3, 0).** Available is now (2, 3, 0), and $3 > 2$ for resource A. The resources are not available, so $P_4$ must **wait**.
+
+**Instead, $P_0$ requests (0, 2, 0).** It fits in Available, so pretend to grant it: Available becomes (2, 1, 0). Now no process's Need fits in Work = (2, 1, 0), so the safety algorithm fails. The state would be **unsafe**, so the request is **denied** and $P_0$ waits, even though the resources are actually free.
+
+## Restrictions of deadlock avoidance
+
+Avoidance is attractive because it is less restrictive than prevention, but it has several restrictions:
+
+- The **maximum resource requirement** for each process must be **stated in advance**.
+- The processes under consideration must be **independent**: the order in which they execute must not be constrained by synchronization requirements.
+- There must be a **fixed number of resources** to allocate.
+- **No process may exit while holding resources.**

@@ -1,0 +1,33 @@
+---
+title: "Hard Disk Drives"
+---
+
+## How a hard disk drive works
+
+A **hard disk drive (HDD)** stores data on one or more **platters**: flat, circular disks coated with magnetic material. The platters spin at high speed under a **read-write head** that floats just above each surface. The heads are attached to a **disk arm** that moves all of them together across the platters.
+
+- Platter sizes have historically ranged from 0.85 inches to 14 inches; **3.5-inch and 2.5-inch** are the most common today.
+- Drive capacities range from tens of gigabytes to more than 30 terabytes.
+
+## Disk structure
+
+| Term | Meaning |
+|:--|:--|
+| **Track** | A circular path on one surface of a platter where data is recorded, like one ring of a tree. Tracks are usually numbered starting from **0 at the outside edge**, increasing toward the center. |
+| **Sector** | A portion of a track; the smallest unit the drive reads or writes. Sectors are traditionally **512 bytes**; newer drives use **4 KB** sectors. Sectors are usually grouped into larger **blocks** by the OS. |
+| **Cylinder** | The set of tracks at the **same arm position** on **every** platter surface. Because all the heads move together, all of the tracks in a cylinder can be read without moving the arm. |
+
+::: {.callout-note title="Did you know" .column-margin}
+The read-write head floats on a cushion of air only a few nanometers thick. If it touches the platter, the result is a **head crash**, which scrapes the magnetic surface and usually destroys the data on it. Head crashes normally can't be repaired; the whole disk must be replaced.
+:::
+
+## Key performance metrics
+
+Two metrics describe how fast a disk is:
+
+- **Transfer rate:** the rate at which data flows between the drive and the computer. Interfaces have theoretical rates of up to about 6 Gb/s, but the real sustained rate is much lower, on the order of a couple hundred megabytes per second for a single drive.
+- **Positioning time**, also called **random-access time**, which has two parts:
+  - **Seek time:** the time to move the disk arm to the desired **cylinder**.
+  - **Rotational latency:** the time for the desired **sector** to rotate under the disk head.
+
+Typical seek times range from about **3 ms to 12 ms**, with around 9 ms common for desktop drives. Rotational latency depends on how fast the disk spins, and is covered on the next page.

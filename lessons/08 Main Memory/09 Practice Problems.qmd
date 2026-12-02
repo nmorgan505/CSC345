@@ -1,0 +1,123 @@
+---
+title: "Practice Problems"
+---
+
+Work each problem by hand first, then expand the answer to check your work.
+
+## Problem 1: placement
+
+Memory has six free holes, in this order: **120, 300, 90, 250, 400, and 160 MB**. Processes of **260, 110, 150, 380, and 100 MB** arrive, in that order. Show where first-fit, best-fit, and next-fit place each process, and whether any process must wait.
+
+::: {.callout-tip title="Answer: first-fit" collapse="true"}
+| Process | Placed in | Holes afterward |
+|:--:|:--|:--|
+| 260 | 300 | 120, 40, 90, 250, 400, 160 |
+| 110 | 120 | 10, 40, 90, 250, 400, 160 |
+| 150 | 250 | 10, 40, 90, 100, 400, 160 |
+| 380 | 400 | 10, 40, 90, 100, 20, 160 |
+| 100 | 100 | 10, 40, 90, 0, 20, 160 |
+
+All five processes are placed.
+:::
+
+::: {.callout-tip title="Answer: best-fit" collapse="true"}
+| Process | Placed in | Holes afterward |
+|:--:|:--|:--|
+| 260 | 300 | 120, 40, 90, 250, 400, 160 |
+| 110 | 120 | 10, 40, 90, 250, 400, 160 |
+| 150 | 160 | 10, 40, 90, 250, 400, 10 |
+| 380 | 400 | 10, 40, 90, 250, 20, 10 |
+| 100 | 250 | 10, 40, 90, 150, 20, 10 |
+
+All five processes are placed.
+:::
+
+::: {.callout-tip title="Answer: next-fit" collapse="true"}
+| Process | Placed in | Holes afterward |
+|:--:|:--|:--|
+| 260 | 300 (2nd hole) | 120, 40, 90, 250, 400, 160 |
+| 110 | 250 (search starts at 2nd hole) | 120, 40, 90, 140, 400, 160 |
+| 150 | 400 | 120, 40, 90, 140, 250, 160 |
+| 380 | **must wait**: no hole is 380 or larger | 120, 40, 90, 140, 250, 160 |
+| 100 | 250 (search starts at 5th hole) | 120, 40, 90, 140, 150, 160 |
+
+The 380 MB process cannot be placed.
+:::
+
+## Problem 2: the buddy system
+
+A 512 KB block of memory is managed with the buddy system. Show the state of memory after each of these steps:
+
+1. A requests 50 KB
+2. B requests 120 KB
+3. C requests 30 KB
+4. A is released
+5. D requests 100 KB
+
+::: {.callout-tip title="Answer" collapse="true"}
+1. **A requests 50 KB** → rounds to 64. Split 512 → 256 + 256 → 128 + 128 → 64 + 64.
+
+   `| A 64 | 64 | 128 | 256 |`
+
+2. **B requests 120 KB** → rounds to 128. A free 128 exists.
+
+   `| A 64 | 64 | B 128 | 256 |`
+
+3. **C requests 30 KB** → rounds to 32. Split the free 64 → 32 + 32.
+
+   `| A 64 | C 32 | 32 | B 128 | 256 |`
+
+4. **A is released.** A's buddy (the 64 KB block next to it) is split and partly used by C, so A cannot coalesce.
+
+   `| 64 | C 32 | 32 | B 128 | 256 |`
+
+5. **D requests 100 KB** → rounds to 128. No free 128 exists, so split the 256 → 128 + 128.
+
+   `| 64 | C 32 | 32 | B 128 | D 128 | 128 |`
+:::
+
+## Problem 3: paging
+
+A simple paging system uses a page size of **4,096 bytes**. A process of **18,000 bytes** must be loaded.
+
+a. How many pages (frames) does the process need?
+
+b. How much internal fragmentation results?
+
+::: {.callout-tip title="Answer" collapse="true"}
+a. $18{,}000 / 4{,}096 \approx 4.39$, so the process needs **5 pages**.
+
+b. $5 \times 4{,}096 - 18{,}000 = 20{,}480 - 18{,}000 =$ **2,480 bytes**.
+:::
+
+## Problem 4: address translation
+
+With a page size of **1 KB** (1,024 bytes), find the page number and offset of each logical address: **a.** 3,100 **b.** 7,000 **c.** 20,000
+
+::: {.callout-tip title="Answer" collapse="true"}
+a. $3{,}100 = 3 \times 1{,}024 + 28$ → page **3**, offset **28**
+
+b. $7{,}000 = 6 \times 1{,}024 + 856$ → page **6**, offset **856**
+
+c. $20{,}000 = 19 \times 1{,}024 + 544$ → page **19**, offset **544**
+:::
+
+## Problem 5: segmentation
+
+Using the segment table below, translate each logical address, or say why it is illegal.
+
+| Segment | Base | Limit |
+|:--:|:--:|:--:|
+| 0 | 2000 | 600 |
+| 1 | 5000 | 1200 |
+| 2 | 900 | 300 |
+
+**a.** (0, 450) **b.** (1, 1250) **c.** (2, 299)
+
+::: {.callout-tip title="Answer" collapse="true"}
+a. 450 < 600 ✓ → 2000 + 450 = **2450**
+
+b. 1250 ≥ 1200 ✗ → **illegal** (trap)
+
+c. 299 < 300 ✓ → 900 + 299 = **1199**
+:::

@@ -1,0 +1,81 @@
+---
+title: "Practice Problems"
+---
+
+Work each problem by hand first, then expand the answer to check your work.
+
+## Problem 1: disk scheduling
+
+A disk has cylinders numbered **0 to 199**. The head is at cylinder **100**, moving **upward**. The request queue, in arrival order, is:
+
+**55, 58, 39, 18, 90, 160, 150, 38, 184**
+
+Give the order in which requests are serviced and the total head movement for (a) FCFS, (b) SSTF, (c) SCAN, (d) LOOK, and (e) C-SCAN (counting the return trip).
+
+::: {.callout-tip title="Answer: (a) FCFS" collapse="true"}
+100 → 55 → 58 → 39 → 18 → 90 → 160 → 150 → 38 → 184
+
+45 + 3 + 19 + 21 + 72 + 70 + 10 + 112 + 146 = **498 cylinders**
+:::
+
+::: {.callout-tip title="Answer: (b) SSTF" collapse="true"}
+100 → 90 → 58 → 55 → 39 → 38 → 18 → 150 → 160 → 184
+
+10 + 32 + 3 + 16 + 1 + 20 + 132 + 10 + 24 = **248 cylinders**
+:::
+
+::: {.callout-tip title="Answer: (c) SCAN" collapse="true"}
+100 → 150 → 160 → 184 → (199) → 90 → 58 → 55 → 39 → 38 → 18
+
+(199 − 100) + (199 − 18) = 99 + 181 = **280 cylinders**
+:::
+
+::: {.callout-tip title="Answer: (d) LOOK" collapse="true"}
+100 → 150 → 160 → 184 → 90 → 58 → 55 → 39 → 38 → 18
+
+(184 − 100) + (184 − 18) = 84 + 166 = **250 cylinders**
+:::
+
+::: {.callout-tip title="Answer: (e) C-SCAN" collapse="true"}
+100 → 150 → 160 → 184 → (199) → (0) → 18 → 38 → 39 → 55 → 58 → 90
+
+(199 − 100) + (199 − 0) + (90 − 0) = 99 + 199 + 90 = **388 cylinders**
+:::
+
+## Problem 2: access time
+
+A disk rotates at **6,000 RPM**, has an average seek time of **6 ms**, a controller overhead of **0.3 ms**, and **250 sectors per track**.
+
+a. What is the average rotational latency?
+
+b. What is the average time to read one random sector?
+
+c. What is the average time to read 80 consecutive sectors?
+
+::: {.callout-tip title="Answer" collapse="true"}
+Rotation time $= 60{,}000 / 6{,}000 = 10$ ms. Time per sector $= 10 / 250 = 0.04$ ms.
+
+a. Average rotational latency $= 10 / 2 =$ **5 ms**.
+
+b. $6 + 5 + 0.04 + 0.3 =$ **11.34 ms**.
+
+c. $6 + 5 + (80 \times 0.04) + 0.3 = 6 + 5 + 3.2 + 0.3 =$ **14.5 ms**.
+:::
+
+## Problem 3: capacity
+
+A disk has **4 platters**, with data recorded on **both surfaces** of each. Each surface has **10,000 tracks**, each track has **250 sectors**, and each sector holds **512 bytes**.
+
+a. What is the capacity of one track?
+
+b. What is the capacity of one cylinder?
+
+c. What is the total capacity of the disk?
+
+::: {.callout-tip title="Answer" collapse="true"}
+a. $250 \times 512 =$ **128,000 bytes**.
+
+b. $4 \text{ platters} \times 2 \text{ surfaces} \times 128{,}000 =$ **1,024,000 bytes**.
+
+c. There are 10,000 cylinders (one per track position): $10{,}000 \times 1{,}024{,}000 =$ **10,240,000,000 bytes** (about 10.24 GB).
+:::

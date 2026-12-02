@@ -1,0 +1,50 @@
+---
+title: "Deadlock Prevention"
+---
+
+**Deadlock prevention** designs the system so that the possibility of deadlock is **excluded** from the start. Since all four conditions are necessary for deadlock, it is enough to make sure at least one of them can never hold. Prevention methods fall into two classes:
+
+- **Indirect** methods prevent one of the first three conditions: mutual exclusion, hold and wait, or no preemption.
+- **Direct** methods prevent the fourth condition, circular wait.
+
+## Indirect prevention
+
+### Mutual exclusion
+
+In general, mutual exclusion **cannot be disallowed**. If access to a resource requires mutual exclusion, then the OS **must** support it.
+
+Some resources can be shared for some kinds of access. Files, for example, may allow multiple simultaneous readers but only one writer at a time. But even then, deadlock can still occur if more than one process requires write permission. So we cannot rely on removing mutual exclusion.
+
+### Hold and wait
+
+The hold-and-wait condition can be prevented by requiring that a process **request all of its required resources at one time**, and **blocking** the process until all of the requests can be granted simultaneously. A process then never holds some resources while waiting for others.
+
+This works, but it is **inefficient** in two ways:
+
+- A process may be held up for a long time waiting for all of its requests to be filled at once, when it could have made progress with only some of them.
+- Resources allocated to a process may sit **unused** for a long time, while being denied to other processes.
+
+It can also lead to **starvation**: a process that needs several popular resources may wait indefinitely, because at least one of them is always allocated to someone else. And a process may not even know in advance every resource it will need.
+
+### No preemption
+
+The no-preemption condition can be prevented in two ways:
+
+- If a process holding certain resources is **denied a further request**, it must **release** the resources it is holding, and request them again later together with the additional resource, if necessary.
+- If a process requests a resource that is currently held by another process, the OS may **preempt** the second process and require it to release its resources. (This only works if the two processes do not have the same priority.)
+
+This approach is practical only for resources whose state can be easily **saved and restored** later, such as processor registers or memory. It does not work for resources like a printer partway through a job, or a mutex lock protecting half-updated data.
+
+## Direct prevention: circular wait
+
+The circular-wait condition can be prevented by defining a **linear ordering of resource types** and requiring that every process **request resources in increasing order**.
+
+For example, number the resource types $R_1, R_2, R_3, \ldots$. A process that holds $R_i$ may then only request resources $R_j$ with $j > i$.
+
+Why does this work? Suppose there were a circular wait, $P_0 \rightarrow P_1 \rightarrow \cdots \rightarrow P_n \rightarrow P_0$, where each $P_k$ is waiting for a resource held by the next. Because each process only requests resources numbered higher than the ones it holds, the resource numbers would have to strictly increase all the way around the cycle, and then somehow be smaller than themselves when the cycle returns to $P_0$. That is impossible, so no cycle can exist.
+
+::: {.callout-tip title="Fixing the dining philosophers"}
+Number the chopsticks 0 through $N-1$, and require each philosopher to pick up the **lower-numbered** chopstick first. Every philosopher except one still picks up left then right, but the last philosopher (whose two chopsticks are $N-1$ and $0$) picks up chopstick 0 first. That breaks the circle, and deadlock becomes impossible.
+:::
+
+Like hold-and-wait prevention, resource ordering can be **inefficient**: it may force a process to request (and hold) a resource well before it actually needs it, just to respect the ordering.

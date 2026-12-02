@@ -2,19 +2,24 @@
 title: "09 Mass Storage"
 ---
 
-::: {.callout-note title="Coming soon"}
-The pages for this lesson are still being written.
-:::
-
 ## Overview
 
-In this lesson, we will cover secondary storage: how hard disk drives and other nonvolatile memory work, how to calculate disk performance, and how the operating system schedules disk requests.
+In this lesson, we will look at secondary storage: how hard disk drives are built and what determines their performance, how they compare with solid-state and other nonvolatile memory, how to calculate disk access and transfer times, and how the operating system orders disk requests to make the best use of the drive.
 
-## Planned Contents
+## Contents
 
-- Hard Disk Drives
-- Disk Performance Parameters
-- Nonvolatile Memory Devices
-- Disk Performance Equations
-- Disk Scheduling
-- FCFS, SCAN, and C-SCAN
+- [Hard Disk Drives](./01 Hard Disk Drives.qmd)
+
+- [Disk Performance](./02 Disk Performance.qmd)
+
+- [Nonvolatile Memory Devices](./03 Nonvolatile Memory Devices.qmd)
+
+- [Disk Equations and Examples](./04 Disk Equations and Examples.qmd)
+
+- [Disk Scheduling](./05 Disk Scheduling.qmd)
+
+- [Disk Scheduling Algorithms](./06 Disk Scheduling Algorithms.qmd)
+
+- [Practice Problems](./07 Practice Problems.qmd)
+
+- [Review Questions](./08 Review Questions.qmd)

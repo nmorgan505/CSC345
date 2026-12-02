@@ -1,0 +1,55 @@
+---
+title: "Disk Performance"
+---
+
+## What affects disk I/O time
+
+The actual details of a disk I/O operation depend on:
+
+- The **computer system** (the hardware),
+- The **operating system**, and
+- The nature of the **I/O channel** and the **disk controller** hardware.
+
+When the OS wants to read or write a sector, the time it takes is made up of several parts.
+
+## Seek time
+
+On a movable-head disk, **seek time** is the time it takes to position the head at the correct **track**. It has three main components:
+
+- **Startup time:** the time to accelerate the arm to its maximum speed.
+- **Movement (traversal) time:** the time the arm spends moving at that speed. This depends on how far it has to go.
+- **Settling time:** the time after the head is positioned over the target track until the track identification is confirmed.
+
+Average seek times on modern drives are typically **under 10 ms**.
+
+## Rotational delay (latency)
+
+**Rotational delay**, or **rotational latency**, is the time required for the addressed area of the disk (usually a sector) to rotate into position under the read-write head.
+
+Disks rotate at speeds from about **3,600 to 15,000 RPM** (revolutions per minute). The time for one full rotation is:
+
+$$\text{Rotation time (ms)} = \frac{60{,}000}{\text{RPM}}$$
+
+On average, the sector we want is **half a rotation** away, so:
+
+$$\text{Average rotational latency} = \frac{1}{2} \times \frac{60{,}000}{\text{RPM}}$$
+
+For example, a 7,200 RPM disk takes $60{,}000 / 7{,}200 \approx 8.33$ ms per rotation, so its average rotational latency is about **4.17 ms**.
+
+## Access time and transfer time
+
+- **Access time** is the sum of the seek time and the rotational latency: the time it takes to get into position to read or write.
+- **Transfer time** is the time to actually read or write the data once the head is in position. It depends on the rotational speed and on how much data passes under the head.
+
+The total time for an I/O operation is the access time plus the transfer time, plus any **controller overhead**.
+
+## Typical numbers
+
+| | Seek | Avg. rotational latency | Access time |
+|:--|:--:|:--:|:--:|
+| Fast disk | 3 ms | 2 ms (15,000 RPM) | 5 ms |
+| Slower disk | 9 ms | 5.56 ms (5,400 RPM) | 14.56 ms |
+
+::: {.callout-note title="Did you know" .column-margin}
+Notice that seek time and rotational latency together take *milliseconds*, while transferring a single 4 KB block takes only a few hundredths of a millisecond. Almost all the time in a random disk access is spent getting into position, which is why the order in which requests are serviced matters so much.
+:::

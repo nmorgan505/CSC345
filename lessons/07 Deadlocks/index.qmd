@@ -2,19 +2,26 @@
 title: "07 Deadlocks"
 ---
 
-::: {.callout-note title="Coming soon"}
-The pages for this lesson are still being written.
-:::
-
 ## Overview
 
-In this lesson, we will cover deadlock and starvation: the conditions that cause a deadlock, how to model resource allocation, and the strategies for preventing, avoiding, and detecting deadlocks.
+In this lesson, we will look at **deadlock**: a situation in which a set of processes is permanently stuck, each waiting for something that only another stuck process can provide. We will cover the four conditions that must hold for a deadlock to occur, how to model resource allocation with graphs, and the three approaches to dealing with deadlock: **prevention**, **avoidance** (including the **banker's algorithm**), and **detection and recovery**.
 
-## Planned Contents
+## Contents
 
-- The Dining Philosophers Problem
-- Deadlock and Its Four Conditions
-- The System Model
-- Resource Allocation Graphs
-- Reusable and Consumable Resources
-- Deadlock Prevention, Avoidance, and Detection
+- [Deadlock and the Dining Philosophers](./01 Deadlock and the Dining Philosophers.qmd)
+
+- [Conditions for Deadlock](./02 Conditions for Deadlock.qmd)
+
+- [Resource Allocation Graphs](./03 Resource Allocation Graphs.qmd)
+
+- [Approaches to Handling Deadlock](./04 Approaches to Handling Deadlock.qmd)
+
+- [Deadlock Prevention](./05 Deadlock Prevention.qmd)
+
+- [Deadlock Avoidance and the Banker's Algorithm](./06 Deadlock Avoidance and the Bankers Algorithm.qmd)
+
+- [Deadlock Detection and Recovery](./07 Deadlock Detection and Recovery.qmd)
+
+- [Practice Problems](./08 Practice Problems.qmd)
+
+- [Review Questions](./09 Review Questions.qmd)

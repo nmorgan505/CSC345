@@ -1,0 +1,116 @@
+---
+title: "Software Solutions and Peterson's Algorithm"
+---
+
+Before looking at hardware support, let's try to solve the critical-section problem for **two processes** using only ordinary shared variables. Call the processes $P_i$ and $P_j$ (when $i = 0$, $j = 1$, and vice versa).
+
+For these solutions, we assume that **load and store instructions are atomic**: a single read or write of a variable cannot be interrupted partway through.
+
+## Attempt 1: taking turns
+
+The two processes share one variable:
+
+```c
+int turn;   // whose turn it is to enter the critical section; initially i
+```
+
+Process $P_i$:
+
+```c
+while (true) {
+    while (turn == j)
+        ;             // busy wait: it's Pj's turn
+
+    /* critical section */
+
+    turn = j;         // give the turn to Pj
+
+    /* remainder section */
+}
+```
+
+**Does it work?**
+
+- **Mutual exclusion: Yes.** $P_i$ enters its critical section only if `turn == i`, and `turn` cannot be both `i` and `j` at the same time.
+- **Progress: No.** This solution forces **strict alternation**: $P_i$, then $P_j$, then $P_i$, and so on. Suppose $P_i$ finishes its critical section and sets `turn = j`, but $P_j$ is busy in its remainder section and doesn't want to enter. Now $P_i$ wants to enter again, but it can't, because it is still $P_j$'s turn. A process that isn't even interested in the critical section is blocking one that is.
+- **Bounded waiting: Yes.** Because the turn strictly alternates, a waiting process waits for at most one entry by the other process.
+
+## Attempt 2: flags
+
+Instead of a turn, each process announces when it is in its critical section. The processes share an array:
+
+```c
+bool flag[2] = {false, false};   // flag[i] == true means Pi is in (or entering) its CS
+```
+
+Process $P_i$:
+
+```c
+while (true) {
+    while (flag[j])
+        ;               // wait while Pj is in its critical section
+    flag[i] = true;
+
+    /* critical section */
+
+    flag[i] = false;
+
+    /* remainder section */
+}
+```
+
+**Does it work?**
+
+- **Mutual exclusion: No.** Both processes can pass their `while` check before either one sets its flag:
+
+| Step | $P_0$ | $P_1$ |
+|:--:|:--|:--|
+| 1 | checks `flag[1]` → false | |
+| 2 | | checks `flag[0]` → false |
+| 3 | sets `flag[0] = true` | |
+| 4 | | sets `flag[1] = true` |
+| 5 | enters critical section | enters critical section |
+
+- **Progress and bounded waiting** would hold, if not for the mutual exclusion problem. But a solution that lets two processes into the critical section at once is not a solution.
+
+::: {.callout-note title="Did you know" .column-margin}
+Swapping the order (setting `flag[i] = true` *before* checking `flag[j]`) fixes mutual exclusion, but creates a new problem: if both processes set their flags at the same moment, both wait for each other forever.
+:::
+
+## Peterson's algorithm
+
+**Peterson's algorithm** combines both ideas. The two processes share:
+
+```c
+bool flag[2] = {false, false};   // flag[i] == true: Pi WANTS to enter its CS
+int turn;                        // whose turn it is if both want in at once
+```
+
+Process $P_i$:
+
+```c
+while (true) {
+    flag[i] = true;          // I want to enter
+    turn = j;                // but you can go first if you also want to
+    while (flag[j] && turn == j)
+        ;                    // wait while Pj wants in AND it's Pj's turn
+
+    /* critical section */
+
+    flag[i] = false;         // I'm done
+
+    /* remainder section */
+}
+```
+
+The `flag` array records **intent** and `turn` is used to **break ties**. Each process politely sets `turn` to the *other* process before waiting. If both processes try to enter at the same time, they both write to `turn`, but only the **last** write sticks. The process whose write was overwritten gets to go first.
+
+**Does it work?** Yes, on all three counts:
+
+- **Mutual exclusion:** $P_i$ enters only if `flag[j] == false` or `turn == i`. If both processes were in their critical sections, then both flags would be true, and `turn` would have to equal both `i` and `j` at once, which is impossible.
+- **Progress:** If $P_j$ doesn't want to enter, `flag[j]` is false and $P_i$ enters immediately. A process in its remainder section never blocks the other.
+- **Bounded waiting:** When $P_j$ leaves its critical section, it sets `flag[j] = false`. If it immediately tries to come back, it must set `turn = i`, which lets $P_i$ in. So $P_i$ waits for at most **one** entry by $P_j$.
+
+::: {.callout-warning title="Order matters"}
+`turn = j` must be set **before** the `while` loop, as shown. If `turn` is only changed after the critical section, mutual exclusion can fail: one process can enter alone, and then the other can arrive, see that `turn` still points to itself, and walk right in.
+:::

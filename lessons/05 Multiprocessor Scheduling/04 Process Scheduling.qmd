@@ -1,0 +1,24 @@
+---
+title: "Process Scheduling"
+---
+
+## Scheduling processes on a multiprocessor
+
+In most traditional multiprocessor systems, processes are **not dedicated to a single processor**. **Dynamic assignment** is the most common approach:
+
+- There is a **single queue** of processes for all processors, and each processor takes its next process from that queue.
+- If some kind of priority scheme is used, there are **multiple queues**, one for each priority level, all shared by every processor.
+
+The system is then viewed as a multi-server queueing system: several processors (servers) all serving the same line of processes.
+
+## Does the algorithm matter as much?
+
+On a uniprocessor, the choice of scheduling algorithm (FCFS, SJF, Round Robin, and so on) can make a large difference in performance, as we saw in Lesson 04.
+
+On a multiprocessor, the choice matters **less**. With several processors serving the same queue, a long process does not hold up every other process the way it does on a single CPU, because the short processes can be picked up by the other processors. As the number of processors grows, the difference between simple FCFS and more sophisticated algorithms shrinks.
+
+As a result, simple approaches such as **FCFS** or **FCFS with a static priority scheme** are often good enough for scheduling *processes* on a multiprocessor. The harder problems come from scheduling the *threads* of a single application, which we look at next.
+
+::: {.callout-note title="Did you know" .column-margin}
+Modern schedulers also try to keep a process on the same core it ran on last time. This is called **processor affinity**. That core's cache still holds the process's recently used data, so running it there again is faster.
+:::

@@ -1,0 +1,102 @@
+---
+title: "Mutex Locks"
+---
+
+## What is a mutex lock?
+
+The hardware instructions on the previous page are powerful but awkward for application programmers to use directly. Operating systems and libraries instead provide higher-level tools built on top of them. The simplest is the **mutex lock** (short for *mutual exclusion*).
+
+A mutex lock has a boolean value indicating whether the lock is **available**. It protects a critical section with two operations:
+
+- **`acquire()`** the lock before entering the critical section. If the lock is not available, the caller waits.
+- **`release()`** the lock when leaving the critical section.
+
+```c
+while (true) {
+    acquire(&lock);
+
+    /* critical section */
+
+    release(&lock);
+
+    /* remainder section */
+}
+```
+
+Calls to `acquire()` and `release()` **must be atomic**. They are usually implemented using hardware instructions such as compare-and-swap.
+
+```c
+void acquire(lock_t *lock) {
+    while (compare_and_swap(&lock->held, 0, 1) != 0)
+        ;   // spin (busy wait)
+}
+
+void release(lock_t *lock) {
+    lock->held = 0;
+}
+```
+
+A mutex implemented with busy waiting like this is a **spinlock**. Many implementations instead put a waiting thread to sleep (block it) after a short time, and wake it when the lock is released, so that it doesn't waste CPU time.
+
+::: {.callout-important title="Ownership"}
+A key property of a mutex is **ownership**: the process or thread that **locks** a mutex must be the **same one that unlocks** it. This is the main difference between a mutex and a binary semaphore, which we will see on the next page.
+:::
+
+## Pthreads mutex locks
+
+Pthreads provides mutex locks through the `pthread_mutex_t` type:
+
+| Function | Purpose |
+|:--|:--|
+| `pthread_mutex_init(&m, NULL)` | Initialize mutex `m` with default attributes. |
+| `pthread_mutex_lock(&m)` | Acquire `m`, blocking until it is available. |
+| `pthread_mutex_unlock(&m)` | Release `m`. |
+| `pthread_mutex_destroy(&m)` | Destroy `m` when it is no longer needed. |
+
+## Fixing the race condition
+
+Here is the shared-counter program from the start of this lesson, fixed with a mutex. The increment of `counter` is now a critical section, protected by `lock`.
+
+```c
+#include <stdio.h>
+#include <pthread.h>
+
+int counter = 0;
+pthread_mutex_t lock;
+
+void *increment(void *arg) {
+    for (int i = 0; i < 100000; i++) {
+        pthread_mutex_lock(&lock);     // entry section
+        counter++;                     // critical section
+        pthread_mutex_unlock(&lock);   // exit section
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t t1, t2;
+
+    pthread_mutex_init(&lock, NULL);
+
+    pthread_create(&t1, NULL, increment, NULL);
+    pthread_create(&t2, NULL, increment, NULL);
+
+    pthread_join(t1, NULL);
+    pthread_join(t2, NULL);
+
+    pthread_mutex_destroy(&lock);
+
+    printf("Final counter: %d\n", counter);
+    return 0;
+}
+```
+
+Now the output is always correct:
+
+```
+Final counter: 200000
+```
+
+::: {.callout-note title="Did you know" .column-margin}
+Locking and unlocking 200,000 times has a cost, so this version is slower than the broken one. Keep critical sections as short as possible: protect only the code that actually touches shared data.
+:::

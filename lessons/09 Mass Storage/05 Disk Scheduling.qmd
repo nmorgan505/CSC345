@@ -1,0 +1,33 @@
+---
+title: "Disk Scheduling"
+---
+
+## Why disk scheduling matters
+
+The operating system is responsible for using the hardware efficiently. For a hard disk, that means two things:
+
+- **Fast access time.** Since seek time is the largest part of access time, and seek time grows with the distance the arm has to move, the goal is to **minimize seek distance**.
+- **High disk bandwidth.** **Disk bandwidth** is the total number of bytes transferred, divided by the total time between the first request for service and the completion of the last transfer.
+
+Both access time and bandwidth can be improved by **managing the order** in which storage I/O requests are serviced.
+
+## The request queue
+
+I/O requests can come from:
+
+- The operating system,
+- User processes, and
+- System processes.
+
+Each request specifies:
+
+- Whether it is an **input or output** operation (the mode),
+- The **disk address** for the transfer,
+- The **memory address** for the transfer, and
+- The **number of sectors** to transfer.
+
+When the drive and controller are busy, new requests are placed in a **queue** of pending requests for that drive. When one request completes, the OS (or the drive itself) chooses which pending request to service next. That choice is **disk scheduling**.
+
+::: {.callout-note title="Did you know" .column-margin}
+In the past, the OS managed the request queue and scheduled the disk head itself. Today, much of this is built into the storage devices and their controllers, which know the drive's physical layout better than the OS does. The OS still orders the requests it sends, and the algorithms on the next page are the foundation of both.
+:::

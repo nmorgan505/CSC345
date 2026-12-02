@@ -1,0 +1,58 @@
+---
+title: "Conditions for Deadlock"
+---
+
+## The four conditions
+
+A deadlock can arise only if **all four** of the following conditions hold **at the same time**:
+
+1. **Mutual exclusion.** At least one resource must be held in a non-shareable mode: only one process can use it at a time. If another process requests it, the requester must wait until it is released.
+2. **Hold and wait.** A process is holding at least one resource while waiting to acquire additional resources that are held by other processes.
+3. **No preemption.** Resources cannot be forcibly taken away from the processes holding them. A resource is released only voluntarily, by the process holding it, after it has finished with it.
+4. **Circular wait.** There is a circular chain of processes $P_0, P_1, \ldots, P_n$ in which $P_0$ is waiting for a resource held by $P_1$, $P_1$ is waiting for a resource held by $P_2$, ..., and $P_n$ is waiting for a resource held by $P_0$.
+
+```{mermaid}
+flowchart LR
+    P0((P0)) -- waits for --> P1((P1))
+    P1 -- waits for --> P2((P2))
+    P2 -- waits for --> P3((P3))
+    P3 -- waits for --> P0
+```
+
+::: {.callout-important title="Necessary, not just possible"}
+The first three conditions are policy decisions that make deadlock *possible*. The fourth, circular wait, is the situation that actually *is* the deadlock. All four together are **necessary and sufficient** for deadlock (when each resource has a single instance). Break any one of them and deadlock cannot occur, which is the basis of deadlock prevention.
+:::
+
+## The dining philosophers, revisited
+
+All four conditions hold in the dining philosophers deadlock:
+
+| Condition | In the dining philosophers |
+|:--|:--|
+| Mutual exclusion | A chopstick can only be held by one philosopher at a time. |
+| Hold and wait | Each philosopher holds their left chopstick while waiting for their right one. |
+| No preemption | A philosopher can't snatch a chopstick out of a neighbor's hand. |
+| Circular wait | Each philosopher waits for the neighbor on their right, all the way around the table. |
+
+## The system model
+
+To reason about deadlock more precisely, we model a system as:
+
+- A **finite** number of resources, divided into **resource types** $R_1, R_2, \ldots, R_m$. Examples of resource types are CPU cycles, files, I/O devices, and mutex locks.
+- Each resource type $R_i$ has some number of identical **instances** $W_i$. For example, a system with two printers has two instances of the printer resource type.
+- A set of processes (or threads) $P_1, P_2, \ldots, P_n$.
+
+Each process uses a resource in the following sequence:
+
+1. **Request.** The process requests an instance of the resource. If it can't be granted immediately, the process waits.
+2. **Use.** The process uses the resource.
+3. **Release.** The process releases the resource.
+
+## Reusable and consumable resources
+
+Resources fall into two general categories:
+
+- **Reusable resources** can be safely used by only one process at a time, but they are **not depleted** by that use. Once released, they can be used again by another process. Examples include processors, I/O channels, main memory, devices, files, databases, and semaphores.
+- **Consumable resources** can be **created (produced) and destroyed (consumed)** by processes. When a process acquires one, it no longer exists. Examples include interrupts, signals, messages, and data in I/O buffers.
+
+Deadlock can occur with either kind. With consumable resources, for example, two processes can deadlock if each is blocked waiting to receive a message from the other before it will send its own.
